@@ -324,4 +324,4 @@ target_sources(${PROJECT_NAME}
 	"src/Kattis/Matryoshka.cpp" 
 	"src/Kattis/2048.cpp" 
 	"src/Kattis/4Thought.cpp" 
-)
+ "src/2026/d1_DustyShed.cpp" "src/2026/d2_.cpp" "src/2026/d3_.cpp" "src/2026/d4_.cpp" "src/2026/d5_.cpp" "src/2026/d6_.cpp" "src/2026/d7_.cpp" "src/2026/d8_.cpp" "src/2026/d9_.cpp" "src/2026/d10_.cpp" "src/2026/d11_.cpp" "src/2026/d12_.cpp")
