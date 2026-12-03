@@ -9,8 +9,8 @@
 StdLogWriter stdLogWriter{};
 //FileLogWriter fileLogWriter{};
 
+using namespace std::chrono_literals;
 void FindBestTimes(size_t year) {
-    using namespace std::chrono_literals;
 
     std::chrono::microseconds totalTime{};
     for (size_t day = 1; day <= 25; day++) {
@@ -39,7 +39,7 @@ int main(int argc, char** argv) {
         auto runner = SolutionRunner(2026, 3, std::make_unique<ExeInputReader>());
         runner.Run(RunSettings::RunOne);
         
-		//auto runner = BenchmarkRunner(std::make_unique<ExeInputReader>(), 2015, 6, 3s);
+		//auto runner = BenchmarkRunner(std::make_unique<ExeInputReader>(), 2026, 2, 3s);
         //runner.Compare(1, 3);
         //runner.Compare(2, 4);
     }

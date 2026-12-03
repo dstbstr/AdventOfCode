@@ -1,14 +1,11 @@
 #include "Common.h"
 
 SOLUTION(2026, 2) {
-	// roygbv
-	static constexpr auto colors = "roygbv";
+	static constexpr std::string_view colors = "roygbv";
 	constexpr u64 GetDist(char a, char b) {
-		auto lhs = std::find(colors, colors + 6, a);
-		auto rhs = std::find(colors, colors + 6, b);
-		auto dist = std::distance(lhs, rhs);
-		auto result = (6 + dist) % 6;
-		return result == 0 ? 6 : result;
+		auto from = colors.find(a);
+		auto to = colors.find(b);
+		return to > from ? to - from : colors.size() - (from - to);
 	}
 
 	static_assert(GetDist('r', 'r') == 6);
@@ -16,7 +13,7 @@ SOLUTION(2026, 2) {
 	static_assert(GetDist('r', 'y') == 2);
 	static_assert(GetDist('v', 'r') == 1);
 
-	constexpr u64 GetDist(const std::string& line) {
+	constexpr u64 GetDist(std::string_view line) {
 		u64 result = 0;
 
 		char prev = 'r';
@@ -32,12 +29,26 @@ SOLUTION(2026, 2) {
 	static_assert(GetDist("vbgyor") == 30);
 	static_assert(GetDist("vvvvvv") == 35);
 
-	constexpr u64 GetMaxDist(const std::string& line) {
-		auto sorted = line;
-		std::sort(sorted.begin(), sorted.end(), [](char a, char b) {
-			return GetDist('r', a) > GetDist('r', b);
-		});
-		return GetDist(sorted);
+	constexpr u64 GetMaxDist(std::string_view line) {
+		std::array<u64, colors.size()> counts{};
+		for(auto c : line) {
+			counts[colors.find(c)]++;
+		}
+
+		u64 result = 0;
+		auto prev = 'r';
+		auto addColor = [&](size_t index) {
+			if(counts[index] == 0) return;
+			result += GetDist(prev, colors[index]);
+			result += (counts[index] - 1) * colors.size();
+			prev = colors[index];
+		};
+
+		addColor(0); // 'r'
+		for(size_t i = colors.size(); i -- > 1;) {
+			addColor(i);
+		}
+		return result;
 	}
 
 	static_assert(GetMaxDist("vrvbvg") == 33);

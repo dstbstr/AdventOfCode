@@ -49,6 +49,7 @@ constexpr std::vector<T> ParseLineAsNumbers(std::string_view line, std::string_v
 template<typename T>
 constexpr std::vector<T> ParseLinesAsNumbers(const auto& lines) {
 	std::vector<T> result;
+	result.reserve(lines.size());
 	for (const auto& s : lines) {
 		T num;
 		Constexpr::ParseNumber(s, num);

@@ -1,23 +1,25 @@
 #include "Common.h"
 
 SOLUTION(2026, 1) {
-	constexpr size_t Solve(const std::vector<std::string>& lines, auto cmp) {
+	constexpr u64 Solve(const std::vector<std::string>&lines, auto cmp) {
 		auto nums = ParseLinesAsNumbers<u64>(lines);
 		std::array<u32, 1000> counts{};
 		for (auto n : nums) {
 			counts[n]++;
 		}
-		std::vector<std::pair<size_t, u32>> pairs;
-		for (size_t i = 0; i < counts.size(); i++) {
-			if (counts[i] > 0) {
-				pairs.emplace_back(i, counts[i]);
-			}
-		}
 
-		std::partial_sort(pairs.begin(), pairs.begin() + 3, pairs.end(), [&cmp](const auto& a, const auto& b) {
-			return cmp(a.second, b.second);
-		});
-		return pairs[0].first * pairs[1].first * pairs[2].first;
+		using Entry = std::pair<size_t, u32>;
+		auto pairs = counts
+			| std::views::enumerate
+			| std::views::filter([](const auto& entry) { return std::get<1>(entry) > 0; })
+			| std::views::transform([](const auto& entry) { return std::make_pair(std::get<0>(entry), std::get<1>(entry)); })
+			| std::ranges::to<std::vector<Entry>>();
+
+		std::ranges::partial_sort(pairs, pairs.begin() + 3, cmp, &Entry::second);
+		return std::ranges::fold_left(pairs
+			| std::views::take(3)
+			| std::views::transform([](const Entry& entry) { return entry.first; }),
+			1ull, std::multiplies<>{});
 	}
 
 	PART(1) {
