@@ -34,9 +34,13 @@ SOLUTION(2026, 3) {
 	constexpr size_t Solve2(const std::vector<std::string>& lines) {
 		const auto& trees = GetTrees(lines);
 		size_t result = 0;
-		for (const auto& a : trees) {
-			for (const auto& b : trees) {
-				if(a == b) continue;
+		auto limits = Vec2<s32>{ static_cast<s32>(lines[0].size()), static_cast<s32>(lines.size()) };
+
+		for(size_t i = 0; i < trees.size(); i++) {
+			for (size_t j = i + 1; j < trees.size(); j++) {
+				const auto& a = trees[i];
+				const auto& b = trees[j];
+				if(b.Row <= a.Row || b.Col < a.Col) continue;
 
 				auto aRow = static_cast<s32>(a.Row);
 				auto aCol = static_cast<s32>(a.Col);
@@ -50,11 +54,13 @@ SOLUTION(2026, 3) {
 				auto cCol = aCol + dr;
 				auto dRow = bRow - dc;
 				auto dCol = bCol + dr;
-
-				if(cRow < 0 || cCol < 0 || dRow < 0 || dCol < 0) continue;
-				s32 maxRow = static_cast<s32>(lines.size());
-				s32 maxCol = static_cast<s32>(lines[0].size());
-				if (cRow >= maxRow || cCol >= maxCol || dRow >= maxRow || dCol >= maxCol) continue;
+				/*
+				if( cRow < 0 || cRow >= limits.Y ||
+					cCol < 0 || cCol >= limits.X ||
+					dRow < 0 || dRow >= limits.Y ||
+					dCol < 0 || dCol >= limits.X ) continue;
+					*/
+				if(cRow < 0 || dCol >= limits.Y) continue;
 
 				auto c = RowCol{ static_cast<size_t>(cRow), static_cast<size_t>(cCol) };
 				auto d = RowCol{ static_cast<size_t>(dRow), static_cast<size_t>(dCol) };
@@ -63,7 +69,7 @@ SOLUTION(2026, 3) {
 				}
 			}
 		}
-		return result / 4;
+		return result;
 	}
 
 	PART(1) {
