@@ -14,7 +14,7 @@ SOLUTION(2026, 1) {
 			}
 		}
 
-		std::sort(pairs.begin(), pairs.end(), [&cmp](const auto& a, const auto& b) {
+		std::partial_sort(pairs.begin(), pairs.begin() + 3, pairs.end(), [&cmp](const auto& a, const auto& b) {
 			return cmp(a.second, b.second);
 		});
 		return pairs[0].first * pairs[1].first * pairs[2].first;

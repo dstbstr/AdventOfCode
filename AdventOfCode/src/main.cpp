@@ -36,7 +36,7 @@ int main(int argc, char** argv) {
         //auto runner = SolutionRunner(2026, std::make_unique<ExeInputReader>());
         //runner.Run(RunSettings::RunAll);
 
-        auto runner = SolutionRunner(2026, 1, std::make_unique<ExeInputReader>());
+        auto runner = SolutionRunner(2026, 3, std::make_unique<ExeInputReader>());
         runner.Run(RunSettings::RunOne);
         
 		//auto runner = BenchmarkRunner(std::make_unique<ExeInputReader>(), 2015, 6, 3s);
