@@ -36,12 +36,12 @@ int main(int argc, char** argv) {
         //auto runner = SolutionRunner(2026, std::make_unique<ExeInputReader>());
         //runner.Run(RunSettings::RunAll);
 
-        auto runner = SolutionRunner(2026, 8, std::make_unique<ExeInputReader>());
+        auto runner = SolutionRunner(2026, 9, std::make_unique<ExeInputReader>());
         runner.Run(RunSettings::RunOne);
         
-		//auto runner = BenchmarkRunner(std::make_unique<ExeInputReader>(), 2026, 5, 3s);
-  //      runner.Compare(1, 3);
-  //      runner.Compare(2, 4);
+		//auto runner = BenchmarkRunner(std::make_unique<ExeInputReader>(), 2026, 9, 3s);
+  //      runner.Compare(2, 3);
+        //runner.Compare(2, 4);
     }
     //runner.Compare(1, 2);
 
