@@ -324,4 +324,4 @@ target_sources(${PROJECT_NAME}
 	"src/Kattis/Matryoshka.cpp" 
 	"src/Kattis/2048.cpp" 
 	"src/Kattis/4Thought.cpp" 
- "src/2026/d1_DustyShed.cpp" "src/2026/d2_FulminatingFarmland.cpp" "src/2026/d3_FoggyForest.cpp" "src/2026/d4_PerilousPier.cpp" "src/2026/d5_RhythmicFactory.cpp" "src/2026/d6_ObscuredAirfield.cpp" "src/2026/d7_LavaFlows.cpp" "src/2026/d8_WordPass.cpp" "src/2026/d9_PeacefulParlor.cpp" "src/2026/d10_.cpp" "src/2026/d11_.cpp" "src/2026/d12_.cpp")
+ "src/2026/d1_DustyShed.cpp" "src/2026/d2_FulminatingFarmland.cpp" "src/2026/d3_FoggyForest.cpp" "src/2026/d4_PerilousPier.cpp" "src/2026/d5_RhythmicFactory.cpp" "src/2026/d6_ObscuredAirfield.cpp" "src/2026/d7_LavaFlows.cpp" "src/2026/d8_WordPass.cpp" "src/2026/d9_PeacefulParlor.cpp" "src/2026/d10_IcyExpanse.cpp" "src/2026/d11_.cpp" "src/2026/d12_.cpp")
