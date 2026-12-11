@@ -4,22 +4,14 @@
 namespace Year2026Day10 {
 	struct State {
 		std::vector<RowCol> Robots;
-		//std::vector<RowCol> Shelters;
 
 		constexpr bool operator==(const State& other) const {
 			return Robots == other.Robots;
 		}
-		//constexpr bool operator<(const State& other) const {
-		//	u64 lhs = 0, rhs = 0;
-		//	for (size_t i = 0; i < Robots.size(); i++) {
-		//		lhs = std::max(lhs, MDistance(Robots[i], Shelters[i]));
-		//		rhs = std::max(rhs, MDistance(other.Robots[i], other.Shelters[i]));
-		//		//lhs += MDistance(Robots[i], Shelters[i]);
-		//		//rhs += MDistance(other.Robots[i], other.Shelters[i]);
-		//	}
-		//	return lhs < rhs;
-		//	//return Robots < other.Robots;
-		//}
+		constexpr bool operator<(const State& other) const {
+			//return Steps < other.Steps;
+			return Robots < other.Robots;
+		}
 	};
 }
 namespace Constexpr {
@@ -32,6 +24,32 @@ namespace Constexpr {
 }
 
 SOLUTION(2026, 10) {
+	using DistMap = std::vector<std::vector<u32>>;
+
+	constexpr DistMap BuildDistMap(const std::vector<std::string>& lines, const std::vector<RowCol>& shelters, RowCol limits) {
+		constexpr u32 unreachable = std::numeric_limits<u32>::max();
+		DistMap result(lines.size(), std::vector<u32>(lines[0].size(), unreachable));
+
+		std::vector<RowCol> q;
+		for(const auto& shelter : shelters) {
+			result[shelter.Row][shelter.Col] = 0;
+			q.push_back(shelter);
+		}
+
+		for(size_t i = 0; i < q.size(); i++) {
+			auto current = q[i];
+			auto nextDist = result[current.Row][current.Col] + 1;
+			for (const auto& next : GetDirectNeighbors(current, limits)) {
+				auto& distance = result[next.Row][next.Col];
+				if(lines[next.Row][next.Col] == '#' || distance != unreachable) continue;
+				distance = nextDist;
+				q.push_back(next);
+			}
+		}
+
+		return result;
+	}
+
 	constexpr std::vector<RowCol> GetPositions(const std::vector<std::string>& lines, char c, RowCol limits) {
 		std::vector<RowCol> result;
 
@@ -46,60 +64,29 @@ SOLUTION(2026, 10) {
 		return result;
 	}
 
-	constexpr u64 FindShortestPath(const std::vector<std::string>& lines, RowCol start, RowCol end) {
-		auto limits = GetLimits<RowCol>(lines);
-		//auto robots = GetPositions(lines, '@', limits);
-		//auto shelters = GetPositions(lines, 'S', limits);
-
-		auto nFunc = [&](const RowCol& pos) {
-			auto n = GetDirectNeighbors(pos, limits);
-			std::erase_if(n, [&](const RowCol& rc) {
-				auto c = lines[rc.Row][rc.Col];
-				return c != '.' && c != 'S';
-				});
-			return n;
-			};
-
-		return AStarMin(start, end, nFunc).size() - 1;
-	}
-
-	constexpr u64 SolveMap(const std::vector<std::string>& lines) {
+	constexpr u32 SolveMap(const std::vector<std::string>& lines) {
 		auto limits = GetLimits<RowCol>(lines);
 		auto robots = GetPositions(lines, '@', limits);
 		auto shelters = GetPositions(lines, 'S', limits);
-		
-		/*
-		auto nFunc = [&](const RowCol& pos) { 
-			auto n = GetDirectNeighbors(pos, limits);
-			std::erase_if(n, [&](const RowCol& rc) {
-				auto c = lines[rc.Row][rc.Col];
-				return c != '.' && c != 'S';
-			});
-			return n;
-		};
-		*/
-		u64 total = 0;
-		for (size_t i = 0; i < robots.size(); i++) {
-			auto robot = robots[i];
-			auto shelter = shelters[i];
-			total += FindShortestPath(lines, robot, shelter);
-			//auto path = AStarMin(robot, shelter, nFunc);
-			//total += path.size() - 1;
+		auto distMap = BuildDistMap(lines, shelters, limits);
+		u32 total = 0;
+		for(const auto& robot : robots) {
+			total += distMap[robot.Row][robot.Col];
 		}
+		
 		return total;
 	}
 
-	constexpr u64 SolveMapSimul(const std::vector<std::string>& lines) {
+	constexpr u32 SolveMapSimul(const std::vector<std::string>& lines) {
 		auto limits = GetLimits<RowCol>(lines);
 		auto robots = GetPositions(lines, '@', limits);
 		auto shelters = GetPositions(lines, 'S', limits);
+		auto distMap = BuildDistMap(lines, shelters, limits);
 
 		auto hFunc = [&](const State& state) {
-			u64 result = 0;
-			for (size_t i = 0; i < state.Robots.size(); i++) {
-				auto robot = state.Robots[i];
-				auto shelter = shelters[i];
-				result = std::max(result, MDistance(robot, shelter));
+			u32 result = 0;
+			for (const auto& robot : state.Robots) {
+				result = std::max(result, distMap[robot.Row][robot.Col]);
 			}
 			return result;
 		};
@@ -110,38 +97,40 @@ SOLUTION(2026, 10) {
 				auto c = lines[rc.Row][rc.Col];
 				return c == '.' || c == 'S' || c == '@';
 			};
+
 			std::vector<State> steps;
 			for(auto [dx, dy] : dirs) {
-				size_t moves = 0;
 				State nextState = state;
-				for(size_t i = 0; i < state.Robots.size(); i++) {
+				for(size_t i = 0;i < state.Robots.size(); i++) {
 					auto robot = state.Robots[i];
-					auto next = RowCol{ robot.Row + dx, robot.Col + dy };
-					if(canMove(next)) {
-						moves++;
-						nextState.Robots[i] = next;
+					robot.Row += dx;
+					robot.Col += dy;
+					if (canMove(robot)) {
+						nextState.Robots[i] = robot;
 					}
 				}
-				if(moves > 0) {
-					steps.push_back(nextState);
-				}
+				steps.push_back(nextState);
 			}
 			return steps;
 		};
 
 		auto doneFunc = [&](const State& state) {
-			for (size_t i = 0; i < state.Robots.size(); i++) {
-				if (state.Robots[i] != shelters[i]) return false;
+			u32 total = 0;
+			for(const auto& robot : state.Robots) {
+				total += distMap[robot.Row][robot.Col];
 			}
-			return true;
+			return total == 0;
 		};
 
-		auto costFunc = [](const State&, const State&) {return 1; };
+		auto costFunc = [](const State&, const State&) {
+			return 1;
+		};
+
 		auto moveFunc = [](State&, State&) {};
 		State start{robots};
 
-		auto path = AStarMin<State, true, 10'000'000>(start, costFunc, doneFunc, hFunc, nFunc, moveFunc);
-		return path.size() - 1;
+		auto path = AStarMin<State, true, 200'000>(start, costFunc, doneFunc, hFunc, nFunc, moveFunc);
+		return static_cast<u32>(path.size() - 1);
 	}
 
 	constexpr u64 Solve(const std::vector<std::string>& lines, bool part2) {
@@ -191,6 +180,6 @@ SOLUTION(2026, 10) {
 			"#########################"
 		};
 		if(Solve(input, false) != 48384) return false;
-		return Solve(input, true) == 21 * 16 * 34;
+		return Solve(input, true) == 11424; //21 * 16 * 34;
 	}
 }
