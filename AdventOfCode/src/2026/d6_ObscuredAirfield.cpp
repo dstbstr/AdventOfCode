@@ -24,12 +24,12 @@ SOLUTION(2026, 6) {
 	}
 
 	constexpr std::vector<std::vector<u32>> MakeGrid(const Map& map) {
-		auto corners = map.GetAllEntries()
+		auto corners = map.Entries()
 			| std::views::filter([](const auto& entry) { return entry.second.size() == 2; })
 			| std::views::transform([](const auto& entry) { return entry.first; })
 			| std::ranges::to<std::vector>();
 
-		auto size = static_cast<size_t>(Constexpr::Sqrt(static_cast<f64>(map.GetAllEntries().size())));
+		auto size = static_cast<size_t>(Constexpr::Sqrt(static_cast<f64>(map.size())));
 
 		std::vector<std::vector<u32>> grid{ size, std::vector<u32>(size) };
 		Constexpr::BigSet<u32, 10'000> seen{};

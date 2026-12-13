@@ -44,8 +44,7 @@ SOLUTION(2021, 15) {
         auto done = [&](RowCol pos) { return pos == target; };
         auto h = [&](RowCol pos) { return MDistance(pos, target); };
         auto n = [&](RowCol pos) { return GetDirectNeighbors(pos, limits); };
-        auto move = [](RowCol, RowCol) {};
-        auto path = AStarMin<RowCol, true>(origin, cost, done, h, n, move);
+        auto path = AStarMin<RowCol, true>(origin, cost, done, h, n);
 
         size_t result = 0;
         for (size_t i = 1; i < path.size(); i++) {

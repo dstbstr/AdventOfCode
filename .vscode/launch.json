@@ -1,0 +1,26 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug AdventOfCode (CMake)",
+            "type": "cppvsdbg",
+            "request": "launch",
+            "program": "${command:cmake.launchTargetPath}",
+            "args": [],
+            "cwd": "${command:cmake.launchTargetDirectory}",
+            "stopAtEntry": false,
+            "console": "integratedTerminal",
+            "preLaunchTask": "CMake: build debug target"
+        }, {
+            "name": "Release AdventOfCode (CMake)",
+            "type": "cppvsdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}\\out\\build\\clang-release\\AdventOfCode\\AdventOfCode.exe",
+            "args": [],
+            "cwd": "${workspaceFolder}\\out\\build\\clang-release\\AdventOfCode",
+            "stopAtEntry": false,
+            "console": "integratedTerminal",
+            "preLaunchTask": "CMake: build release target"
+        }
+    ]
+}

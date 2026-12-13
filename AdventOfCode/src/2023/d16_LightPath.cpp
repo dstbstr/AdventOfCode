@@ -21,7 +21,6 @@ SOLUTION(2023, 16) {
 		};
 		Constexpr::BigSet<std::pair<RowCol, Facing>, 50'000, KeyHash> seen;
 		Constexpr::BigSet<RowCol, 50'000> energized;
-		energized.SetSentinel({ 9999, 9999 });
 
 		std::vector<std::pair<RowCol, Facing>> remaining;
 		auto startChar = lines[startPos.Row][startPos.Col];

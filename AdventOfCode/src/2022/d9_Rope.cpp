@@ -32,7 +32,6 @@ SOLUTION(2022, 9) {
 
     constexpr size_t CountUniqueTailPositions(const auto& lines, size_t knotCount) {
         Constexpr::BigSet<Coord, 50'000> seen;
-        seen.SetSentinel({ 9999, 9999 });
 
         std::vector<Coord> knots;
         for (size_t i = 0u; i < knotCount; i++) {

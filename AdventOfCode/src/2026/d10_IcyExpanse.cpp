@@ -1,5 +1,6 @@
 #include "Common.h"
-#include "Core/Algorithms/AStar.h"
+//#include "Core/Algorithms/AStar.h"
+#include "Core/Algorithms/AStar2.h"
 
 namespace Year2026Day10 {
 	struct State {
@@ -9,7 +10,6 @@ namespace Year2026Day10 {
 			return Robots == other.Robots;
 		}
 		constexpr bool operator<(const State& other) const {
-			//return Steps < other.Steps;
 			return Robots < other.Robots;
 		}
 	};
@@ -77,7 +77,7 @@ SOLUTION(2026, 10) {
 		return total;
 	}
 
-	constexpr u32 SolveMapSimul(const std::vector<std::string>& lines) {
+	constexpr size_t SolveMapSimul(const std::vector<std::string>& lines) {
 		auto limits = GetLimits<RowCol>(lines);
 		auto robots = GetPositions(lines, '@', limits);
 		auto shelters = GetPositions(lines, 'S', limits);
@@ -114,23 +114,25 @@ SOLUTION(2026, 10) {
 			return steps;
 		};
 
-		auto doneFunc = [&](const State& state) {
-			u32 total = 0;
-			for(const auto& robot : state.Robots) {
-				total += distMap[robot.Row][robot.Col];
-			}
-			return total == 0;
+		auto params = AStar::Params {
+			.Start = State{robots},
+			.End = State{shelters},
+			.Heuristic = hFunc,
+			.Neighbor = nFunc
 		};
 
-		auto costFunc = [](const State&, const State&) {
-			return 1;
-		};
+#if DEBUG
+		size_t peakSize = 0;
+		auto result = AStar::PathCost<200'000, true>(params, &peakSize);
+		LOG_VAL("Peak Size: " + Constexpr::ToString(peakSize));
+		if (!result) throw "No path found";
+		return *result;
+#else
+		auto result = AStar::PathCost<200'000>(params);
+		if (!result) throw "No path found";
+		return *result;
+#endif
 
-		auto moveFunc = [](State&, State&) {};
-		State start{robots};
-
-		auto path = AStarMin<State, true, 200'000>(start, costFunc, doneFunc, hFunc, nFunc, moveFunc);
-		return static_cast<u32>(path.size() - 1);
 	}
 
 	constexpr u64 Solve(const std::vector<std::string>& lines, bool part2) {

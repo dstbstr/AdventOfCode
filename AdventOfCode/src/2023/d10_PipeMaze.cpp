@@ -89,7 +89,6 @@ SOLUTION(2023, 10) {
 
     constexpr Constexpr::BigSet<RowCol> GetLoop(const std::vector<RowCol>&path) {
         Constexpr::BigSet<RowCol> result;
-        result.SetSentinel({ 9999, 9999 });
         for (auto p : path) result.insert(p);
         return result;
     }

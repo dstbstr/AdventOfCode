@@ -4,7 +4,6 @@
 SOLUTION(2015, 3) {
     constexpr size_t Solve(std::string_view input, size_t moverCount) {
         Constexpr::BigSet<Coord, 10'000> seen;
-        seen.SetSentinel({ 9999, 9999 });
 		std::vector<Coord> movers(moverCount, { 0, 0 });
         size_t c = 0;
         seen.insert({ 0, 0 });

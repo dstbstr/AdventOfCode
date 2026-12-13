@@ -144,7 +144,7 @@ SOLUTION(2019, 18) {
             Constexpr::BigSet<Path, 500'000, PathHash> seen;
             Path initial{ {}, NoKeys, 0 };
             //for (const auto& [node, pos] : mKeyNodes) {
-            for(const auto& [node, pos] : mKeyNodes.GetAllEntries()) {
+            for(const auto& [node, pos] : mKeyNodes.Entries()) {
                 if (!IsKey(node)) {
                     initial.Bots.push_back(pos);
                 }
@@ -173,8 +173,8 @@ SOLUTION(2019, 18) {
         RowCol mLimits{};
 
         Constexpr::BigSet<RowCol, 5'000> mSeen{};
-        Constexpr::BigMap<RowCol, std::vector<Path>, 100> mEdgeCache{RowCol{9999,9999} };
-        Constexpr::BigMap<char, RowCol, 100> mKeyNodes{static_cast<char>(127)};
+        Constexpr::BigMap<RowCol, std::vector<Path>, 100> mEdgeCache{};
+        Constexpr::BigMap<char, RowCol, 100> mKeyNodes{};
 
         KeyCollection AllKeys{};
         KeyCollection NoKeys{};

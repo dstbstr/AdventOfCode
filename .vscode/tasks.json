@@ -1,0 +1,48 @@
+{
+    "tasks": [
+        {
+            "label": "CMake: Configure Release",
+            "type": "process",
+            "command": "cmake",
+            "args": ["--preset", "clang-release"],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "CMake: build release target",
+            "type": "process",
+            "command": "cmake",
+            "args": [
+                "--build", 
+                "${workspaceFolder}\\out\\build\\clang-release",
+                "--target", 
+                "AdventOfCode"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "dependsOn": ["CMake: Configure Release"],
+            "group":"build",
+            "problemMatcher": []
+        },
+        {
+            "type": "cmake",
+            "label": "CMake: build debug target",
+            "command": "build",
+            "targets": [
+                "${command:cmake.launchTargetName}"
+            ],
+            "problemMatcher": [
+                "$msCompile"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "detail": "Build the selected CMake launch target. Select the msvc-debug configure preset and AdventOfCode launch target in CMake Tools before debugging."
+        }
+    ],
+    "version": "2.0.0"
+}

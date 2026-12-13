@@ -70,7 +70,6 @@ SOLUTION(2023, 17) {
 		State initial{ start, Right, 0, 0 };
 
 		Constexpr::BigMap<State, size_t, 1'000'000, SHash> cache;
-		cache.SetSentinel(State{ RowCol{999, 999}, Up, 0, 0 });
 
 		cache.SetDefaultValue(Invalid);
 		cache[initial] = 0;

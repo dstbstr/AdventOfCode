@@ -46,7 +46,7 @@ SOLUTION(2024, 24) {
 
 	constexpr u64 GetBinary(const System& system, char c) {
 		std::vector<std::pair<u32, bool>> outputs;
-		for (const auto& [key, value] : system.GetAllEntries()) {
+		for (const auto& [key, value] : system.Entries()) {
 			if (key[0] == c) {
 				u32 num;
 				Constexpr::ParseNumber(key.substr(1), num);

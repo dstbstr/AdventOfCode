@@ -4,7 +4,6 @@ SOLUTION(2023, 21) {
 
     constexpr std::vector<size_t> GetDistances(const std::vector<std::string>&lines) {
         Constexpr::BigMap<RowCol, size_t, 100000> result;
-        result.SetSentinel(RowCol{ 9999, 9999 });
 
         RowCol center = { lines.size() / 2, lines[0].size() / 2 };
         RowCol limits = { lines.size() - 1, lines[0].size() - 1 };
@@ -33,7 +32,7 @@ SOLUTION(2023, 21) {
             steps++;
         }
 
-        return result.GetValues();
+        return result.GetValues() | std::ranges::to<std::vector>();
     }
 
     constexpr size_t Solve(const std::vector<std::string>&lines, size_t steps) {

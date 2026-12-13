@@ -42,20 +42,18 @@ SOLUTION(2024, 20) {
 	constexpr u32 Solve(const Grid& lines, u32 threshold, u32 maxSteps) {
 		auto costMap = GetCostMap(lines);
 		u32 result = 0;
-		auto entries = costMap.GetAllEntries();
-		for (size_t i = 0; i < entries.size(); i++) {
-			for (size_t j = i + 1; j < entries.size(); j++) {
-				auto [lhsPos, lhsProgress] = entries[i];
-				auto [rhsPos, rhsProgress] = entries[j];
+		for(const auto& [lhsPos, lhsProgress] : costMap.Entries()) {
+			for (const auto& [rhsPos, rhsProgress] : costMap.Entries()) {
 				auto distance = MDistance(lhsPos, rhsPos);
 				if(distance <= maxSteps) {
 					auto saved = Constexpr::AbsDistance(lhsProgress, rhsProgress);
-					if (saved - distance >= threshold) {
+					if(saved - distance >= threshold) {
 						result++;
 					}
 				}
 			}
 		}
+
 		return result;
 	}
 

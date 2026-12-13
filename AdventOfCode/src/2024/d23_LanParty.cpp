@@ -28,7 +28,7 @@ SOLUTION(2024, 23) {
 
 	constexpr std::vector<std::vector<std::string_view>> SubGraphs(const Graph& graph) {
 		std::vector<std::vector<std::string_view>> subGraphs;
-		for (const auto& [node, connections] : graph.GetAllEntries()) {
+		for (const auto& [node, connections] : graph.Entries()) {
 			//for each connection, check if it has 2 neighbors that connect to each other
 			for (size_t i = 0; i < connections.size(); i++) {
 				const auto& lhs = connections[i];
@@ -100,7 +100,7 @@ SOLUTION(2024, 23) {
 
 	constexpr std::vector<std::string_view> FindLargestSubgraph(const Graph& graph) {
 		std::vector<std::string_view> result;
-		for(const auto& [node, connections] : graph.GetAllEntries()) {
+		for(const auto& [node, connections] : graph.Entries()) {
 			std::vector<std::string_view> subGraph = { node };
 			auto maxSubgraph = Recurse(graph, subGraph, connections, result.size());
 			if (maxSubgraph.size() > result.size()) {

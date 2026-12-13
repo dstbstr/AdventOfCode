@@ -20,7 +20,7 @@ SOLUTION(2024, 10) {
 
 	constexpr u32 SolvePart1(const std::vector<std::string>& lines) {
 		auto limits = GetLimits<RowCol>(lines);
-		ResultMap result(RowCol{ 9999,9999 });
+		ResultMap result{};
 		std::vector<RowCol> starts;
 		Constexpr::ForEach(limits, [&](RowCol end) {
 			if(lines[end.Row][end.Col] == '9') {
@@ -54,7 +54,7 @@ SOLUTION(2024, 10) {
 
 	constexpr u32 SolvePart2(const std::vector<std::string>& lines) {
 		auto limits = GetLimits<RowCol>(lines);
-		ResultMap2 result(RowCol{9999, 9999});
+		ResultMap2 result{};
 		u32 count = 0;
 		Constexpr::ForEach(limits, [&](RowCol start) {
 			if (lines[start.Row][start.Col] == '0') {
