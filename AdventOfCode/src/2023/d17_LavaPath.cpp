@@ -51,8 +51,8 @@ SOLUTION(2023, 17) {
 		return result;
 	}
 
-	constexpr Constexpr::BigMap<RowCol, size_t> GetMap(const std::vector<std::string>& lines) {
-		Constexpr::BigMap<RowCol, size_t> result;
+	constexpr Constexpr::Map<RowCol, size_t> GetMap(const std::vector<std::string>& lines) {
+		Constexpr::Map<RowCol, size_t> result;
 
 		for (size_t row = 0; row < lines.size(); row++) {
 			for (size_t col = 0; col < lines[0].size(); col++) {
@@ -69,7 +69,7 @@ SOLUTION(2023, 17) {
 		RowCol target{ lines.size() - 1, lines[0].size() - 1 };
 		State initial{ start, Right, 0, 0 };
 
-		Constexpr::BigMap<State, size_t, 1'000'000, SHash> cache;
+		Constexpr::Map<State, size_t, 1'000'000, SHash> cache;
 
 		cache.SetDefaultValue(Invalid);
 		cache[initial] = 0;

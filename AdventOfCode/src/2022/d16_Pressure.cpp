@@ -3,6 +3,9 @@
 #include "Core/Constexpr/ConstexprBits.h"
 
 SOLUTION(2022, 16) {
+	using IndexMap = Constexpr::Map<std::string, size_t, 100>;
+    using PermMap = Constexpr::Map<u64, u32, 10000>;
+
     struct Room {
         std::string Name = "";
         u32 FlowRate = 0;
@@ -12,7 +15,8 @@ SOLUTION(2022, 16) {
     template<size_t RoomCount, typename TDistance>
     struct State {
         std::vector<Room> Rooms{};
-        Constexpr::SmallMap<std::string, size_t> IndexMap{};
+        //Constexpr::SmallMap<std::string, size_t> IndexMap{};
+        IndexMap IndexMap{};
         u64 AllRooms{0};
 
         std::array<std::array<TDistance, RoomCount>, RoomCount> DistanceMap{};
@@ -36,8 +40,8 @@ SOLUTION(2022, 16) {
         return room;
     }
 
-    constexpr Constexpr::SmallMap<std::string, size_t> GetIndexMap(const std::vector<Room>&rooms) {
-        Constexpr::SmallMap<std::string, size_t> indexMap;
+    constexpr IndexMap GetIndexMap(const std::vector<Room>&rooms) {
+        IndexMap indexMap;
 
         for (size_t i = 0; i < rooms.size(); i++) {
             indexMap[rooms.at(i).Name] = i;
@@ -47,7 +51,7 @@ SOLUTION(2022, 16) {
     }
 
     template<size_t Verts, typename TDistance>
-    constexpr std::array<std::array<TDistance, Verts>, Verts> GetDistanceMap(const std::vector<Room>&rooms, const Constexpr::SmallMap<std::string, size_t>&indexMap) {
+    constexpr std::array<std::array<TDistance, Verts>, Verts> GetDistanceMap(const std::vector<Room>&rooms, const IndexMap& indexMap) {
         std::array<std::array<TDistance, Verts>, Verts> result;
 
         for (size_t i = 0; i < Verts; i++) {
@@ -79,7 +83,7 @@ SOLUTION(2022, 16) {
         auto allIndexes = GetIndexMap(state.Rooms);
         state.DistanceMap = GetDistanceMap<RoomCount, TDistance>(state.Rooms, allIndexes);
 
-        for (const auto& [name, index] : allIndexes) {
+        for (const auto& [name, index] : allIndexes.Entries()) {
             if (state.Rooms[index].FlowRate > 0 || name == "AA") {
                 //state.IndexMap.insert({ name, index });
                 state.IndexMap[name] = index;
@@ -91,7 +95,7 @@ SOLUTION(2022, 16) {
     }
 
     template<size_t RoomCount, typename TDistance>
-    constexpr void RecursePermutations(const State<RoomCount, TDistance>&state, u64 seen, size_t roomIndex, s16 remainingTime, u32 totalSteam, Constexpr::SmallMap<u64, u32>&outMap) {
+    constexpr void RecursePermutations(const State<RoomCount, TDistance>&state, u64 seen, size_t roomIndex, s16 remainingTime, u32 totalSteam, PermMap& outMap) {
         if (remainingTime <= 0) {
             outMap[seen] = std::max(outMap[seen], totalSteam);
             return;
@@ -105,7 +109,7 @@ SOLUTION(2022, 16) {
             return;
         }
 
-        for (const auto& [nextRoomName, nextIndex] : state.IndexMap) {
+        for (const auto& [nextRoomName, nextIndex] : state.IndexMap.Entries()) {
             if (Constexpr::IsBitSet(seen, nextIndex)) continue;
             auto distance = state.DistanceMap.at(roomIndex).at(nextIndex) + 1;
             auto nextTime = static_cast<s16>(remainingTime - distance);
@@ -118,11 +122,11 @@ SOLUTION(2022, 16) {
     constexpr u32 FindBestSolo(const auto& lines) {
         auto state = ParseState<RoomCount, TDistance>(lines);
         auto startIndex = state.IndexMap.at("AA");
-        Constexpr::SmallMap<u64, u32> permutations;
+        PermMap permutations;
 
         RecursePermutations<RoomCount, TDistance>(state, 0, startIndex, 30, 0, permutations);
         std::vector<std::pair<u64, u32>> pairs;
-        for (const auto& [valves, value] : permutations) {
+        for (const auto& [valves, value] : permutations.Entries()) {
             auto withoutStart = valves - (u64(1) << startIndex);
             pairs.push_back(std::make_pair(withoutStart, value));
         }
@@ -138,12 +142,12 @@ SOLUTION(2022, 16) {
     constexpr u32 FindBestPair(const auto&lines) {
         auto state = ParseState<RoomCount, TDistance>(lines);
         auto startIndex = state.IndexMap.at("AA");
-        Constexpr::SmallMap<u64, u32> permutations;
+        PermMap permutations;
 
         RecursePermutations<RoomCount, TDistance>(state, 0, startIndex, 26, 0, permutations);
 
         std::vector<std::pair<u64, u32>> pairs;
-        for (const auto& [valves, value] : permutations) {
+        for (const auto& [valves, value] : permutations.Entries()) {
             auto withoutStart = valves - (u64(1) << startIndex);
             pairs.push_back(std::make_pair(withoutStart, value));
         }

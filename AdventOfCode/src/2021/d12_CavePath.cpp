@@ -27,7 +27,7 @@ SOLUTION(2021, 12) {
         std::vector<State> current;
         current.push_back({ 0, "s"});
 
-        Constexpr::BigSet<std::string> seen;
+        Constexpr::Set<std::string> seen;
         size_t result = 0;
         u8 dupBit = 27;
 

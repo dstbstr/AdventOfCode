@@ -1,7 +1,7 @@
 #include "Common.h"
 
 SOLUTION(2018, 20) {
-    using Grid = Constexpr::SmallMap<Coord, std::vector<Coord>>;
+	using Grid = Constexpr::Map<Coord, std::vector<Coord>, 16'384>;
 
     constexpr void Connect(Coord & a, const Coord & b, Grid & grid) {
         grid[a].push_back(b);
@@ -32,7 +32,7 @@ SOLUTION(2018, 20) {
         Coord origin = { 0, 0 };
         Recurse(line, index, origin, grid);
 
-        Constexpr::SmallSet<Coord> visited;
+        Constexpr::Set<Coord, 16'384> visited;
         Constexpr::Queue<std::pair<Coord, int>> queue;
         queue.push({ origin, 0 });
 
@@ -60,6 +60,7 @@ SOLUTION(2018, 20) {
         return Solve(lines[0], [](size_t length, size_t& r) {
             r += length >= 1000;
         });
+
     }
 
     /*

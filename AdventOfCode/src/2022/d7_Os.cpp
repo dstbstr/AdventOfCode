@@ -7,7 +7,7 @@ SOLUTION(2022, 7) {
             size_t TotalFileSize = 0;
         };
 
-        Constexpr::SmallMap<std::string, Dir> Paths;
+        Constexpr::Map<std::string, Dir, 1000> Paths;
         Constexpr::Stack<std::string> StackPath;
 
         constexpr Fs(const auto& lines) {
@@ -30,7 +30,7 @@ SOLUTION(2022, 7) {
             size_t usedSpace = Paths.at("/").TotalFileSize;
             size_t neededSize = targetSpace - (allSpace - usedSpace);
 
-            auto dirs = Paths.GetValues();
+            auto dirs = Paths.GetValues() | std::ranges::to<std::vector>();
             return RunAllReturnMin(dirs, [neededSize](const Dir& d) {
                 return d.TotalFileSize > neededSize ? d.TotalFileSize : std::numeric_limits<size_t>::max();
                 });

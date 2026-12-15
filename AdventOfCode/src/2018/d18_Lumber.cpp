@@ -97,7 +97,7 @@ SOLUTION(2018, 18) {
     PART(2) {
         auto src = Flatten(lines);
         auto dest = src;
-        Constexpr::SmallSet<std::string> seen;
+        Constexpr::Set<std::string, 1000> seen;
         size_t cycleStart = 0;
         while (true) {
             if (!seen.insert(src)) break;

@@ -1,27 +1,6 @@
 #include "Common.h"
 
-SOLUTION(2019, 10) {
-    /*
-    Angle between two points is just the slope, Rise/Run
-    Two asteroids are on the same line if they share a slope (fully reduced)
-    The closest is the asteroid with the relative position closest to the slope (5,15 and 1,3 are the same slope, but 1,3 doesn't need to be reduced)
-    To find the 200th asteroid, sort the targets by quadrant, then by slope (Rise/Run)
-    */
-    using Map = std::vector<Coord>;
-    using VisibilityMap = Constexpr::SmallMap<Coord, Constexpr::SmallMap<Coord, bool>>;
-
-    constexpr Map ParseMap(const auto& lines) {
-        Map result;
-        for (auto row = 0ull; row < lines.size(); row++) {
-            for (auto col = 0ull; col < lines[row].size(); col++) {
-                if (lines[row][col] == '#') {
-                    result.push_back({ static_cast<s64>(col), static_cast<s64>(row) });
-                }
-            }
-        }
-        return result;
-    }
-
+namespace Year2019Day10 {
     struct Target {
         Coord Pos;
         Coord Slope;
@@ -42,6 +21,38 @@ SOLUTION(2019, 10) {
             return Slope == other.Slope;
         }
     };
+}
+namespace Constexpr {
+	template<>
+	struct Hasher<Year2019Day10::Target> {
+		constexpr size_t operator()(const Year2019Day10::Target& t) const {
+			return Hasher<Coord>()(t.Slope);
+		}
+	};
+}
+
+SOLUTION(2019, 10) {
+    /*
+    Angle between two points is just the slope, Rise/Run
+    Two asteroids are on the same line if they share a slope (fully reduced)
+    The closest is the asteroid with the relative position closest to the slope (5,15 and 1,3 are the same slope, but 1,3 doesn't need to be reduced)
+    To find the 200th asteroid, sort the targets by quadrant, then by slope (Rise/Run)
+    */
+    using Map = std::vector<Coord>;
+	using VisibilityMap = Constexpr::Map<Coord, Constexpr::Map<Coord, bool>, 512>;
+
+    constexpr Map ParseMap(const auto& lines) {
+        Map result;
+        for (auto row = 0ull; row < lines.size(); row++) {
+            for (auto col = 0ull; col < lines[row].size(); col++) {
+                if (lines[row][col] == '#') {
+                    result.push_back({ static_cast<s64>(col), static_cast<s64>(row) });
+                }
+            }
+        }
+        return result;
+    }
+
 
     constexpr Target MakeTarget(Coord start, Coord end) {
         auto relative = Coord{ end.X - start.X, end.Y - start.Y };
@@ -57,7 +68,7 @@ SOLUTION(2019, 10) {
 
     constexpr std::vector<Target> FindMostTargets(const Map& map) {
         std::vector<Target> result;
-        Constexpr::SmallSet<Target> targets;
+		Constexpr::Set<Target, 512> targets;
         size_t count = 0;
         for (const auto& start : map) {
             targets.clear();
@@ -65,7 +76,7 @@ SOLUTION(2019, 10) {
                 if (start == end) continue;
                 auto t = MakeTarget(start, end);
                 if (!targets.insert(t)) {
-                    auto& existing = targets[t];
+                    auto& existing = targets.at(t);
                     if (t.Distance < existing.Distance) { //only keep the closest target
                         existing = t;
                     }
@@ -74,8 +85,7 @@ SOLUTION(2019, 10) {
 
             if (count < targets.size()) {
                 count = targets.size();
-
-                result = std::vector<Target>(targets.begin(), targets.end());
+                result = targets.GetValues() | std::ranges::to<std::vector>();
             }
         }
 

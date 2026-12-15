@@ -9,24 +9,18 @@ SOLUTION(2017, 12) {
 
     PART(1) {
         auto connections = ParseLines(lines, ParseLine);
-        return FloodFill(0, [&connections](u32 pipe) { return connections[pipe]; }).size();
+        return FloodFill<u32, 1'000>(0, [&connections](u32 pipe) { return connections[pipe]; }).size();
     }
 
     PART(2) {
         auto connections = ParseLines(lines, ParseLine);
         auto remainingGroups = std::views::iota(0u, static_cast<u32>(connections.size()))
             | std::ranges::to<std::vector<u32>>();
-        /*
-        std::vector<u32> remainingGroups;
-        for (size_t i = 0u; i < connections.size(); i++) {
-            remainingGroups.push_back(static_cast<u32>(i));
-        }
-        */
 
         u32 groupCount = 0;
         while (!remainingGroups.empty()) {
             groupCount++;
-            auto group = FloodFill(remainingGroups.back(), [&connections](u32 pipe) { return connections[pipe]; });
+            auto group = FloodFill<u32, 1'000>(remainingGroups.back(), [&connections](u32 pipe) { return connections[pipe]; });
             std::erase_if(remainingGroups, [&group](u32 val) {
                 return std::find(group.cbegin(), group.cend(), val) != group.cend();
                 });

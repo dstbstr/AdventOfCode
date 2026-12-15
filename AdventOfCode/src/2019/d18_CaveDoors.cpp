@@ -141,7 +141,7 @@ SOLUTION(2019, 18) {
 
         constexpr size_t Solve() {
             Constexpr::PriorityQueue<Path> q;
-            Constexpr::BigSet<Path, 500'000, PathHash> seen;
+            Constexpr::Set<Path, 500'000, PathHash> seen;
             Path initial{ {}, NoKeys, 0 };
             //for (const auto& [node, pos] : mKeyNodes) {
             for(const auto& [node, pos] : mKeyNodes.Entries()) {
@@ -172,9 +172,9 @@ SOLUTION(2019, 18) {
         std::vector<std::string> mGrid;
         RowCol mLimits{};
 
-        Constexpr::BigSet<RowCol, 5'000> mSeen{};
-        Constexpr::BigMap<RowCol, std::vector<Path>, 100> mEdgeCache{};
-        Constexpr::BigMap<char, RowCol, 100> mKeyNodes{};
+        Constexpr::Set<RowCol, 5'000> mSeen{};
+        Constexpr::Map<RowCol, std::vector<Path>, 100> mEdgeCache{};
+        Constexpr::Map<char, RowCol, 100> mKeyNodes{};
 
         KeyCollection AllKeys{};
         KeyCollection NoKeys{};

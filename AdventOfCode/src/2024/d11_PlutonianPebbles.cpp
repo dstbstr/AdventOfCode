@@ -3,7 +3,7 @@
 #include "Core/Concepts.h"
 
 SOLUTION(2024, 11) {
-	using Seen = Constexpr::BigMap<u64, std::vector<u64>>;
+	using Seen = Constexpr::Map<u64, std::vector<u64>>;
 
 	constexpr std::pair<u64, std::optional<u64>> Next(u64 num) {
 		if (num == 0) return {1, std::nullopt};

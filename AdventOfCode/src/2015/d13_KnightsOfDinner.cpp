@@ -1,9 +1,10 @@
 #include "Common.h"
 
 SOLUTION(2015, 13) {
-    using PreferenceMap = Constexpr::SmallMap<std::string, Constexpr::SmallMap<std::string, s32>>;
+	using PreferenceMap = Constexpr::Map<std::string, Constexpr::Map<std::string, s32, 10>, 10>;
+    using PersonSet = Constexpr::Set<std::string, 10>;
 
-    constexpr void ParsePerson(std::string_view line, PreferenceMap& preferences, Constexpr::SmallSet<std::string>& allPeople) {
+    constexpr void ParsePerson(std::string_view line, PreferenceMap& preferences, PersonSet& allPeople) {
         //Alice would gain 2 happiness units by sitting next to Bob.
         auto s = Constexpr::Split(line, " ");
         auto lhs = std::string(s[0]);
@@ -20,9 +21,9 @@ SOLUTION(2015, 13) {
         preferences[lhs][rhs] = amount;
     }
 
-    constexpr void AddSelf(PreferenceMap& preferences, Constexpr::SmallSet<std::string>& allPeople) {
+    constexpr void AddSelf(PreferenceMap& preferences, PersonSet& allPeople) {
         std::string self = "You";
-        for (const auto& person : allPeople) {
+        for (const auto& person : allPeople.GetValues()) {
             preferences[self][person] = 0;
             preferences[person][self] = 0;
         }
@@ -46,7 +47,7 @@ SOLUTION(2015, 13) {
 
     constexpr u32 FindBestSeating(const auto& lines, bool includeSelf) {
         PreferenceMap preferences;
-        Constexpr::SmallSet<std::string> allPeople;
+        PersonSet allPeople;
 
         for (const auto& line : lines) {
             ParsePerson(line, preferences, allPeople);
@@ -55,7 +56,7 @@ SOLUTION(2015, 13) {
             AddSelf(preferences, allPeople);
         }
 
-        auto arrangement = std::vector<std::string>{ allPeople.cbegin(), allPeople.cend() };
+        auto arrangement = allPeople.GetValues() | std::ranges::to<std::vector>();
         std::sort(arrangement.begin(), arrangement.end());
         s32 result = -99999;
 

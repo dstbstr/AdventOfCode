@@ -1,6 +1,5 @@
 #include "Common.h"
-//#include "Core/Algorithms/AStar.h"
-#include "Core/Algorithms/AStar2.h"
+#include "Core/Algorithms/AStar.h"
 
 namespace Year2026Day10 {
 	struct State {
@@ -121,18 +120,7 @@ SOLUTION(2026, 10) {
 			.Neighbor = nFunc
 		};
 
-#if DEBUG
-		size_t peakSize = 0;
-		auto result = AStar::PathCost<200'000, true>(params, &peakSize);
-		LOG_VAL("Peak Size: " + Constexpr::ToString(peakSize));
-		if (!result) throw "No path found";
-		return *result;
-#else
-		auto result = AStar::PathCost<200'000>(params);
-		if (!result) throw "No path found";
-		return *result;
-#endif
-
+		return AStar::PathCost<200'000>(params).value();
 	}
 
 	constexpr u64 Solve(const std::vector<std::string>& lines, bool part2) {

@@ -4,7 +4,7 @@ SOLUTION(2022, 24) {
     enum struct Direction { Up, Down, Left, Right };
 
     using BlizzardDirection = std::vector<std::vector<bool>>;
-    using Blizzard = Constexpr::SmallMap<Direction, BlizzardDirection>;
+	using Blizzard = Constexpr::Map<Direction, BlizzardDirection, 4>;
 
     constexpr RowCol GetStart() {
         return { 0, 1 };
@@ -184,7 +184,7 @@ SOLUTION(2022, 24) {
     }
 
     constexpr u32 Travel(const Blizzard & blizzard, RowCol start, RowCol exit, RowCol limits, u32 startTime) {
-        Constexpr::BigMap<RowCol, std::vector<u32>, 10'000> openTimePoints;
+        Constexpr::Map<RowCol, std::vector<u32>, 10'000> openTimePoints;
         for (auto i = 0; i < 400; i++) {
             auto open = GetOpenPositions(GetBlizzardAtTime(blizzard, i + startTime));
             openTimePoints[start].push_back(i + startTime);
@@ -195,8 +195,8 @@ SOLUTION(2022, 24) {
         }
 
         std::vector<RowCol> current = { start };
-        Constexpr::SmallSet<RowCol> next;
-        Constexpr::SmallMap<RowCol, RowCol> moveFrom;
+        Constexpr::Set<RowCol, 1000> next;
+        Constexpr::Map<RowCol, RowCol, 10000> moveFrom;
 
         while (true) {
             //std::cout << "Minute " << startTime << "\n";
@@ -217,7 +217,7 @@ SOLUTION(2022, 24) {
             }
             startTime++;
             current.clear();
-            std::copy(next.begin(), next.end(), std::back_inserter(current));
+			std::ranges::copy(next.GetValues(), std::back_inserter(current));
             next.clear();
 
             if (current.empty()) {

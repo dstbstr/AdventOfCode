@@ -2,8 +2,8 @@
 #include <Core/Constexpr/ConstexprBits.h>
 
 SOLUTION(2025, 10) {
-	using Cache = Constexpr::BigMap<std::vector<u32>, u32, 5'000>;
-	using Patterns = Constexpr::BigMap<u32, std::vector<std::pair<std::vector<u32>, u32>>, 5'000>;
+	using Cache = Constexpr::Map<std::vector<u32>, u32, 5'000>;
+	using Patterns = Constexpr::Map<u32, std::vector<std::pair<std::vector<u32>, u32>>, 5'000>;
 
 	struct Machine {
 		u32 Desired;

@@ -6,7 +6,7 @@ SOLUTION(2019, 13) {
     enum struct TileType { Empty, Wall, Block, Paddle, Ball };
 
     struct Game {
-        Constexpr::SmallMap<Coord, TileType> Board;
+		Constexpr::Map<Coord, TileType, 10'000> Board;
         s64 Score = 0;
     };
 
@@ -49,7 +49,7 @@ SOLUTION(2019, 13) {
 
     constexpr Coord origin = { 0, 0 };
     Coord FindFirst(const Game & game, TileType targetType) {
-        for (const auto& [pos, type] : game.Board) {
+        for (const auto& [pos, type] : game.Board.Entries()) {
             if (type == targetType) {
                 return pos;
             }
@@ -80,10 +80,9 @@ SOLUTION(2019, 13) {
         Game game;
         UpdateGame(game, instructions, args);
 
-        
-        return std::count_if(game.Board.begin(), game.Board.end(), [](const auto& kvp) {
-            return kvp.second == TileType::Block;
-            });
+		return std::ranges::count_if(game.Board.Entries(), [](const auto& kvp) {
+			return kvp.second == TileType::Block;
+		});
     }
 
     PART(2) {

@@ -126,11 +126,11 @@ SOLUTION(2018, 24) {
 
         return result;
     }
-    using Battle = Constexpr::SmallMap<u32, Group>;
+	using Battle = Constexpr::Map<u32, Group, 512>;
 
     constexpr bool IsBattleRunning(const Battle& battle) {
         bool hasImmune = false, hasInfection = false;
-        for (const auto& [id, group] : battle) {
+        for (const auto& [id, group] : battle.Entries()) {
             if (group.IsAlive() && group.Team == Team::Immune) {
                 hasImmune = true;
                 if (hasInfection) return true;
@@ -145,7 +145,7 @@ SOLUTION(2018, 24) {
     }
 
     constexpr Team FindWinner(const Battle& battle) {
-        for (const auto& [id, group] : battle) {
+        for (const auto& [id, group] : battle.Entries()) {
             if (group.IsAlive()) {
                 return group.Team;
             }
@@ -205,7 +205,7 @@ SOLUTION(2018, 24) {
         };
 
         std::vector<Group> groups;
-        for (auto& [id, group] : battle) {
+        for (auto& [id, group] : battle.Entries()) {
             if (!group.IsAlive()) continue;
             group.CurrentTarget = 0;
             group.IsTargeted = false;
@@ -238,7 +238,7 @@ SOLUTION(2018, 24) {
     }
 
     constexpr u32 CountRemainingUnits(const Battle& battle) {
-        return std::accumulate(battle.begin(), battle.end(), 0, [](u32 previous, auto& p) {return previous + p.second.UnitCount; });
+		return std::ranges::fold_left(battle.Entries(), 0u, [](u32 previous, const auto& p) {return previous + p.second.UnitCount; });
     }
 
     PART(1) {
@@ -259,7 +259,7 @@ SOLUTION(2018, 24) {
         while (true) {
             boost++;
             auto battle = initialBattle;
-            for (auto& [id, group] : battle) {
+            for (auto& [id, group] : battle.Entries()) {
                 if (group.Team == Team::Immune) {
                     group.AttackDamage += boost;
                 }

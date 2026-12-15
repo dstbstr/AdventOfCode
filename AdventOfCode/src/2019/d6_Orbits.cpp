@@ -1,10 +1,11 @@
 #include "Common.h"
 
 SOLUTION(2019, 6) {
-    using Map = Constexpr::SmallMap<std::string, std::string>;
-    using Cache = Constexpr::SmallMap<std::string, u32>;
+	using Map = Constexpr::Map<std::string, std::string, 10'000>;
+	using Cache = Constexpr::Map<std::string, u32, 10'000>;
+	using AllSet = Constexpr::Set<std::string, 10'000>;
 
-    constexpr void BuildMap(const auto& lines, Map & outMap, Constexpr::SmallSet<std::string>& outSet) {
+    constexpr void BuildMap(const auto& lines, Map & outMap, AllSet& outSet) {
         for (const auto& line : lines) {
             auto split = Constexpr::Split(line, ")");
             std::string lhs = std::string(split[0]);
@@ -30,10 +31,10 @@ SOLUTION(2019, 6) {
     }
 
     constexpr void BuildData(const auto& lines, Map& outMap, Cache& outCache) {
-        Constexpr::SmallSet<std::string> all;
+        AllSet all;
         BuildMap(lines, outMap, all);
 
-        for (const auto& str : all) {
+        for (const auto& str : all.GetValues()) {
             CalculatePath(str, outMap, outCache);
         }
     }

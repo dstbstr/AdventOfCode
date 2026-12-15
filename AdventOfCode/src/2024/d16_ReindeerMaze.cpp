@@ -56,20 +56,15 @@ SOLUTION(2024, 16) {
 	}
 
 	constexpr std::vector<State> FindShortestPath(const std::vector<std::string>& map, State start, RowCol end) {
-		auto costFunc = [](const State& from, const State& to) -> size_t { return from.Dir == to.Dir ? 1 : 1001; };
-		auto doneFunc = [](const State& pos, const State& end) { return pos.Pos == end.Pos; };
-		auto hFunc = [](const State& pos, const State& end) { return pos.Cost + MDistance(pos.Pos, end.Pos); };
-		AStarParameters<State, std::vector<std::string>> params{
-			.map = map,
-			.start = start,
-			.end = State{end, Facing::Right, 0 },
-			.costFunc = costFunc,
-			.doneFunc = doneFunc,
-			.hFunc = hFunc,
-			.nFunc = GetNextSteps
+		auto params = AStar::Params{
+			.Start = start,
+			.End = State{ end, Facing::Right, 0 },
+			.Cost = [](const State& from, const State& to) { return from.Dir == to.Dir ? 1u : 1001u; },
+			.Done = [&](const State& s, const State& ) { return s.Pos == end; },
+			.Heuristic = [&](const State& s) { return MDistance(s.Pos, end); },
+			.Neighbor = [&](const State& state) { return GetNextSteps(map, state); }
 		};
-
-		return AStarMin<100'000>(params).value_or(std::vector<State>{});
+		return AStar::Path<200'00>(params).value_or({}).Path;
 	}
 
 	PART(1) {
@@ -83,7 +78,7 @@ SOLUTION(2024, 16) {
 		auto [start, end] = FindStartEnd(lines);
 		auto bestPath = FindShortestPath(lines, State{ start, Facing::Right, 0 }, end);
 
-		Constexpr::BigSet<RowCol, 5'000> unique;
+		Constexpr::Set<RowCol, 5'000> unique;
 		for (const auto& state : bestPath) {
 			unique.insert(state.Pos);
 		}

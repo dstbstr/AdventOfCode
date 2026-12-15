@@ -1,7 +1,7 @@
 #include "Common.h"
 
 SOLUTION(2018, 12) {
-    using Rules = Constexpr::SmallMap<std::string, char>;
+    using Rules = Constexpr::Map<std::string, char, 32>;
     static const std::string Prefix = "......"s;
     static const size_t PrefixSize = Prefix.size();
 

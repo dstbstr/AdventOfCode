@@ -1,7 +1,7 @@
 #include "Common.h"
 
 SOLUTION(2024, 23) {
-	using Graph = Constexpr::BigMap<std::string_view, std::vector<std::string_view>, 1000>;
+	using Graph = Constexpr::Map<std::string_view, std::vector<std::string_view>, 1000>;
 	constexpr Graph GraphConnections(const std::vector<std::string>& lines) {
 		Graph graph;
 		for(const auto& line : lines) {

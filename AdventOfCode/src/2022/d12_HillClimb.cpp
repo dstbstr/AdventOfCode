@@ -74,12 +74,14 @@ SOLUTION(2022, 12) {
 
     template<size_t Rows, size_t Cols>
     constexpr u32 Bfs(const std::array<std::array<char, Cols>, Rows>&map, size_t startIndex, size_t endIndex) {
-        Constexpr::SmallSet<size_t> visited{ startIndex };
+        //Constexpr::SmallSet<size_t> visited{ startIndex };
+		Constexpr::Set<size_t, Rows* Cols> visited{ startIndex };
         size_t row, col;
         Constexpr::GetRowCol<Rows, Cols>(startIndex, row, col);
 
         std::vector<size_t> current{startIndex};
-        Constexpr::SmallSet<size_t> next{};
+        //Constexpr::SmallSet<size_t> next{};
+		Constexpr::Set<size_t, Rows* Cols> next{};
 
         u32 steps = 0;
         while (true) {
@@ -99,7 +101,7 @@ SOLUTION(2022, 12) {
             }
 
             current.clear();
-            for (auto index : next) {
+            for (auto index : next.GetValues()) {
                 if (visited.insert(index)) {
                     current.push_back(index);
                 }

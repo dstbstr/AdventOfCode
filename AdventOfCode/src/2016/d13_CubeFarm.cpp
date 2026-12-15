@@ -15,7 +15,7 @@ SOLUTION(2016, 13) {
     }
 
     constexpr u32 Bfs(u32 key, UCoord target) {
-        Constexpr::BigSet<UCoord, 1000> seen;
+        Constexpr::Set<UCoord, 1000> seen;
         struct State { UCoord Pos; u32 depth; };
         Constexpr::Queue<State> moves;
         moves.push({ {1, 1}, 0 });
@@ -34,7 +34,7 @@ SOLUTION(2016, 13) {
     }
 
     constexpr u32 CountUniquePositions(u32 key, u32 maxSteps) {
-        Constexpr::BigSet<UCoord, 1000> seen;
+        Constexpr::Set<UCoord, 1000> seen;
 		struct State { UCoord Pos; u32 depth; };
         Constexpr::Queue<State> moves;
         moves.push({ {1, 1}, 0 });

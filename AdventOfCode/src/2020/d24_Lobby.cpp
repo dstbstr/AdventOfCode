@@ -24,7 +24,7 @@ SOLUTION(2020, 24) {
         }
         return result;
     }
-    using Grid = Constexpr::SmallSet<PointyHex::Pos>;
+	using Grid = Constexpr::Set<PointyHex::Pos, 10'000>;
 
     constexpr Grid GetInitialGrid(const auto& lines) {
         Grid result{};
@@ -48,15 +48,15 @@ SOLUTION(2020, 24) {
     }
 
     constexpr void Next(Grid& grid) {
-        Constexpr::SmallMap<PointyHex::Pos, u8> neighborCounts;
-        for (auto pos : grid) {
+        Constexpr::Map<PointyHex::Pos, u8, 10> neighborCounts;
+        for (auto pos : grid.GetValues()) {
             auto neighbors = GetAllNeighbors(pos);
             for (auto n : neighbors) {
                 neighborCounts[n]++;
             }
         }
         Grid next;
-        for (auto& [pos, count] : neighborCounts) {
+        for (auto& [pos, count] : neighborCounts.Entries()) {
             if (count == 2 || (count == 1 && grid.contains(pos))) {
                 next.insert(pos);
             }

@@ -33,11 +33,11 @@ int main(int argc, char** argv) {
         auto outErrors = LogStream(Log::Error);
 		return CliParser::Run(argc, argv, outErrors);
     } else {
-        //auto runner = SolutionRunner(2026, std::make_unique<ExeInputReader>());
-        //runner.Run(RunSettings::RunAll);
+        auto runner = SolutionRunner(2026, std::make_unique<ExeInputReader>());
+        runner.Run(RunSettings::RunAll);
 
-        auto runner = SolutionRunner(2026, 12, std::make_unique<ExeInputReader>());
-        runner.Run(RunSettings::RunOne);
+        //auto runner = SolutionRunner(2024, 20, std::make_unique<ExeInputReader>());
+        //runner.Run(RunSettings::RunOne);
         
 		//auto runner = BenchmarkRunner(std::make_unique<ExeInputReader>(), 2026, 9, 3s);
   //      runner.Compare(2, 3);

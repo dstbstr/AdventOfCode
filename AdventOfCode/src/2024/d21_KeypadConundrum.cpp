@@ -40,7 +40,7 @@ SOLUTION(2024, 21) {
 	// it is better to go <^ than ^< because ^ is closer to A than < is
 	// same with <v over v<
 
-	using Paths = Constexpr::SmallMap<char, Constexpr::SmallMap<char, std::string>>;
+	using Paths = Constexpr::Map<char, Constexpr::Map<char, std::string, 20>, 20>;
 	Paths shortestPath = []() {
 		Paths result{};
 
@@ -139,16 +139,16 @@ SOLUTION(2024, 21) {
 		
 		result['<']['<'] = "";
 
-		Constexpr::SmallMap<char, Constexpr::SmallMap<char, std::string>> inverses;
+		Paths inverses;
 
-		for(const auto& [from, toPaths] : result) {
-			for (const auto& [to, path] : toPaths) {
+		for(const auto& [from, toPaths] : result.Entries()) {
+			for (const auto& [to, path] : toPaths.Entries()) {
 				inverses[to][from] = Inverse(path);
 			}
 		}
 
-		for(const auto& [from, toPaths] : inverses) {
-			for(const auto& [to, path] : toPaths) {
+		for(const auto& [from, toPaths] : inverses.Entries()) {
+			for(const auto& [to, path] : toPaths.Entries()) {
 				result[from][to] = path;
 			}
 		}
@@ -167,7 +167,7 @@ SOLUTION(2024, 21) {
 		return result;
 	}
 
-	using Pairs = Constexpr::SmallMap<char, Constexpr::SmallMap<char, u64>>;
+	using Pairs = Constexpr::Map<char, Constexpr::Map<char, u64, 10>, 10>;
 	constexpr Pairs MakePairs(const std::string& inst) {
 		Pairs result{};
 		auto current = 'A';
@@ -185,8 +185,8 @@ SOLUTION(2024, 21) {
 		// from the shortestPaths
 		// i.e. if 7:9 is ">>A", then we have A:>=1, >:>=1, >:A=1
 		Pairs result{};
-		for(const auto& [from, toCount] : pairs) {
-			for (const auto& [to, count] : toCount) {
+		for(const auto& [from, toCount] : pairs.Entries()) {
+			for (const auto& [to, count] : toCount.Entries()) {
 				char current = 'A';
 				for (auto next : shortestPath[from][to]) {
 					result[current][next] += count;
@@ -208,8 +208,8 @@ SOLUTION(2024, 21) {
 				pairs = Next(pairs);
 			}
 			u64 length = 0;
-			for (const auto& [from, toCount] : pairs) {
-				for (const auto& [to, count] : toCount) {
+			for (const auto& [from, toCount] : pairs.Entries()) {
+				for (const auto& [to, count] : toCount.Entries()) {
 					length += count;
 				}
 			}

@@ -98,7 +98,7 @@ SOLUTION(2018, 21) {
         u64 previousMask, initialValue, multiplier;
         GatherValues(lines, previousMask, initialValue, multiplier);
 
-        Constexpr::SmallSet<u64> seen;
+        Constexpr::Set<u64, 100'000> seen;
         u64 n = 0;
         u64 n2 = 0;
         while (true) {

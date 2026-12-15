@@ -1,7 +1,7 @@
 #include "Common.h"
 
 SOLUTION(2015, 7) {
-    using Map = Constexpr::SmallMap<std::string, std::string>;
+	using Map = Constexpr::Map<std::string, std::string, 1'000>;
 
     constexpr void Resolve(const std::string& expr, Map& mapping);
 

@@ -34,7 +34,7 @@ SOLUTION(2017, 21) {
         return std::string({ in[2], in[1], in[0], in[3], in[6], in[5], in[4], in[7], in[10], in[9], in[8] });
     }
 
-    using Transforms = Constexpr::SmallMap<std::string, std::string>;
+	using Transforms = Constexpr::Map<std::string, std::string, 1'000>;
 
     constexpr Transforms GetTransforms(const auto& lines) {
         Transforms result;
@@ -201,7 +201,8 @@ SOLUTION(2017, 21) {
     constexpr auto Solve(const auto& lines, size_t iterations) {
         auto transforms = GetTransforms(lines);
 
-        Constexpr::SmallMap<std::string, std::vector<std::string>> cache{};
+		Constexpr::Map<std::string, std::vector<std::string>, 1'000> cache{};
+        
         std::vector<std::string> q{Start};
         std::vector<std::string> next;
 

@@ -53,7 +53,7 @@ SOLUTION(2021, 9) {
                 if (nums[row][col] == 9) continue;
                 RowCol rc{ row, col };
 
-                auto region = FloodFill<RowCol>(rc, n);
+                auto region = FloodFill<RowCol, 1'000>(rc, n);
                 sizes.push_back(region.size());
                 for (const auto& pos : region) {
                     nums[pos.Row][pos.Col] = 9;

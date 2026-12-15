@@ -19,7 +19,7 @@ using namespace std::string_literals;
 	} while(0)
 
 template<typename Key, typename Value, size_t Capacity, typename Hash = Constexpr::Hasher<Key>>
-constexpr void PrintMap(const Constexpr::BigMap<Key, Value, Capacity, Hash>& map, char exists, char missing) {
+constexpr void PrintMap(const Constexpr::Map<Key, Value, Capacity, Hash>& map, char exists, char missing) {
 	Key min, max;
 	GetLimitsFromMap(map, min, max);
 	for (auto row = min.Y; row <= max.Y; row++) {

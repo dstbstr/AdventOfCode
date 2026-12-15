@@ -147,7 +147,7 @@ SOLUTION(2022, 17) {
         s64 top = 0;
         u32 period = 0;
 
-        Constexpr::BigSet<std::string> seen{};
+        Constexpr::Set<std::string> seen{};
         std::vector<size_t> recentDeltas{};
 
         std::string mostRecentAdd = "";

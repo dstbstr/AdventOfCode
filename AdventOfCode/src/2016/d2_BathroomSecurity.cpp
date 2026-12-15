@@ -11,7 +11,7 @@ SOLUTION(2016, 2) {
         }
     }
 
-    using LookupType = Constexpr::SmallMap<std::string, Constexpr::SmallMap<Facing, std::string>>;
+	using LookupType = Constexpr::Map<std::string, Constexpr::Map<Facing, std::string, 100>, 100>;
 
     template<size_t Rows, size_t Cols>
     constexpr LookupType BuildMap(const std::vector<std::string>& input) {

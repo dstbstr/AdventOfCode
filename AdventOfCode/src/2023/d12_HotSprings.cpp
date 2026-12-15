@@ -1,7 +1,7 @@
 #include "Common.h"
 
 SOLUTION(2023, 12) {
-    using Cache = Constexpr::SmallMap<std::tuple<size_t, size_t, size_t>, size_t>;
+	using Cache = Constexpr::Map<std::tuple<size_t, size_t, size_t>, size_t, 10'000>;
 
     constexpr size_t Recurse(const std::string& line, const std::vector<u32>& counts, Cache& cache, size_t pos, size_t grpIdx, size_t currentLength) {
         if (pos == line.size()) {

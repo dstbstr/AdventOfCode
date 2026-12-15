@@ -16,7 +16,7 @@ SOLUTION(2024, 20) {
 		return { start, end };
 	}
 
-	using CostMap = Constexpr::BigMap<RowCol, u32, 20'000>;
+	using CostMap = Constexpr::Map<RowCol, u32, 20'000>;
 	constexpr CostMap GetCostMap(const Grid& lines) {
 		auto grid = lines;
 		auto [start, end] = FindStartEnd(grid);
@@ -44,6 +44,7 @@ SOLUTION(2024, 20) {
 		u32 result = 0;
 		for(const auto& [lhsPos, lhsProgress] : costMap.Entries()) {
 			for (const auto& [rhsPos, rhsProgress] : costMap.Entries()) {
+				if(rhsProgress <= lhsProgress) continue;
 				auto distance = MDistance(lhsPos, rhsPos);
 				if(distance <= maxSteps) {
 					auto saved = Constexpr::AbsDistance(lhsProgress, rhsProgress);

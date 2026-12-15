@@ -4,7 +4,7 @@
 #include <ranges>
 
 SOLUTION(2024, 6) {
-	using Map = Constexpr::BigSet<RowCol, 100000>;
+	using Map = Constexpr::Set<RowCol, 100000>;
 
 	constexpr RowCol FindGuardStart(const std::vector<std::string>&lines) {
 		for (size_t row = 0; row < lines.size(); row++) {
@@ -163,7 +163,7 @@ SOLUTION(2024, 6) {
 
 	template<size_t N>
 	constexpr bool HasLoop(const std::pair<Obstructions<N>, Obstructions<N>>& obstructions, RowCol start) {
-		Constexpr::BigSet<RowCol, 10000> visited;
+		Constexpr::Set<RowCol, 10000> visited;
 		auto dir = Facing::Up;
 		auto current = start;
 		while(true) {
@@ -183,7 +183,7 @@ SOLUTION(2024, 6) {
 
 	template<size_t N>
 	constexpr bool HasLoop2(const std::pair<Obstructions<N>, Obstructions<N>>& obstructions, RowCol start, Facing dir) {
-		Constexpr::BigSet<RowCol, 10000> visited;
+		Constexpr::Set<RowCol, 10000> visited;
 		auto current = start;
 		while (true) {
 			if (visited.contains(current)) return true;

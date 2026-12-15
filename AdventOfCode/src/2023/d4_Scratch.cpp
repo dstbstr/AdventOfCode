@@ -3,12 +3,12 @@
 SOLUTION(2023, 4) {
     struct Card {
         u32 Id = 0;
-        Constexpr::SmallSet<u32> Winners;
-        Constexpr::SmallSet<u32> Numbers;
+		Constexpr::Set<u32, 10> Winners;
+        Constexpr::Set<u32, 100> Numbers;
 
         constexpr u32 CountMatches() const {
             u32 matches = 0;
-            for (auto num : Winners) {
+            for (auto num : Winners.GetValues()) {
                 matches += Numbers.contains(num);
             }
             return matches;

@@ -10,6 +10,11 @@ SOLUTION(2020, 20) {
         PixelGrid Pixels;
         std::array<size_t, 4> EdgeCounts{};
     };
+    using NeighborMap = Constexpr::Map<size_t, std::vector<size_t>, 200>;
+    using TileMap = Constexpr::Map<size_t, Tile, 200>;
+    using Cache = Constexpr::Set<size_t, 200>;
+
+    using TileGrid = std::vector<std::vector<Tile>>;
 
     constexpr void SetEdgeCounts(Tile & tile) {
         const auto& pixels = tile.Pixels;
@@ -41,7 +46,7 @@ SOLUTION(2020, 20) {
         return result;
     }
 
-    constexpr std::vector<bool> GetEdge(const PixelGrid & pixels, Facing dir) {
+    constexpr std::vector<bool> GetEdge(const PixelGrid& pixels, Facing dir) {
         switch (dir) {
         case Up: return pixels[0];
         case Down: return pixels.back();
@@ -73,7 +78,7 @@ SOLUTION(2020, 20) {
         return dir;
     }
 
-    constexpr bool DoEdgesMatch(const Tile & t1, const Tile & t2, Facing e1, Facing e2) {
+    constexpr bool DoEdgesMatch(const Tile& t1, const Tile& t2, Facing e1, Facing e2) {
         auto lhs = GetEdge(t1.Pixels, e1);
         auto rhs = GetEdge(t2.Pixels, e2);
         if (lhs == rhs) return true;
@@ -81,14 +86,14 @@ SOLUTION(2020, 20) {
         return lhs == rhs;
     }
 
-    constexpr bool DoEdgesMatch(const Tile & t1, const Tile & t2, Facing edge) {
+    constexpr bool DoEdgesMatch(const Tile& t1, const Tile& t2, Facing edge) {
         return DoEdgesMatch(t1, t2, edge, GetOtherEdge(edge));
     }
 
-    constexpr Constexpr::SmallMap<size_t, std::vector<size_t>> FindNeighbors(const Constexpr::SmallMap<size_t, Tile>& tiles) {
-        Constexpr::SmallMap<size_t, std::vector<size_t>> result;
-        for (const auto& [lId, lTile] : tiles) {
-            for (const auto& [rId, rTile] : tiles) {
+    constexpr NeighborMap FindNeighbors(const TileMap& tiles) {
+        NeighborMap result;
+        for (const auto& [lId, lTile] : tiles.Entries()) {
+            for (const auto& [rId, rTile] : tiles.Entries()) {
                 if (lId == rId) continue;
                 for (size_t i = 0; i < lTile.EdgeCounts.size(); i++) {
                     for (size_t j = 0; j < rTile.EdgeCounts.size(); j++) {
@@ -107,7 +112,7 @@ SOLUTION(2020, 20) {
         return result;
     }
 
-    constexpr bool DoEdgesMatchExact(const Tile & t1, const Tile & t2, Facing edge) {
+    constexpr bool DoEdgesMatchExact(const Tile& t1, const Tile& t2, Facing edge) {
         Facing otherEdge = edge;
         switch (edge) {
         case Down: otherEdge = Up; break;
@@ -119,9 +124,6 @@ SOLUTION(2020, 20) {
         return GetEdge(t1.Pixels, edge) == GetEdge(t2.Pixels, otherEdge);
     }
 
-    using TileMap = Constexpr::SmallMap<size_t, Tile>;
-    using NeighborMap = Constexpr::SmallMap<size_t, std::vector<size_t>>;
-    using TileGrid = std::vector<std::vector<Tile>>;
 
     void PrintTile(const PixelGrid & pixels) {
         for (const auto& row : pixels) {
@@ -153,12 +155,27 @@ SOLUTION(2020, 20) {
         }
     }
 
-    constexpr void FitFirstPiece(TileMap & tiles, const NeighborMap & neighbors, TileGrid & tileGrid) {
-        auto firstPiece = std::find_if(neighbors.begin(), neighbors.end(), [](const auto& kvp) { return kvp.second.size() == 2; });
+    constexpr void FitFirstPiece(TileMap& tiles, const NeighborMap& neighbors, TileGrid& tileGrid) {
+        auto entries = neighbors.Entries();
+		auto firstPiece = std::ranges::find_if(entries, [](const auto& kvp) { return kvp.second.size() == 2; });
+        if(firstPiece == entries.end()) throw "No Corner Found";
 
-        auto& lhs = tiles.at(firstPiece->first);
+        auto& lhs = tiles.at((*firstPiece).first);
         auto n = neighbors.at(lhs.Id);
         auto& rhs = tiles.at(n[0]);
+
+        bool found = false;
+        for(size_t r = 0; r < 4 && !found; r++) {
+            for(size_t l = 0; l < 4; l++) {
+				if (DoEdgesMatch(lhs, rhs, Right)) {
+					found = true;
+					break;
+				}
+				lhs.Pixels = Constexpr::Rotate(lhs.Pixels);
+			}
+            if(!found) rhs.Pixels = Constexpr::Rotate(rhs.Pixels);
+        }
+		if (!found) throw "Could not orient first piece";
         while (!DoEdgesMatch(lhs, rhs, Right)) {
             lhs.Pixels = Constexpr::Rotate(lhs.Pixels);
         }
@@ -172,7 +189,7 @@ SOLUTION(2020, 20) {
         tileGrid.push_back({ lhs, rhs });
     }
 
-    constexpr bool OrientPiece(const Tile & fixedPiece, Tile & toFit, Facing edge) {
+    constexpr bool OrientPiece(const Tile& fixedPiece, Tile& toFit, Facing edge) {
         bool found = false;
         for (auto i = 0; i < 4; i++) {
             if (DoEdgesMatch(fixedPiece, toFit, edge)) {
@@ -194,7 +211,7 @@ SOLUTION(2020, 20) {
         return true;
     }
 
-    constexpr void FitFirstRow(TileMap & tiles, const NeighborMap & neighbors, TileGrid & tileGrid, Constexpr::SmallSet<size_t>&seen) {
+    constexpr void FitFirstRow(TileMap & tiles, const NeighborMap& neighbors, TileGrid & tileGrid, Cache& seen) {
         while (true) {
             const Tile& tile = tileGrid[0].back();
             auto n = neighbors.at(tile.Id);
@@ -212,7 +229,7 @@ SOLUTION(2020, 20) {
         }
     }
 
-    constexpr void FlipFirstRowIfNeeded(TileMap & tiles, const NeighborMap & neighbors, TileGrid & tileGrid) {
+    constexpr void FlipFirstRowIfNeeded(TileMap& tiles, const NeighborMap& neighbors, TileGrid& tileGrid) {
         const auto& firstTile = tileGrid.at(0).at(0);
         auto n = neighbors.at(firstTile.Id);
         auto& nextTile = [&]() ->Tile& {
@@ -245,7 +262,7 @@ SOLUTION(2020, 20) {
         }
     }
 
-    constexpr void FitRemainingRows(TileMap & tiles, const NeighborMap & neighbors, TileGrid & tileGrid, Constexpr::SmallSet<size_t>&seen) {
+    constexpr void FitRemainingRows(TileMap& tiles, const NeighborMap& neighbors, TileGrid& tileGrid, Cache& seen) {
         auto rowSize = tileGrid[0].size();
         for (size_t row = 1u; row < rowSize; row++) {
             std::vector<Tile> currentRow;
@@ -288,7 +305,7 @@ SOLUTION(2020, 20) {
         return result;
     }
 
-    constexpr PixelGrid FindSeaMonsters(PixelGrid & image) {
+    constexpr PixelGrid FindSeaMonsters(PixelGrid& image) {
         std::vector<RowCol> positions = {
             {0, 18},
             {1, 0}, {1, 5}, {1, 6}, {1, 11}, {1, 12}, {1, 17}, {1, 18}, {1, 19},
@@ -331,7 +348,7 @@ SOLUTION(2020, 20) {
         return result;
     }
 
-    constexpr u64 CalculateRoughness(const PixelGrid & image, const PixelGrid & mask) {
+    constexpr u64 CalculateRoughness(const PixelGrid& image, const PixelGrid& mask) {
         u64 result = 0;
         for (size_t row = 0; row < image.size(); row++) {
             for (size_t col = 0; col < image[row].size(); col++) {
@@ -343,7 +360,7 @@ SOLUTION(2020, 20) {
 
     constexpr u64 SolvePartOne(const auto& lines) {
         auto groups = SplitInputIntoGroups(lines);
-        Constexpr::SmallMap<size_t, Tile> tiles;
+        TileMap tiles;
         for (const auto& group : groups) {
             auto tile = ParseTile(group);
             tiles[tile.Id] = tile;
@@ -351,7 +368,7 @@ SOLUTION(2020, 20) {
 
         auto neighbors = FindNeighbors(tiles);
         u64 result = 1;
-        for (const auto& [id, matches] : neighbors) {
+        for (const auto& [id, matches] : neighbors.Entries()) {
             if (matches.size() == 2) {
                 result *= id;
             }
@@ -374,7 +391,7 @@ SOLUTION(2020, 20) {
         auto neighbors = FindNeighbors(tiles);
         TileGrid tileGrid;
         FitFirstPiece(tiles, neighbors, tileGrid);
-        Constexpr::SmallSet<size_t> seen;
+        Cache seen;
 
         for (const auto& tile : tileGrid[0]) {
             seen.insert(tile.Id);

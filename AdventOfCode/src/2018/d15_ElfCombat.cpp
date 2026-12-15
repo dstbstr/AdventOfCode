@@ -3,7 +3,7 @@
 
 SOLUTION(2018, 15) {
     using Grid = std::vector<std::string>;
-    using Hp = Constexpr::SmallMap<RowCol, s32>;
+	using Hp = Constexpr::Map<RowCol, s32, 1'00>;
 
     constexpr std::vector<RowCol> GetTargets(const Grid & grid, const RowCol unit, const std::vector<RowCol> units) {
         char opposing = grid[unit.Row][unit.Col] == 'E' ? 'G' : 'E';
@@ -45,17 +45,16 @@ SOLUTION(2018, 15) {
                         | std::views::filter([&](const RowCol& rc) { return grid[rc.Row][rc.Col] == '.'; })
                         | std::ranges::to<std::vector>();
                     };
-                AStarParameters<RowCol, Grid> params{
-                    .map = grid,
-                    .start = start,
-                    .end = space,
-                    .nFunc = nFunc
-                };
-				auto path = AStarMin<500>(params);
-				if (path.has_value()) {
-					paths.emplace_back(path.value());
-					shortestPath = std::min(shortestPath, path.value().size());
-				}
+                auto params = AStar::Params{
+				    .Start = start,
+					.End = space,
+                    .Neighbor = [&](const RowCol& rc) { return nFunc(grid, rc); }
+				};
+                auto path = AStar::Path<500>(params);
+                if(path.has_value()) {
+					paths.emplace_back(path.value().Path);
+					shortestPath = std::min(shortestPath, path.value().Path.size());
+			    }
             }
         }
 
@@ -90,7 +89,7 @@ SOLUTION(2018, 15) {
     }
 
     constexpr bool TickRound(Grid& grid, Hp& hp, RowCol limits, s32 elfAttack) {
-        auto units = hp.GetKeys();
+        auto units = hp.GetKeys() | std::ranges::to<std::vector>();
         std::sort(units.begin(), units.end());
         RowCol moveTarget;
         RowCol firstStep;
@@ -251,7 +250,7 @@ SOLUTION(2018, 15) {
         if (grid != expected) return false;
         if (hp.size() != expectedHp.size()) return false;
 
-        for (const auto& [key, value] : expectedHp) {
+        for (const auto& [key, value] : expectedHp.Entries()) {
             if (!hp.contains(key)) return false;
             if (hp.at(key) != value) return false;
         }

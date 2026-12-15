@@ -19,8 +19,8 @@ SOLUTION(2023, 16) {
 				return Constexpr::Hasher<RowCol>{}(p.first);
 			}
 		};
-		Constexpr::BigSet<std::pair<RowCol, Facing>, 50'000, KeyHash> seen;
-		Constexpr::BigSet<RowCol, 50'000> energized;
+		Constexpr::Set<std::pair<RowCol, Facing>, 50'000, KeyHash> seen;
+		Constexpr::Set<RowCol, 50'000> energized;
 
 		std::vector<std::pair<RowCol, Facing>> remaining;
 		auto startChar = lines[startPos.Row][startPos.Col];

@@ -1,7 +1,7 @@
 #include "Common.h"
 
 SOLUTION(2017, 8) {
-    using Regs = Constexpr::SmallMap<std::string, s32>;
+	using Regs = Constexpr::Map<std::string, s32, 100>;
 
     constexpr auto GenInstruction(std::string_view line) {
         auto s = Constexpr::Split(line, " ");

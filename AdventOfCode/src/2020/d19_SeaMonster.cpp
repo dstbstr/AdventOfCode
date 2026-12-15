@@ -2,7 +2,7 @@
 #include "Core/Constexpr/ConstexprRegex.h"
 
 SOLUTION(2020, 19) {
-    using Entries = Constexpr::SmallMap<std::string, std::vector<std::string>>;
+	using Entries = Constexpr::Map<std::string, std::vector<std::string>, 1000>;
 
     constexpr Entries ParseEntries(const auto& lines) {
         Entries result;
@@ -22,7 +22,7 @@ SOLUTION(2020, 19) {
         return result;
     }
 
-    using Cache = Constexpr::SmallMap<std::string, std::string>;
+    using Cache = Constexpr::Map<std::string, std::string, 1000>;
 
     constexpr std::string Recurse(const std::string & key, const Entries & entries, Cache & cache) {
         if (cache.contains(key)) {

@@ -1,6 +1,8 @@
 #include "Common.h"
 
 SOLUTION(2020, 21) {
+    using Allergens = Constexpr::Map<std::string, std::vector<std::string>, 100>;
+
     struct Food {
         std::vector<std::string> Ingrediants;
         std::vector<std::string> Allergens;
@@ -26,8 +28,8 @@ SOLUTION(2020, 21) {
         return result;
     }
 
-    constexpr Constexpr::SmallMap<std::string, std::vector<std::string>> FindAllergens(const std::vector<Food>&foods) {
-        Constexpr::SmallMap<std::string, std::vector<std::string>> allergens;
+    constexpr Allergens FindAllergens(const std::vector<Food>&foods) {
+        Allergens allergens;
 
         //while not all allergens have 1 ingrediant
         while (true) {
@@ -42,7 +44,7 @@ SOLUTION(2020, 21) {
 
                         if (potentials.size() == 1) {
                             auto toRemove = potentials[0];
-                            for (auto& [a, ingrediants] : allergens) {
+                            for (auto& [a, ingrediants] : allergens.Entries()) {
                                 if (a == allergen) continue;
                                 ingrediants.erase(std::remove(ingrediants.begin(), ingrediants.end(), toRemove), ingrediants.end());
                             }
@@ -54,11 +56,11 @@ SOLUTION(2020, 21) {
                 }
             }
 
-            if (std::count_if(allergens.cbegin(), allergens.cend(), [](const auto& kvp) {
-                return kvp.second.size() > 1;
-                }) == 0) {
-                break;
-            }
+			if (std::ranges::count_if(allergens.Entries(), [](const auto& kvp) {
+				return kvp.second.size() > 1;
+				}) == 0) {
+				break;
+			}
         }
 
         return allergens;
@@ -69,7 +71,7 @@ SOLUTION(2020, 21) {
         auto allergens = FindAllergens(foods);
 
         std::vector<std::string> toAvoid;
-        for (const auto& [allergen, ingrediants] : allergens) {
+        for (const auto& [allergen, ingrediants] : allergens.Entries()) {
             toAvoid.push_back(ingrediants[0]);
         }
 
@@ -91,7 +93,7 @@ SOLUTION(2020, 21) {
         auto allergens = FindAllergens(foods);
 
         std::vector<std::string> allergenNames;
-        for (const auto& [allergen, ingrediants] : allergens) {
+        for (const auto& [allergen, ingrediants] : allergens.Entries()) {
             allergenNames.push_back(allergen);
         }
 
@@ -100,7 +102,7 @@ SOLUTION(2020, 21) {
         std::vector<std::string> dangerous;
         dangerous.resize(allergenNames.size());
 
-        for (const auto& [allergen, ingrediants] : allergens) {
+        for (const auto& [allergen, ingrediants] : allergens.Entries()) {
             size_t targetIndex = 0;
             for (; targetIndex < allergenNames.size(); targetIndex++) {
                 if (allergenNames[targetIndex] == allergen) break;

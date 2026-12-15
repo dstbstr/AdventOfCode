@@ -1,13 +1,12 @@
 #include "Common.h"
 #include "Comp.h"
 #include "Core/Algorithms/AStar.h"
-#include "Core/Algorithms/FloodFill.h"
 
 SOLUTION(2019, 15) {
     enum Dir { North = 1, South = 2, West = 3, East = 4 };
     enum Status { Wall = 0, Moved = 1, Reached = 2 };
 
-    using Map = Constexpr::SmallMap<Coord, Status>;
+	using Map = Constexpr::Map<Coord, Status, 10'000>;
 
     constexpr Status MoveBot(std::vector<s64>&instructions, Args & args, Dir dir) {
         args.Inputs.push_back(dir);
@@ -56,9 +55,9 @@ SOLUTION(2019, 15) {
         return map;
     }
 
-    constexpr Coord GetTarget(const Map & map) {
+    constexpr Coord GetTarget(const Map& map) {
         Coord target{ 0, 0 };
-        for (const auto& kvp : map) {
+        for (const auto& kvp : map.Entries()) {
             if (kvp.second == Reached) {
                 target = kvp.first;
                 break;
@@ -85,12 +84,14 @@ SOLUTION(2019, 15) {
         auto neighbors = [&](const Coord& pos) {
             return GetNeighbors(map, pos, min, max);
         };
-        return static_cast<u32>(AStarMin<Coord>(start, target, neighbors).size() - 1);
+		auto params = AStar::Params{ .Start = start, .End = target, .Neighbor = neighbors };
+	    return static_cast<u32>(AStar::PathCost<512>(params).value());
     }
 
     constexpr u32 FloodFill(const Map & map, Coord start) {
         u32 result = 0;
-        Constexpr::SmallSet<Coord> seen;
+		Constexpr::Set<Coord, 1'000> seen;
+
         std::vector<Coord> current;
         std::vector<Coord> next;
         current.push_back(start);

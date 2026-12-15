@@ -2,7 +2,7 @@
 #include "Core/BigInt.h"
 
 SOLUTION(2024, 24) {
-	using System = Constexpr::BigMap<std::string, bool, 10'000>;
+	using System = Constexpr::Map<std::string, bool, 10'000>;
 
 	constexpr System GetInitialState(const std::vector<std::string>& lines) {
 		System system;

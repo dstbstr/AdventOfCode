@@ -1,6 +1,8 @@
 #include "Common.h"
 
 SOLUTION(2018, 4) {
+    using SleepAmounts = Constexpr::Map<u32, u32, 1000>;
+    using SleepTimes = Constexpr::Map<u32, std::array<u8, 60>, 1000>;
 
     struct DateTime {
         u8 Month{ 0 };
@@ -65,7 +67,7 @@ SOLUTION(2018, 4) {
         return event;
     }
 
-    constexpr void PopulateSleepData(const std::vector<Event>& events, Constexpr::SmallMap<u32, u32>& guardSleepAmounts, Constexpr::SmallMap<u32, std::array<u8, 60>>& guardSleepTimes) {
+    constexpr void PopulateSleepData(const std::vector<Event>& events, SleepAmounts& guardSleepAmounts, SleepTimes& guardSleepTimes) {
         u32 currentGuard = 0;
         DateTime sleepStart;
         auto UpdateSleepTimes = [&](DateTime sleepStop) {
@@ -85,8 +87,8 @@ SOLUTION(2018, 4) {
     }
 
     PART(1) {
-        Constexpr::SmallMap<u32, u32> guardSleepAmounts{};
-        Constexpr::SmallMap<u32, std::array<u8, 60>> guardSleepTimes{};
+        SleepAmounts guardSleepAmounts{};
+        SleepTimes guardSleepTimes{};
         auto events = ParseLines(lines, ParseEvent);
         std::sort(events.begin(), events.end());
         PopulateSleepData(events, guardSleepAmounts, guardSleepTimes);
@@ -94,7 +96,7 @@ SOLUTION(2018, 4) {
         u32 mostSleep = 0;
         u32 sleepiestGuard = 0;
 
-        for (const auto& [guardId, sleepAmount] : guardSleepAmounts) {
+        for (const auto& [guardId, sleepAmount] : guardSleepAmounts.Entries()) {
             if (mostSleep < sleepAmount) {
                 sleepiestGuard = guardId;
                 mostSleep = sleepAmount;
@@ -114,8 +116,8 @@ SOLUTION(2018, 4) {
     }
 
     PART(2) {
-        Constexpr::SmallMap<u32, u32> guardSleepAmounts{};
-        Constexpr::SmallMap<u32, std::array<u8, 60>> guardSleepTimes{};
+        SleepAmounts guardSleepAmounts{};
+        SleepTimes guardSleepTimes{};
         auto events = ParseLines(lines, ParseEvent);
         std::sort(events.begin(), events.end());
 
@@ -124,7 +126,7 @@ SOLUTION(2018, 4) {
         u32 resultGuardId = 0;
         u32 resultMinute = 0;
         u32 minuteCount = 0;
-        for (const auto& [guardId, times] : guardSleepTimes) {
+        for (const auto& [guardId, times] : guardSleepTimes.Entries()) {
             for (auto minute = 0; minute < 60; minute++) {
                 if (minuteCount < times[minute]) {
                     resultGuardId = guardId;

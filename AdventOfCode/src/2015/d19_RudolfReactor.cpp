@@ -1,8 +1,9 @@
 #include "Common.h"
 
 SOLUTION(2015, 19) {
-    using Transforms = Constexpr::SmallMap<std::string, std::vector<std::string>>;
-    using RTransforms = Constexpr::SmallMap<std::string, std::string>;
+	using Transforms = Constexpr::Map<std::string, std::vector<std::string>, 100>;
+	using RTransforms = Constexpr::Map<std::string, std::string, 100>;
+	using MoleculeSet = Constexpr::Set<std::string, 100'000>;
 
     constexpr void ParseTransform(const std::string & line, Transforms& transforms, RTransforms& reverseTransforms) {
         auto s = Constexpr::Split(line, " => ");
@@ -13,7 +14,7 @@ SOLUTION(2015, 19) {
         reverseTransforms[to] = from;
     }
 
-    constexpr void ExtractMolecules(const std::string& initial, u32 strLen, const Transforms& transforms, Constexpr::BigSet<std::string>& outMolecules) {
+    constexpr void ExtractMolecules(const std::string& initial, u32 strLen, const Transforms& transforms, MoleculeSet& outMolecules) {
         for (size_t i = 0; i < initial.size(); i++) {
             auto candidate = initial.substr(i, strLen);
             if (transforms.contains(candidate)) {
@@ -29,8 +30,7 @@ SOLUTION(2015, 19) {
     }
 
     constexpr bool CollapseMolecule(std::string& molecule, const RTransforms& reverseTransforms) {
-        const auto keys = reverseTransforms.GetKeys();
-        for (const auto& key : keys) {
+        for (const auto& key : reverseTransforms.GetKeys()) {
             if (molecule.find(key) != molecule.npos) {
                 molecule = molecule.replace(molecule.find(key), key.size(), reverseTransforms.at(key));
                 return true;
@@ -48,7 +48,7 @@ SOLUTION(2015, 19) {
             ParseTransform(line, transforms, reverseTransforms);
         }
 
-        Constexpr::BigSet<std::string> molecules;
+        MoleculeSet molecules;
         ExtractMolecules(groups[1][0], 1, transforms, molecules);
         ExtractMolecules(groups[1][0], 2, transforms, molecules);
 

@@ -165,8 +165,8 @@ SOLUTION(2023, 19) {
 
     PART(1) {
         auto groups = SplitInputIntoGroups(lines);
-        //Constexpr::BigMap<std::string, std::function<std::string(const Gear&)>> funcs{};
-        Constexpr::BigMap<std::string, Functor> funcs{};
+        //Constexpr::Map<std::string, std::function<std::string(const Gear&)>> funcs{};
+        Constexpr::Map<std::string, Functor> funcs{};
         for (const auto& line : groups[0]) {
             std::string label;
             auto func = ParseFunc(line, label);
@@ -201,8 +201,8 @@ SOLUTION(2023, 19) {
 
     PART(2) {
         auto groups = SplitInputIntoGroups(lines);
-        //Constexpr::BigMap<std::string, std::function<std::vector<std::pair<std::string, GearRange>>(const GearRange&)>> funcs{};
-		Constexpr::BigMap<std::string, Functor2> funcs{};
+        //Constexpr::Map<std::string, std::function<std::vector<std::pair<std::string, GearRange>>(const GearRange&)>> funcs{};
+		Constexpr::Map<std::string, Functor2> funcs{};
         for (const auto& line : groups[0]) {
             std::string label;
             auto func = ParseFunc2(line, label);

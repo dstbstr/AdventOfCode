@@ -41,10 +41,16 @@ SOLUTION(2021, 15) {
         RowCol target = { map.size() - 1, map[0].size() - 1 };
 
         auto cost = [&](RowCol, RowCol to) { return map[to.Row][to.Col]; };
-        auto done = [&](RowCol pos) { return pos == target; };
         auto h = [&](RowCol pos) { return MDistance(pos, target); };
         auto n = [&](RowCol pos) { return GetDirectNeighbors(pos, limits); };
-        auto path = AStarMin<RowCol, true>(origin, cost, done, h, n);
+        auto params = AStar::Params{
+			.Start = origin,
+			.End = target,
+			.Cost = cost,
+			.Heuristic = h,
+			.Neighbor = n
+		};
+        auto path = AStar::Path<500'000>(params)->Path;
 
         size_t result = 0;
         for (size_t i = 1; i < path.size(); i++) {

@@ -6,7 +6,7 @@ SOLUTION(2026, 7) {
 
 	constexpr auto Epsilon = 1e-6;
 
-	using VMap = Constexpr::BigMap<std::string, size_t, 2'000>;
+	using VMap = Constexpr::Map<std::string, size_t, 2'000>;
 
 
 	constexpr std::optional<Vec2<s32>> FindVariable(const G::Result& result, const VMap& vMap, const std::string& target) {

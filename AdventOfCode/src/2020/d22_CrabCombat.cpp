@@ -44,7 +44,7 @@ SOLUTION(2020, 22) {
     }
 
     constexpr bool PlaySubGame(std::vector<u32>&d1, std::vector<u32>&d2) {
-        Constexpr::SmallSet<std::string> seen;
+        Constexpr::Set<std::string, 10'000> seen;
         while (!(d1.empty() || d2.empty())) {
             auto seenString = GetSeenString(d1, d2);
             if (seen.contains(seenString)) {

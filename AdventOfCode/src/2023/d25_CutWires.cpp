@@ -7,7 +7,7 @@ SOLUTION(2023, 25) {
 
     constexpr std::pair<Edges, size_t> CreateEdges(const std::vector<std::string>& lines) {
         Edges result;
-        Constexpr::SmallMap<int, int> ids;
+        Constexpr::Map<int, int, 10000> ids;
 
         int index = 0;
         for (const auto& line : lines) {
@@ -73,7 +73,7 @@ SOLUTION(2023, 25) {
     }
 
     constexpr int CountGroup(int v, const Graph& graph) {
-        Constexpr::SmallSet<int> seen;
+        Constexpr::Set<int, 10000> seen;
 
         std::vector<int> next{ v };
         while (!next.empty()) {

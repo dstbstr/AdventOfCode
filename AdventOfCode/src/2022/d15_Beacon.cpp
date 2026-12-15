@@ -33,7 +33,8 @@ SOLUTION(2022, 15) {
 
     constexpr size_t SolvePartOne(const auto& lines, s64 targetRow) {
         auto sensors = ParseLines(lines, ParseSensor);
-        Constexpr::SmallSet<Coord> occupied;
+        //Constexpr::SmallSet<Coord> occupied;
+        Constexpr::Set<Coord, 1'000> occupied;
         s64 minX{ 99999999999 }, maxX{ 0 }, maxRange{ 0 };
         for (const auto& sensor : sensors) {
             occupied.insert(sensor.Pos);

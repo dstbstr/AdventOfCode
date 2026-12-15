@@ -19,7 +19,7 @@ SOLUTION(2016, 1) {
     }
 
     constexpr size_t FindTarget2(std::string_view directions) {
-        Constexpr::SmallSet<Coord> seen;
+        Constexpr::Set<Coord, 1'000> seen;
         Direction facing = North;
         Coord pos{ 0, 0 };
         u32 distance;

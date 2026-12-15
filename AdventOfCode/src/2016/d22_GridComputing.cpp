@@ -48,7 +48,7 @@ SOLUTION(2016, 22) {
     }
 
     constexpr u32 SolvePartTwo(const auto& lines) {
-        Constexpr::SmallMap<UCoord, Dir> map;
+		Constexpr::Map<UCoord, Dir, 1'000> map;
 
         UCoord emptyDir{ 0, 0 };
         UCoord limits{ 0, 0 };
@@ -78,13 +78,21 @@ SOLUTION(2016, 22) {
             return result;
             };
 
-        auto optimalPath = AStarMin<UCoord>(goal, target, neighborFunc);
+        auto params = AStar::Params {
+            .Start = goal,
+            .End = target,
+            .Neighbor = neighborFunc
+        };
+
+        auto optimalPath = AStar::Path<2'048>(params)->Path;
         u32 steps = 0;
 
         for (auto i = 1ull; i < optimalPath.size(); i++) {
             target = optimalPath[i];
-            auto path = AStarMin<UCoord>(emptyDir, target, neighborFunc);
-            steps += static_cast<u32>(path.size());
+            auto nextParams = params;
+			nextParams.Start = emptyDir;
+			nextParams.End = target;
+            steps += static_cast<u32>(AStar::PathCost<2'048>(nextParams).value()) + 1;
             emptyDir = optimalPath[i - 1];
             goal = optimalPath[i];
         }

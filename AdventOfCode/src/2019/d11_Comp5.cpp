@@ -4,7 +4,7 @@
 
 SOLUTION(2019, 11) {
     constexpr auto GetPainting(std::vector<s64>&instructions, bool startOnBlack) {
-        Constexpr::SmallMap<Coord, bool> painted;
+        Constexpr::Map<Coord, bool, 10'000> painted;
         Args args;
         args.Inputs.push_back(startOnBlack ? 0 : 1);
         args.Output = Unset;

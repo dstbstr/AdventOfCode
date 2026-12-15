@@ -154,7 +154,7 @@ SOLUTION(2019, 24) {
 
     constexpr size_t SolvePartOne(const auto& lines) {
         auto grid = ParseGrid(lines);
-        Constexpr::SmallSet<Grid> seen;
+		Constexpr::Set<Grid, 1'000> seen;
         seen.insert(grid);
 
         while (true) {

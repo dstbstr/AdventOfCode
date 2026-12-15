@@ -1,8 +1,8 @@
 #include "Common.h"
 
 SOLUTION(2025, 11) {
-	using Reactor = Constexpr::BigMap<std::string, std::vector<std::string>, 5'000>;
-	using Cache = Constexpr::BigMap<std::string, size_t, 5'000>;
+	using Reactor = Constexpr::Map<std::string, std::vector<std::string>, 5'000>;
+	using Cache = Constexpr::Map<std::string, size_t, 5'000>;
 	constexpr Reactor MakeReactors(const std::vector<std::string>&lines) {
 		Reactor reactors;
 		for (const auto& line : lines) {

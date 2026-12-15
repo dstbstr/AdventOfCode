@@ -3,7 +3,7 @@
 
 SOLUTION(2024, 18) {
 	using PosType = Vec2<u8>;
-	using Grid = Constexpr::BigSet<PosType, 5'000>;
+	using Grid = Constexpr::Set<PosType, 5'000>;
 	constexpr PosType Begin{ 0, 0 };
 
 	constexpr Grid ParseGrid(const std::vector<std::string>& lines, size_t bytes) {
@@ -27,13 +27,12 @@ SOLUTION(2024, 18) {
 
 	template<size_t Dim>
 	constexpr std::optional<std::vector<PosType>> FindPath(const std::vector<std::string>& lines, size_t bytes) {
-		AStarParameters<PosType, Grid> params{
-			.map = ParseGrid(lines, bytes),
-			.start = Begin,
-			.end = {Dim, Dim},
-			.nFunc = GetNeighbors<Dim>
+		auto params = AStar::Params {
+			.Start = Begin,
+			.End = { Dim, Dim },
+			.Neighbor = [&](const PosType& pos) { return GetNeighbors<Dim>(ParseGrid(lines, bytes), pos); }
 		};
-		return AStarMin<5'000>(params);
+		return AStar::Path<10'000>(params).and_then([](const auto& result) { return std::optional{result.Path}; });
 	}
 
 	// binary search for first coordinate that fails

@@ -41,7 +41,7 @@ SOLUTION(2021, 19) {
 
     struct Scanner {
         std::vector<Beacon> Beacons;
-        Constexpr::SmallMap<size_t, BeaconPair> DeltaMap;
+        Constexpr::Map<size_t, BeaconPair, 1000> DeltaMap;
         size_t id{ 0 };
 
         constexpr bool operator==(const Scanner& other) const {
@@ -70,7 +70,7 @@ SOLUTION(2021, 19) {
         }
     }
 
-    constexpr void UpdateDeltaMap(Constexpr::BigMap<size_t, BeaconPair>& allDeltas, const std::vector<Beacon>& oldBeacons, const std::vector<Beacon>& newBeacons) {
+    constexpr void UpdateDeltaMap(Constexpr::Map<size_t, BeaconPair>& allDeltas, const std::vector<Beacon>& oldBeacons, const std::vector<Beacon>& newBeacons) {
         for (const auto& old : oldBeacons) {
             for (const auto& added : newBeacons) {
                 auto d = GetDistance(old, added);
@@ -97,7 +97,7 @@ SOLUTION(2021, 19) {
         return result;
     }
 
-    constexpr size_t CountOverlap(const Constexpr::BigMap<size_t, BeaconPair>& allDeltas, const Scanner& toAdd) {
+    constexpr size_t CountOverlap(const Constexpr::Map<size_t, BeaconPair>& allDeltas, const Scanner& toAdd) {
         auto keys = toAdd.DeltaMap.GetKeys();
         return std::count_if(keys.begin(), keys.end(), [&](size_t key) { return allDeltas.contains(key); });
     }
@@ -114,7 +114,7 @@ SOLUTION(2021, 19) {
         return false;
     }
 
-    constexpr void Align(Constexpr::BigMap<size_t, BeaconPair>& allDeltas, std::vector<Beacon>& allBeacons, std::vector<Beacon>& allScanners, const Scanner& toAdd) {
+    constexpr void Align(Constexpr::Map<size_t, BeaconPair>& allDeltas, std::vector<Beacon>& allBeacons, std::vector<Beacon>& allScanners, const Scanner& toAdd) {
         auto keys = toAdd.DeltaMap.GetKeys();
         BeaconPair a;
         BeaconPair b;
@@ -153,8 +153,8 @@ SOLUTION(2021, 19) {
             all.push_back(scanner);
         }
 
-        Constexpr::BigMap<size_t, BeaconPair> allDeltas;
-        for (const auto& [key, value] : all[0].DeltaMap) {
+        Constexpr::Map<size_t, BeaconPair> allDeltas;
+        for (const auto& [key, value] : all[0].DeltaMap.Entries()) {
             allDeltas[key] = value;
         }
         std::vector<Beacon> allBeacons {all[0].Beacons};

@@ -1,8 +1,7 @@
 #include "Common.h"
 
 SOLUTION(2015, 16) {
-
-    using Sue = Constexpr::SmallMap<std::string, u32>;
+    using Sue = Constexpr::Map<std::string, u32, 10>;
 
     constexpr Sue GetTargetSue() {
         Sue result;
@@ -41,7 +40,7 @@ SOLUTION(2015, 16) {
 
     constexpr bool IsExactMatch(const Sue & sue) {
         const auto TargetSue = GetTargetSue();
-        for (const auto& [key, value] : TargetSue) {
+        for (const auto& [key, value] : TargetSue.Entries()) {
             if (sue.contains(key) && sue.at(key) != value) return false;
         }
 
@@ -50,7 +49,7 @@ SOLUTION(2015, 16) {
 
     constexpr bool IsRangeMatch(const Sue & sue) {
         const auto TargetSue = GetTargetSue();
-        for (const auto& [key, value] : TargetSue) {
+        for (const auto& [key, value] : TargetSue.Entries()) {
             if (!sue.contains(key)) continue;
 
             if (key == "cats" || key == "trees") {

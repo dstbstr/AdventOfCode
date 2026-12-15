@@ -60,10 +60,10 @@ SOLUTION(2024, 22) {
 
 	PART(2) {
 		auto initials = ParseLinesAsNumbers<u64>(lines);
-		Constexpr::BigMap<u32, std::vector<u8>, 100'000> salePrices{};
+		Constexpr::Map<u32, std::vector<u8>, 100'000> salePrices{};
 
 		for(auto secret : initials) {
-			Constexpr::BigSet<u32, 2'000> seen{};
+			Constexpr::Set<u32, 2'000> seen{};
 			std::array<u8, 4> window;
 			u8 prev = secret % 10;
 			for(auto i = 0; i < 2000; i++) {

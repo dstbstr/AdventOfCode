@@ -1,7 +1,7 @@
 #include "Common.h"
 
 SOLUTION(2023, 10) {
-    using Map = Constexpr::BigMap<RowCol, std::pair<RowCol, RowCol>>;
+    using Map = Constexpr::Map<RowCol, std::pair<RowCol, RowCol>>;
     //static RowCol StartPos = { 0, 0 };
 
     constexpr void Connect(char current, RowCol pos, Map& map, RowCol& startPos) {
@@ -87,8 +87,8 @@ SOLUTION(2023, 10) {
         return (path.size() / 2);
     }
 
-    constexpr Constexpr::BigSet<RowCol> GetLoop(const std::vector<RowCol>&path) {
-        Constexpr::BigSet<RowCol> result;
+    constexpr Constexpr::Set<RowCol> GetLoop(const std::vector<RowCol>&path) {
+        Constexpr::Set<RowCol> result;
         for (auto p : path) result.insert(p);
         return result;
     }
@@ -154,7 +154,7 @@ SOLUTION(2023, 10) {
 
     //if entrance matches exit (L, J or F, 7) it's 2 pipes
     //otherwise it's 1 pipe
-    constexpr std::string TransformRow(RowCol pos, const std::string & line, const Constexpr::BigSet<RowCol>&loop) {
+    constexpr std::string TransformRow(RowCol pos, const std::string & line, const Constexpr::Set<RowCol>&loop) {
         std::string result;
         bool inside = false;
         char entrance = ' ';

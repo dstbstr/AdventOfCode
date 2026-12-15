@@ -45,7 +45,8 @@ SOLUTION(2016, 24) {
         return {};
     }
 
-    using Cache = Constexpr::SmallMap<RowCol, Constexpr::SmallMap<RowCol, u32>>;
+	using Cache = Constexpr::Map<RowCol, Constexpr::Map<RowCol, u32, 100>, 100>;
+
     constexpr u32 FindPathLength(const std::vector<RowCol> targets, const Walls & walls, const RowCol & start, Cache& cache) {
         RowCol currentTarget = { 0, 0 };
         RowCol limits = { walls.size(), walls[0].size() };
@@ -64,8 +65,8 @@ SOLUTION(2016, 24) {
         for (const auto& target : targets) {
             currentTarget = target;
             if (!cache.contains(begin) || !cache.at(begin).contains(currentTarget)) {
-                auto path = AStarMin<RowCol>(begin, currentTarget, neighborFunc);
-                cache[begin][currentTarget] = static_cast<u32>(path.size() - 1);
+                auto params = AStar::Params{.Start = begin, .End = currentTarget, .Neighbor = neighborFunc};
+                cache[begin][currentTarget] = static_cast<u32>(AStar::PathCost<10'000>(params).value());
             }
             result += cache.at(begin).at(currentTarget);
             begin = currentTarget;

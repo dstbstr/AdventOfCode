@@ -4,7 +4,7 @@
 
 SOLUTION(2020, 18) {
     template<typename T>
-    constexpr T Solve(const auto& lines, const Constexpr::SmallMap<std::string, ShuntingYard::OperatorData<T>>&operators) {
+    constexpr T Solve(const auto& lines, const ShuntingYard::OperatorMap<T>& operators) {
         T result = 0;
         for (const auto& line : lines) {
             result += ShuntingYard::Evaluate<T>(std::string(line), operators);
@@ -15,7 +15,7 @@ SOLUTION(2020, 18) {
 
     PART(1) {
         auto operators = ShuntingYard::Detail::DefaultOperatorData<BigInt>;
-        for (auto& [key, value] : operators) {
+        for (auto& [key, value] : operators.Entries()) {
             value.Precedence = 1;
         }
 
@@ -24,7 +24,7 @@ SOLUTION(2020, 18) {
 
     PART(2) {
         auto operators = ShuntingYard::Detail::DefaultOperatorData<BigInt>;
-        for (auto& [key, value] : operators) {
+        for (auto& [key, value] : operators.Entries()) {
             value.Precedence = 3 - value.Precedence;
         }
 
@@ -33,7 +33,7 @@ SOLUTION(2020, 18) {
 
     TEST(1) {
         auto operators = ShuntingYard::Detail::DefaultOperatorData<size_t>;
-        for (auto& [key, value] : operators) {
+        for (auto& [key, value] : operators.Entries()) {
             value.Precedence = 1;
         }
 
@@ -50,7 +50,7 @@ SOLUTION(2020, 18) {
 
     TEST(2) {
         auto operators = ShuntingYard::Detail::DefaultOperatorData<size_t>;
-        for (auto& [key, value] : operators) {
+        for (auto& [key, value] : operators.Entries()) {
             value.Precedence = 3 - value.Precedence;
         }
 

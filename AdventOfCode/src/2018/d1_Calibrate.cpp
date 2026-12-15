@@ -15,7 +15,7 @@ SOLUTION(2018, 1) {
         }
 
         auto shift = frequencies.back();
-        Constexpr::SmallMap<s32, std::vector<s32>> mods;
+		Constexpr::Map<s32, std::vector<s32>, 1000> mods;
         //the last value in frequencies is the first value in the second row
         for (size_t i = 0; i < frequencies.size() - 1; i++) {
             auto v = frequencies[i];
@@ -25,7 +25,7 @@ SOLUTION(2018, 1) {
         s32 bestDelta = std::numeric_limits<s32>::max();
         s64 bestKey = 0;
 
-        for (auto& [key, values] : mods) {
+        for (auto& [key, values] : mods.Entries()) {
             std::sort(values.begin(), values.end());
             for (size_t i = 0; i < values.size() - 1; i++) {
                 auto delta = values[i + 1] - values[i];

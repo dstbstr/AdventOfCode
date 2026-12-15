@@ -2,6 +2,7 @@
 
 SOLUTION(2020, 16) {
     using Ticket = std::vector<size_t>;
+    using FieldMap = Constexpr::Map<std::string, size_t, 50>;
 
     struct Field {
         std::string Name;
@@ -98,7 +99,7 @@ SOLUTION(2020, 16) {
         return result;
     }
 
-    constexpr Constexpr::SmallMap<std::string, size_t> UntangleFields(const std::vector<Field>&fields, const std::vector<Ticket>&tickets) {
+    constexpr FieldMap UntangleFields(const std::vector<Field>&fields, const std::vector<Ticket>&tickets) {
         std::vector<std::vector<std::string>> available;
         for (size_t i = 0u; i < fields.size(); i++) {
             std::vector<std::string> v;
@@ -138,7 +139,7 @@ SOLUTION(2020, 16) {
             }
         }
 
-        Constexpr::SmallMap<std::string, size_t> result;
+        FieldMap result;
         for (size_t i = 0; i < available.size(); i++) {
             result[available[i][0]] = i;
         }
@@ -175,7 +176,7 @@ SOLUTION(2020, 16) {
         auto fieldMapping = UntangleFields(fields, tickets);
 
         size_t result = 1;
-        for (const auto& [name, index] : fieldMapping) {
+        for (const auto& [name, index] : fieldMapping.Entries()) {
             if (Constexpr::StartsWith(name, "departure")) {
                 result *= myTicket[index];
             }

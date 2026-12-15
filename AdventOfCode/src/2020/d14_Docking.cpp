@@ -1,7 +1,7 @@
 #include "Common.h"
 
 SOLUTION(2020, 14) {
-    using Memory = Constexpr::SmallMap<u64, u64>;
+	using Memory = Constexpr::Map<u64, u64, 100'000>;
 
     //mask = 110000011XX0000X101000X10X01XX001011
     constexpr void UpdateMasks(std::string_view str, u64 & zeroMask, u64& oneMask) {
@@ -70,7 +70,7 @@ SOLUTION(2020, 14) {
         }
 
         u64 result = 0;
-        for (const auto& [address, value] : memory) {
+        for (const auto& [address, value] : memory.Entries()) {
             result += value;
         }
         return result;

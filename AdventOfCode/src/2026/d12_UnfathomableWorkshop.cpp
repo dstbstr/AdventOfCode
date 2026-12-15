@@ -1,5 +1,5 @@
 #include "Common.h"
-#include "Core/Algorithms/AStar2.h"
+#include "Core/Algorithms/AStar.h"
 
 namespace Year2026Day12 {
 	enum Dir { Up, Down, Left, Right};
@@ -27,7 +27,7 @@ SOLUTION(2026, 12) {
 
 	constexpr size_t Unreachable = static_cast<size_t>(-1);
 	using ExitDistances = std::array<std::array<size_t, 4>, 4>;
-	using Layer = Constexpr::BigMap<char, ExitDistances, 100>;
+	using Layer = Constexpr::Map<char, ExitDistances, 100>;
 
 	struct Room {
 		std::vector<std::string> Mundane;
@@ -35,7 +35,7 @@ SOLUTION(2026, 12) {
 		std::array<std::array<size_t, 4>, 4> Distances{};
 	};
 
-	using Map = Constexpr::BigMap<char, Room, 75>;
+	using Map = Constexpr::Map<char, Room, 75>;
 
 	constexpr Map ParseRooms(const std::vector<std::string>& lines) {
 		Map map;

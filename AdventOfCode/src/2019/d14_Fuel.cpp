@@ -6,9 +6,9 @@ SOLUTION(2019, 14) {
         u64 Cost;
     };
 
-    using Produces = Constexpr::SmallMap<std::string, u64>;
-    using Ingrediants = Constexpr::SmallMap<std::string, std::vector<Ingrediant>>;
-    using Extras = Constexpr::SmallMap<std::string, u64>;
+    using Produces = Constexpr::Map<std::string, u64, 100>;
+    using Ingrediants = Constexpr::Map<std::string, std::vector<Ingrediant>, 100>;
+    using Extras = Constexpr::Map<std::string, u64, 100>;
 
     constexpr void ParseLines(const auto& lines, Produces& outProduces, Ingrediants& outIngrediants) {
         for (const auto& line : lines) {

@@ -1,10 +1,10 @@
 #include "Common.h"
 
 SOLUTION(2020, 17) {
-    using Reactor = Constexpr::SmallSet<Vec3<s32>>;
-    using BigReactor = Constexpr::SmallSet<Vec4<s32>>;
-    using Neighbors = Constexpr::SmallMap<Vec3<s32>, size_t>;
-    using BigNeighbors = Constexpr::SmallMap<Vec4<s32>, size_t>;
+    using Reactor = Constexpr::Set<Vec3<s32>, 100'000>;
+    using BigReactor = Constexpr::Set<Vec4<s32>, 100'000>;
+    using Neighbors = Constexpr::Map<Vec3<s32>, size_t, 100'000>;
+    using BigNeighbors = Constexpr::Map<Vec4<s32>, size_t, 100'000>;
 
     constexpr auto Vec3Deltas = []() {
         std::array<Vec3<s32>, 26> result;
@@ -67,7 +67,7 @@ SOLUTION(2020, 17) {
     }
 
     constexpr void UpdateNeighbors(const Reactor& reactor, Neighbors& neighbors) {
-        for (const auto& pos : reactor) {
+        for (const auto& pos : reactor.GetValues()) {
             for (const auto& delta: Vec3Deltas) {
                 neighbors[pos + delta]++;
             }
@@ -75,7 +75,7 @@ SOLUTION(2020, 17) {
     }
     
     constexpr void UpdateNeighbors(const BigReactor& reactor, BigNeighbors& neighbors) {
-        for (const auto& pos : reactor) {
+        for (const auto& pos : reactor.GetValues()) {
             for (const auto& delta : Vec4Deltas) {
                 neighbors[pos + delta]++;
             }
@@ -86,7 +86,7 @@ SOLUTION(2020, 17) {
         Neighbors neighbors;
         UpdateNeighbors(current, neighbors);
         Reactor next;
-        for (const auto& [pos, count] : neighbors) {
+        for (const auto& [pos, count] : neighbors.Entries()) {
             if (count == 3 || (count == 2 && current.contains(pos))) {
                 next.insert(pos);
             }
@@ -99,7 +99,7 @@ SOLUTION(2020, 17) {
         BigNeighbors neighbors;
         UpdateNeighbors(current, neighbors);
         BigReactor next;
-        for (const auto& [pos, count] : neighbors) {
+        for (const auto& [pos, count] : neighbors.Entries()) {
             if (count == 3 || (count == 2 && current.contains(pos))) {
                 next.insert(pos);
             }

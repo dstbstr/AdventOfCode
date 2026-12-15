@@ -4,7 +4,7 @@ SOLUTION(2020, 7) {
     //muted blue bags contain 1 vibrant lavender bag, 4 dotted silver bags, 2 dim indigo bags.
     //dull teal bags contain 2 bright tomato bags.
     //bright orange bags contain no other bags.
-    using Map = Constexpr::SmallMap<std::string, Constexpr::SmallMap<std::string, size_t>>;
+    using Map = Constexpr::Map<std::string, Constexpr::Map<std::string, size_t, 10>, 1000>;
 
     constexpr Map BuildMap(const auto& lines) {
         Map result;
@@ -13,7 +13,7 @@ SOLUTION(2020, 7) {
             auto split2 = Constexpr::Split(split1[0], " ");
             auto key = std::string(split2[0]) + " " + std::string(split2[1]);
 
-            Constexpr::SmallMap<std::string, size_t> entry;
+            Constexpr::Map<std::string, size_t, 10> entry;
             if (std::isdigit(split1[1][0])) {
                 auto split3 = Constexpr::Split(split1[1], ", ");
                 for (auto bag : split3) {
@@ -29,7 +29,7 @@ SOLUTION(2020, 7) {
         return result;
     }
 
-    using BagCache = Constexpr::SmallMap<std::string, size_t>;
+	using BagCache = Constexpr::Map<std::string, size_t, 100>;
 
     size_t Recurse(const Map & map, BagCache & cache, const std::string & bag) {
         if (cache.contains(bag)) {
@@ -40,7 +40,7 @@ SOLUTION(2020, 7) {
         }
 
         size_t result = 1;
-        for (const auto& [key, count] : map.at(bag)) {
+        for (const auto& [key, count] : map.at(bag).Entries()) {
             result += (Recurse(map, cache, key) * count);
         }
         cache[bag] = result;
@@ -49,14 +49,14 @@ SOLUTION(2020, 7) {
 
     constexpr size_t SolvePartOne(const auto& lines) {
         auto map = BuildMap(lines);
-        Constexpr::SmallSet<std::string> seen;
+		Constexpr::Set<std::string, 500> seen;
         Constexpr::Queue<std::string> current;
         current.push("shiny gold");
         while (!current.is_empty()) {
             auto toFind = current.front();
             current.pop();
 
-            for (const auto [key, value] : map) {
+            for (const auto [key, value] : map.Entries()) {
                 if (value.contains(toFind)) {
                     if (!seen.contains(key)) {
                         current.push(key);

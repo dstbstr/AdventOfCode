@@ -1,9 +1,10 @@
 #include "Common.h"
 
 SOLUTION(2015, 9) {
-    using DistanceMap = Constexpr::SmallMap<std::string, Constexpr::SmallMap<std::string, size_t>>;
+	using DistanceMap = Constexpr::Map<std::string, Constexpr::Map<std::string, size_t, 10>, 10>;
+	using DestinationSet = Constexpr::Set<std::string, 10>;
 
-    constexpr void ParseInput(const auto& lines, DistanceMap& outDistances, Constexpr::SmallSet<std::string>& outDestinations) {
+    constexpr void ParseInput(const auto& lines, DistanceMap& outDistances, DestinationSet& outDestinations) {
         outDistances = {};
         outDestinations = {};
 
@@ -32,10 +33,10 @@ SOLUTION(2015, 9) {
 
     constexpr size_t Solve(const auto& lines, bool min) {
         DistanceMap distances;
-        Constexpr::SmallSet<std::string> destinations;
+        DestinationSet destinations;
         ParseInput(lines, distances, destinations);
 
-        auto path = std::vector<std::string>{ destinations.cbegin(), destinations.cend() };
+        auto path = destinations.GetValues() | std::ranges::to<std::vector>();
         std::sort(path.begin(), path.end());
 
         size_t best = 0;

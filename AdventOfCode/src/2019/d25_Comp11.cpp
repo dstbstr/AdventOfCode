@@ -123,8 +123,8 @@ SOLUTION(2019, 25) {
         }
     };
 
-    using CoordMap = Constexpr::SmallMap<Coord, Room>;
-    using NameMap = Constexpr::SmallMap<std::string, Room>;
+	using CoordMap = Constexpr::Map<Coord, Room, 100>;
+	using NameMap = Constexpr::Map<std::string, Room, 100>;
 
     constexpr CoordMap GetCoordMap() {
         CoordMap coordMap;
@@ -158,7 +158,7 @@ SOLUTION(2019, 25) {
 
     constexpr NameMap GenerateNameMap(const CoordMap & coordMap) {
         NameMap result;
-        for (const auto& [pos, room] : coordMap) {
+        for (const auto& [pos, room] : coordMap.Entries()) {
             result[room.Name] = room;
         }
 
@@ -204,7 +204,8 @@ SOLUTION(2019, 25) {
             return result;
         };
 
-        auto path = AStarMin<Coord>(droid.Pos, to.Pos, n);
+		auto params = AStar::Params{ .Start = droid.Pos, .End = to.Pos, .Neighbor = n };
+        auto path = AStar::Path<50>(params)->Path;
 
         for (auto i = 1ull; i < path.size(); ++i) {
             MoveAdjacent(droid, map.at(path[i - 1]), map.at(path[i]));

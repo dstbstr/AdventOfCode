@@ -3,7 +3,7 @@
 #include <ranges>
 
 SOLUTION(2024, 5) {
-	using Map = Constexpr::BigMap<u32, std::vector<u32>, 1000>;
+	using Map = Constexpr::Map<u32, std::vector<u32>, 1000>;
 	constexpr Map GetRules(const std::vector<std::string>&lines) {
 		Map result;
 		for (const auto& line : lines) {

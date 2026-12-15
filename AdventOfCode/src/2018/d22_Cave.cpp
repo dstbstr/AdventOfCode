@@ -84,7 +84,7 @@ SOLUTION(2018, 22) {
         using Entry = std::pair<size_t, Vec4<size_t>>;
         std::vector<Entry> q{{0, { 0, 0, 1, 2 }}};
         std::vector<Entry> next;
-        Constexpr::BigSet<Vec4<size_t>> seen;
+        Constexpr::Set<Vec4<size_t>> seen;
 
         size_t minute = 0;
         while (true) {

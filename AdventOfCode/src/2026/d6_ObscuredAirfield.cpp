@@ -3,7 +3,7 @@
 #include "Core/Constexpr/ConstexprMatrix.h"
 
 SOLUTION(2026, 6) {
-	using Map = Constexpr::BigMap<u32, std::vector<u32>, 10'000>;
+	using Map = Constexpr::Map<u32, std::vector<u32>, 10'000>;
 
 	constexpr Map MakeMap(const std::vector<std::string>& lines) {
 		Map map{};
@@ -32,7 +32,7 @@ SOLUTION(2026, 6) {
 		auto size = static_cast<size_t>(Constexpr::Sqrt(static_cast<f64>(map.size())));
 
 		std::vector<std::vector<u32>> grid{ size, std::vector<u32>(size) };
-		Constexpr::BigSet<u32, 10'000> seen{};
+		Constexpr::Set<u32, 10'000> seen{};
 
 		grid[0][0] = corners[0];
 		seen.insert(corners[0]);

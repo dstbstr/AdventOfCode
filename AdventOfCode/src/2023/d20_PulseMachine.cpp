@@ -10,6 +10,7 @@ SOLUTION(2023, 20) {
     //Pulse <from, to, value>
     //High = 0, Low = 1 (Makes history easier for Con)
 
+	using IndexMap = Constexpr::Map<std::string, u16, 100>;
     struct Pulse {
         u16 From : 7 {0};
         u16 To : 7 {0};
@@ -56,7 +57,7 @@ SOLUTION(2023, 20) {
         }
     };
 
-    constexpr Module ParseModule(const std::string& line, Constexpr::SmallMap<std::string, u16>& nameIndexMap, u16& currentIndex) {
+    constexpr Module ParseModule(const std::string& line, IndexMap& nameIndexMap, u16& currentIndex) {
         Module result;
         result.Con = line[0] == '&';
         auto s = Constexpr::Split(line, " -> ");
@@ -130,7 +131,7 @@ SOLUTION(2023, 20) {
         return result;
     }
 
-    constexpr void Setup(const std::vector<std::string>& lines, Constexpr::SmallMap<std::string, u16>& outNameIndexMap, std::vector<Module>& outModules) {
+    constexpr void Setup(const std::vector<std::string>& lines, IndexMap& outNameIndexMap, std::vector<Module>& outModules) {
         u16 currentIndex = 0;
 
         outModules = ParseLines(lines, ParseModule, outNameIndexMap, currentIndex);
@@ -165,7 +166,7 @@ SOLUTION(2023, 20) {
     }
 
     PART(1) {
-        Constexpr::SmallMap<std::string, u16> nameIndexMap;
+        IndexMap nameIndexMap;
         std::vector<Module> modules;
         Setup(lines, nameIndexMap, modules);
 
@@ -183,7 +184,7 @@ SOLUTION(2023, 20) {
     }
 
     PART(2) {
-        Constexpr::SmallMap<std::string, u16> nameIndexMap;
+        IndexMap nameIndexMap;
         std::vector<Module> modules;
         Setup(lines, nameIndexMap, modules);
 

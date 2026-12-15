@@ -1,6 +1,8 @@
 #include "Common.h"
 
 SOLUTION(2017, 3) {
+	using Spiral = Constexpr::Map<u32, Coord, 10'000>;
+	using SumSpiral = Constexpr::Map<Coord, u32, 10'000>;
 
     constexpr u32 FindTarget(u32 target) {
         auto root = static_cast<u32>(Constexpr::Sqrt(target));
@@ -15,8 +17,9 @@ SOLUTION(2017, 3) {
         return pos;
     }
 
-    constexpr Constexpr::SmallMap<u32, Coord> CreateSpiral(u32 maxValue) {
-        Constexpr::SmallMap<u32, Coord> result;
+    constexpr Spiral CreateSpiral(u32 maxValue) {
+        Spiral result;
+
         u32 run = 1;
         s32 delta = 1;
         Coord coord{ 0, 0 };
@@ -57,11 +60,11 @@ SOLUTION(2017, 3) {
         return result;
     }
 
-    constexpr Constexpr::SmallMap<Coord, u32> WriteSummingSpiral(const Constexpr::SmallMap<u32, Coord>& spiral) {
+    constexpr SumSpiral WriteSummingSpiral(const Spiral& spiral) {
         Coord min = { -1000, -1000 };
         Coord max = { 1000, 1000 };
 
-        Constexpr::SmallMap<Coord, u32> result;
+        SumSpiral result;
 
         result[spiral.at(1)] = 1;
         for (size_t key = 2u; key < spiral.size(); key++) {

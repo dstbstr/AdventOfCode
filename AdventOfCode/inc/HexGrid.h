@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Common.h"
+#include "Core/Constexpr/ConstexprHash.h"
 
 //https://www.redblobgames.com/grids/hexagons/
 
@@ -151,4 +152,19 @@ namespace PointyHex {
         else if (dir == "nw") return Direction::NW;
         throw "Unknown Direction";
     }
+}
+
+namespace Constexpr {
+	template<>
+	struct Hasher<FlatHex::Pos> {
+		constexpr size_t operator()(const FlatHex::Pos& pos) const {
+			return Constexpr::GenericHash(pos.Q, pos.R, pos.S);
+		}
+	};
+	template<>
+	struct Hasher<PointyHex::Pos> {
+		constexpr size_t operator()(const PointyHex::Pos& pos) const {
+			return Constexpr::GenericHash(pos.Q, pos.R, pos.S);
+		}
+	};
 }

@@ -4,7 +4,7 @@
 
 SOLUTION(2023, 8) {
 
-    using Map = Constexpr::BigMap<std::string, std::pair<std::string, std::string>>;
+    using Map = Constexpr::Map<std::string, std::pair<std::string, std::string>>;
     constexpr Map CreateMap(const std::vector<std::string>&lines) {
         Map map;
         for (const auto& line : lines) {
@@ -54,7 +54,7 @@ SOLUTION(2023, 8) {
     }
 
     constexpr std::pair<size_t, size_t> FindCycle(const std::string& startingPoint, const std::string& dirs, const Map& map) {
-        Constexpr::BigSet<std::pair<size_t, std::string>> seen;
+        Constexpr::Set<std::pair<size_t, std::string>> seen;
         size_t cycleLength = 0;
         std::pair<size_t, std::string> pos = std::make_pair(0, startingPoint);
         while (!seen.contains(pos)) {

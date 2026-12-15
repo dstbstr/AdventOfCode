@@ -258,16 +258,16 @@ SOLUTION(2022, 22) {
     struct CubeSide {
         std::vector<std::vector<bool>> Walls;
         RowCol Tl;
-        Constexpr::SmallMap<Facing, std::pair<CubeFace, Facing>> Transforms;
+        Constexpr::Map<Facing, std::pair<CubeFace, Facing>, 10> Transforms;
     };
 
     struct Cube {
-        Constexpr::SmallMap<CubeFace, CubeSide> Faces;
+        Constexpr::Map<CubeFace, CubeSide, 10> Faces;
         size_t FaceSize = 0;
     };
 
     constexpr void AddWalls(Cube & cube, const auto& lines) {
-        for (auto& [_, face] : cube.Faces) {
+        for (auto& [_, face] : cube.Faces.Entries()) {
             for (size_t row = 0; row < cube.FaceSize; row++) {
                 std::vector<bool> wallRow;
                 for (size_t col = 0; col < cube.FaceSize; col++) {

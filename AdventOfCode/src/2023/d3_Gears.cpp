@@ -2,6 +2,7 @@
 
 SOLUTION(2023, 3) {
 
+	using SymbolMap = Constexpr::Map<RowCol, char, 1000>;
 	struct Number {
 		u32 Val = 0;
 		RowCol Start;
@@ -15,7 +16,7 @@ SOLUTION(2023, 3) {
 		}
 	};
 
-	constexpr void Parse(const auto & lines, std::vector<Number>&outNumbers, Constexpr::SmallMap<RowCol, char>&outSymbols) {
+	constexpr void Parse(const auto & lines, std::vector<Number>&outNumbers, SymbolMap& outSymbols) {
 		std::string currentNumber;
 
 		auto InsertNumber = [&](size_t row, size_t col) {
@@ -49,12 +50,12 @@ SOLUTION(2023, 3) {
 
 	PART(1) {
 		std::vector<Number> numbers;
-		Constexpr::SmallMap<RowCol, char> symbols{};
+		SymbolMap symbols{};
 		Parse(lines, numbers, symbols);
 		u32 result = 0;
 		
 		for (const auto& num : numbers) {
-			for (auto [pos, c] : symbols) {
+			for (auto [pos, c] : symbols.Entries()) {
 				if (num.IsNear(pos)) {
 					result += num.Val;
 					break;
@@ -67,11 +68,11 @@ SOLUTION(2023, 3) {
 
 	PART(2) {
 		std::vector<Number> numbers;
-		Constexpr::SmallMap<RowCol, char> symbols{};
+		SymbolMap symbols{};
 		Parse(lines, numbers, symbols);
 		u32 result = 0;
 
-		for (const auto& [pos, c] : symbols) {
+		for (const auto& [pos, c] : symbols.Entries()) {
 			if (c != '*') continue;
 			u32 lhs = 0;
 			u32 rhs = 0;
@@ -108,7 +109,7 @@ SOLUTION(2023, 3) {
 		};
 
 		std::vector<Number> numbers;
-		Constexpr::SmallMap<RowCol, char> symbols{};
+		SymbolMap symbols{};
 		Parse(input, numbers, symbols);
 
 		if (numbers.size() != 10) return false;

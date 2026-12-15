@@ -2,8 +2,8 @@
 
 SOLUTION(2021, 4) {
     struct BingoCard {
-        Constexpr::SmallMap<u32, RowCol> Numbers;
-        Constexpr::SmallSet<RowCol> Marked;
+		Constexpr::Map<u32, RowCol, 25> Numbers;
+		Constexpr::Set<RowCol, 25> Marked;
 
         constexpr void Mark(u32 value) {
             if (Numbers.contains(value)) {
@@ -39,7 +39,7 @@ SOLUTION(2021, 4) {
 
         constexpr size_t CalculateScore(u32 lastNumber) const {
             size_t score = 0;
-            for (const auto& [number, rc] : Numbers) {
+            for (const auto& [number, rc] : Numbers.Entries()) {
                 if (!Marked.contains(rc)) {
                     score += number;
                 }

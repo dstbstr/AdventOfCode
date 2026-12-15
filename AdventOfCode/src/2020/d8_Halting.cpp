@@ -45,7 +45,7 @@ SOLUTION(2020, 8) {
     }
 
     constexpr bool Terminates(const std::vector<Inst>&instructions, State & state) {
-        Constexpr::SmallSet<s64> seen;
+        Constexpr::Set<s64, 1000> seen;
         while (true) {
             if (seen.contains(state.Ip)) {
                 return false;

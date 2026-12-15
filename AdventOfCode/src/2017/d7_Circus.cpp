@@ -7,7 +7,7 @@ SOLUTION(2017, 7) {
         std::vector<std::string> Carrying{};
     };
 
-    using Map = Constexpr::SmallMap<std::string, Node>;
+	using Map = Constexpr::Map<std::string, Node, 10'000>;
 
     constexpr Node ParseNode(std::string_view line) {
         auto split = Constexpr::Split(line, " ");
@@ -70,14 +70,14 @@ SOLUTION(2017, 7) {
     }
 
     constexpr std::string FindRoot(const Map & map) {
-        auto carriedBy = Constexpr::SmallMap<std::string, std::string>{};
-        for (const auto& [name, node] : map) {
+        auto carriedBy = Constexpr::Map<std::string, std::string, 10'000>{};
+        for (const auto& [name, node] : map.Entries()) {
             for (const auto& carry : node.Carrying) {
                 carriedBy[carry] = name;
             }
         }
 
-        for (const auto& [name, node] : map) {
+        for (const auto& [name, node] : map.Entries()) {
             if (!carriedBy.contains(name)) {
                 return name;
             }

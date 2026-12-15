@@ -8,7 +8,7 @@ SOLUTION(2015, 12) {
         constexpr Json(std::string_view str) : StringValue(std::string(str)), IsString(true) {}
 
         std::vector<Json> Elements;
-        Constexpr::SmallMap<std::string, Json> Objects;
+        std::vector<Json> Objects;
         std::string StringValue{ "" };
         s32 NumericValue{ 0 };
         bool IsString{ false };
@@ -34,7 +34,7 @@ SOLUTION(2015, 12) {
                 auto key = ParseJson(json, index).StringValue;
                 index++;
                 auto value = ParseJson(json, index);
-                result.Objects[key] = value;
+                result.Objects.push_back(value);
             }
             index++; //Consome close curly
             if (index < json.size() && json[index] == ',') index++; //may be in an array
@@ -74,9 +74,9 @@ SOLUTION(2015, 12) {
             }
             return result;
         }
-        else if (!json.Objects.is_empty()) {
+        else if(!json.Objects.empty()) {
             size_t result = 0;
-            for (const auto& [key, value] : json.Objects) {
+            for(const auto& value : json.Objects) {
                 if (value.IsString && value.StringValue == excludedValue) return 0;
                 result += CountAll(value, excludedValue);
             }
@@ -143,8 +143,8 @@ SOLUTION(2015, 12) {
         size_t index = 0ull;
         auto root = ParseJson(R"({"a":2,"b":4})", index);
         if (root.Objects.size() != 2) return false;
-        if (root.Objects.at("a").NumericValue != 2) return false;
-        if (root.Objects.at("b").NumericValue != 4) return false;
+		if (root.Objects[0].NumericValue != 2) return false;
+		if (root.Objects[1].NumericValue != 4) return false;
 
         return true;
    }
@@ -153,8 +153,8 @@ SOLUTION(2015, 12) {
         size_t index = 0ull;
         auto root = ParseJson(R"({"a":{"b":4},"c":-1})", index);
         if (root.Objects.size() != 2) return false;
-        if (root.Objects.at("a").Objects.size() != 1) return false;
-        if (root.Objects.at("a").Objects.at("b").NumericValue != 4) return false;
+		if (root.Objects[0].Objects.size() != 1) return false;
+		if (root.Objects[0].Objects[0].NumericValue != 4) return false;
 
         return true;
     }
@@ -165,7 +165,7 @@ SOLUTION(2015, 12) {
         if (root.IsNumber) return false;
         if (root.IsString) return false;
         if (!root.Elements.empty()) return false;
-        if (!root.Objects.is_empty()) return false;
+		if (!root.Objects.empty()) return false;
 
         return true;
     }
@@ -176,7 +176,7 @@ SOLUTION(2015, 12) {
         if (root.IsNumber) return false;
         if (root.IsString) return false;
         if (!root.Elements.empty()) return false;
-        if (!root.Objects.is_empty()) return false;
+		if (!root.Objects.empty()) return false;
 
         return true;
     }

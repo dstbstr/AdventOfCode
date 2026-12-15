@@ -1,6 +1,7 @@
 #include "Common.h"
 
 SOLUTION(2022, 21) {
+    using Map = Constexpr::Map<std::string, size_t, 10'000>;
 
     enum struct Op { Plus, Minus, Mul, Div };
 
@@ -55,7 +56,7 @@ SOLUTION(2022, 21) {
         }
     }
 
-    constexpr void RunMonkeys(std::vector<Monkey>&monkeys, const Constexpr::SmallMap<std::string, size_t>&monkeyMap, size_t rootIndex) {
+    constexpr void RunMonkeys(std::vector<Monkey>& monkeys, const Map& monkeyMap, size_t rootIndex) {
         while (monkeys[rootIndex].ValueSet == false) {
             for (auto& monkey : monkeys) {
                 if (monkey.ValueSet) continue;
@@ -74,7 +75,7 @@ SOLUTION(2022, 21) {
         auto monkeys = ParseLines(lines, ParseLine);
         size_t rootIndex = 0;
 
-        Constexpr::SmallMap<std::string, size_t> monkeyMap;
+        Map monkeyMap;
         for (size_t i = 0u; i < monkeys.size(); i++) {
             monkeyMap[monkeys[i].Name] = i;
             if (monkeys[i].Name == "root") {
@@ -98,7 +99,7 @@ SOLUTION(2022, 21) {
 
         auto monkeys = ParseLines(lines, ParseLine);
 
-        Constexpr::SmallMap<std::string, size_t> monkeyMap;
+        Map monkeyMap;
         for (size_t i = 0u; i < monkeys.size(); i++) {
             monkeyMap[monkeys[i].Name] = i;
             if (monkeys[i].Name == "root") {

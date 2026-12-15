@@ -18,7 +18,7 @@ SOLUTION(2024, 8) {
 	template<bool IsPart2>
 	constexpr size_t Solve(const std::vector<std::string>& lines) {
 		auto map = ParseLines(lines);
-		Constexpr::BigSet<Coord> antinodes;
+		Constexpr::Set<Coord> antinodes;
 		auto limits = GetLimits<Coord>(lines);
 
 		for (const auto& coords : map) {

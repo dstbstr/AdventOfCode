@@ -1,8 +1,8 @@
 #include "Common.h"
 
 SOLUTION(2024, 10) {
-	using ResultMap = Constexpr::BigMap<RowCol, Constexpr::SmallSet<RowCol>, 1000>;
-	using ResultMap2 = Constexpr::BigMap<RowCol, u32, 10'000>;
+	using ResultMap = Constexpr::Map<RowCol, Constexpr::Set<RowCol, 10>, 1000>;
+	using ResultMap2 = Constexpr::Map<RowCol, u32, 10'000>;
 
 	constexpr void RecurseDownhill(const std::vector<std::string>& map, RowCol limits, RowCol startPos, RowCol pos, ResultMap& outResult) {
 		auto current = map[pos.Row][pos.Col];

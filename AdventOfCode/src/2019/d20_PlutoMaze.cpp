@@ -4,9 +4,9 @@
 #include <map>
 
 SOLUTION(2019, 20) {
-    using WalkingMap = Constexpr::SmallSet<RowCol>;
-    using PortalMap = Constexpr::SmallMap<RowCol, RowCol>;
-    using DistanceMap = Constexpr::SmallMap<RowCol, Constexpr::SmallMap<RowCol, size_t>>;
+    using WalkingMap = Constexpr::Set<RowCol, 10'000>;
+    using PortalMap = Constexpr::Map<RowCol, RowCol, 1000>;
+    using DistanceMap = Constexpr::Map<RowCol, Constexpr::Map<RowCol, size_t, 1000>, 1000>;
 
     constexpr void ParseInput(const auto& lines, WalkingMap & outWalkingMap, PortalMap & outPortalMap, RowCol & outEntrance, RowCol & outExit) {
         RowCol origin = { 0, 0 };
@@ -81,8 +81,9 @@ SOLUTION(2019, 20) {
             return result;
         };
 
-        auto path = AStarMin<RowCol>(start, end, n);
-        return path.empty() ? 0 : path.size() - 1;
+		auto params = AStar::Params{ .Start = start, .End = end, .Neighbor = n };
+		auto path = AStar::PathCost<1'024>(params);
+        return path.value_or(0);
     }
 
     constexpr DistanceMap BuildDistanceMap(const PortalMap & portalMap, const WalkingMap & walkingMap, const RowCol & entrance, const RowCol & exit, const RowCol & limit) {
@@ -94,7 +95,7 @@ SOLUTION(2019, 20) {
             result[exit][entrance] = distance;
         }
 
-        for (const auto& [from, to] : portalMap) {
+        for (const auto& [from, to] : portalMap.Entries()) {
             distance = FindDistance(entrance, from, walkingMap, limit);
             if (distance > 0) {
                 result[entrance][from] = distance;
@@ -108,8 +109,8 @@ SOLUTION(2019, 20) {
             }
         }
 
-        for (const auto& [f1, t1] : portalMap) {
-            for (const auto& [f2, t2] : portalMap) {
+        for (const auto& [f1, t1] : portalMap.Entries()) {
+            for (const auto& [f2, t2] : portalMap.Entries()) {
                 if (f1 == f2) continue;
                 if (result.contains(f1) && result.at(f1).contains(f2)) continue;
 
@@ -129,7 +130,7 @@ SOLUTION(2019, 20) {
             RowCol Pos;
             size_t Steps;
         };
-        Constexpr::SmallMap<RowCol, size_t> seen;
+        Constexpr::Map<RowCol, size_t, 1000> seen;
         Constexpr::Queue<State> queue;
 
         queue.push({ entrance, 0 });
@@ -141,7 +142,7 @@ SOLUTION(2019, 20) {
             queue.pop();
 
             auto neighbors = dMap.at(current.Pos);
-            for (const auto& [to, distance] : neighbors) {
+            for (const auto& [to, distance] : neighbors.Entries()) {
                 auto nextDistance = current.Steps + distance + 1;
                 if (to == exit) {
                     best = std::min(best, nextDistance);
@@ -177,7 +178,7 @@ SOLUTION(2019, 20) {
             }
         };
 
-        Constexpr::SmallMap<std::pair<RowCol, size_t>, size_t> seen;
+        Constexpr::Map<std::pair<RowCol, size_t>, size_t, 1000> seen;
         Constexpr::PriorityQueue<State> queue;
 
         queue.push({ entrance, 0, 1 });
@@ -188,7 +189,7 @@ SOLUTION(2019, 20) {
             auto current = queue.pop();
 
             auto neighbors = dMap.at(current.Pos);
-            for (const auto& [to, distance] : neighbors) {
+            for (const auto& [to, distance] : neighbors.Entries()) {
                 auto nextDistance = current.Steps + distance + 1;
                 if (nextDistance > best) continue;
                 if (to == exit) {

@@ -2,7 +2,7 @@
 #include "Comp.h"
 
 SOLUTION(2019, 17) {
-    using Map = Constexpr::SmallMap<Coord, bool>;
+	using Map = Constexpr::Map<Coord, bool, 10'000>;
 
     constexpr std::string ReadOutput(std::vector<s64>&instructions) {
         Args args;

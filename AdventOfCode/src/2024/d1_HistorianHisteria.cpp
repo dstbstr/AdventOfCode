@@ -46,7 +46,7 @@ SOLUTION(2024, 1) {
             list2.emplace_back(rhs);
         }
 
-        Constexpr::BigMap<s32, s32, 10'000> counts;
+        Constexpr::Map<s32, s32, 10'000> counts;
         for(auto val : list2) {
 			counts[val]++;
         }
