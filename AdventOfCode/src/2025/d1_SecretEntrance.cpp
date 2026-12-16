@@ -26,7 +26,7 @@ SOLUTION(2025, 1) {
 		int dial = 50;
 		int amount;
 		for (const auto& line : lines) {
-			Constexpr::ParseNumber(line.substr(1), amount);
+			amount = Constexpr::ParseNumber<int>(line.substr(1));
 			amount *= 1 - 2 * (line[0] == 'L');
 			result += fn(dial, amount);
 			dial = Turn(dial, amount);

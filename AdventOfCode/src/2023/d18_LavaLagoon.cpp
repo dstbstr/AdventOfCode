@@ -8,8 +8,7 @@ SOLUTION(2023, 18) {
     constexpr void Dig(const std::string & line, Points & points, Coord & currentPos) {
         auto s = Constexpr::Split(line, " ");
         auto dir = ParseFacing(s[0][0]);
-        u32 distance;
-        Constexpr::ParseNumber(s[1], distance);
+        auto distance = Constexpr::ParseNumber<u32>(s[1]);
         Move(currentPos, dir, distance);
         points.push_back(currentPos);
     }

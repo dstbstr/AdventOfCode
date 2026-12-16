@@ -55,9 +55,7 @@ SOLUTION(2018, 11) {
     }
 
     constexpr Grid GetGrid(std::string_view line) {
-        u32 serialNumber;
-        Constexpr::ParseNumber(line, serialNumber);
-        return FillGrid(serialNumber);
+        return FillGrid(Constexpr::ParseNumber<u32>(line));
     }
 
     PART(1) {

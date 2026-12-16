@@ -54,8 +54,7 @@ SOLUTION(2021, 4) {
             auto split = Constexpr::Split(lines[row], " ");
             for (size_t col = 0; col < split.size(); col++) {
                 RowCol rc = { row, col };
-                u32 value;
-                Constexpr::ParseNumber(split[col], value);
+                auto value = Constexpr::ParseNumber<u32>(split[col]);
                 result.Numbers[value] = rc;
             }
         }

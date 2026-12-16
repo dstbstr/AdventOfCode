@@ -7,7 +7,6 @@
 #include <CliParser/CliParser.h>
 
 StdLogWriter stdLogWriter{};
-//FileLogWriter fileLogWriter{};
 
 using namespace std::chrono_literals;
 void FindBestTimes(size_t year) {
@@ -40,30 +39,8 @@ int main(int argc, char** argv) {
         //runner.Run(RunSettings::RunOne);
         
 		//auto runner = BenchmarkRunner(std::make_unique<ExeInputReader>(), 2026, 9, 3s);
-  //      runner.Compare(2, 3);
+        //runner.Compare(2, 3);
         //runner.Compare(2, 4);
     }
-    //runner.Compare(1, 2);
-
-    // auto r2 = SolutionRunner(2024, 1, std::make_unique<ExeInputReader>());
-    // r2.Run(RunSettings::RunOne);
-    //RunBenchmark(2024, 1, 2);
-	//auto runner = SolutionRunner(2024, 1, std::make_unique<ExeInputReader>());
-    //runner.Run(runOneSettings);
-    /*
-    auto runner = [&]{
-        if (argc > 1) {
-            return RunFromCommandLine(argc, argv, std::make_unique<ExeInputReader>());
-        } else {
-            //return SolutionRunner(2024, std::make_unique<ExeInputReader>());
-            //return SolutionRunner (2024, 25, std::make_unique<ExeInputReader>());
-            //return SolutionRunner (2018, 15, std::make_unique<ExeInputReader>());
-            return SolutionRunner(std::make_unique<ExeInputReader>(), SolutionRunner::Tests::Include);
-        }
-    }();
-        
-	//runner.Run(runOneSettings);
-    runner.Run(runAllSettings);
-    */
 }
 

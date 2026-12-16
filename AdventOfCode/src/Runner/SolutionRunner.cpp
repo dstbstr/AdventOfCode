@@ -29,18 +29,21 @@ namespace {
 	bool SortByProblem(const std::pair<std::string, std::chrono::microseconds>& lhs, const std::pair<std::string, std::chrono::microseconds>& rhs) {
 		auto parseParts = [](const std::string& str) -> std::tuple<s32, s32, s32, bool> {
 			auto parts = Constexpr::Split(str, "_");
-			s32 a, b, c;
 			if (parts.size() == 3) {
-				Constexpr::ParseNumber(parts[0], a);
-				Constexpr::ParseNumber(parts[1], b);
-				Constexpr::ParseNumber(parts[2], c);
-				return { a, b, c, false };
+				return {
+					Constexpr::ParseNumber<s32>(parts[0]),
+					Constexpr::ParseNumber<s32>(parts[1]),
+					Constexpr::ParseNumber<s32>(parts[2]),
+					false
+				};
 			}
 			else {
-				Constexpr::ParseNumber(parts[1], a);
-				Constexpr::ParseNumber(parts[2], b);
-				Constexpr::ParseNumber(parts[3], c);
-				return { a, b, c, true };
+				return {
+					Constexpr::ParseNumber<s32>(parts[1]),
+					Constexpr::ParseNumber<s32>(parts[2]),
+					Constexpr::ParseNumber<s32>(parts[3]),
+					true
+				};
 			}
 			};
 		auto [lhsYear, lhsDay, lhsPart, lhsTest] = parseParts(lhs.first);

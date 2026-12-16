@@ -213,8 +213,7 @@ SOLUTION(2024, 21) {
 					length += count;
 				}
 			}
-			u64 codeVal;
-			Constexpr::ParseNumber(line.substr(0, 3), codeVal);
+			auto codeVal = Constexpr::ParseNumber<u64>(line.substr(0, 3));
 			result += length * codeVal;
 		}
 		return result;

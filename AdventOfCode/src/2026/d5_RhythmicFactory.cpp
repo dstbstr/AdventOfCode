@@ -32,9 +32,7 @@ SOLUTION(2026, 5) {
 	constexpr u32 Change2(u32 n, const std::string& from, const std::string& to) {
 		auto str = Constexpr::ToString(n);
 		Constexpr::ReplaceAll(str, from, to);
-		u32 val;
-		Constexpr::ParseNumber(str, val);
-		return val;
+		return Constexpr::ParseNumber<u32>(str);
 	}
 
 	constexpr u32 Change(u32 n, char from, char to) {

@@ -17,10 +17,7 @@ SOLUTION(2020, 16) {
 
     constexpr std::pair<size_t, size_t> ParseRange(std::string_view range) {
         auto split = Constexpr::Split(range, "-");
-        size_t min, max;
-        Constexpr::ParseNumber(split[0], min);
-        Constexpr::ParseNumber(split[1], max);
-        return std::make_pair(min, max);
+		return { Constexpr::ParseNumber<size_t>(split[0]), Constexpr::ParseNumber<size_t>(split[1]) };
     }
 
     constexpr Field ParseField(std::string_view line) {
@@ -51,30 +48,14 @@ SOLUTION(2020, 16) {
     }
 
     constexpr Ticket GetMyTicket(const auto& lines) {
-        Ticket result;
-        auto split = Constexpr::Split(lines[1], ",");
-        for (const auto& numStr : split) {
-            size_t num;
-            Constexpr::ParseNumber(numStr, num);
-            result.push_back(num);
-        }
-
-        return result;
+		return ParseLineAsNumbers<size_t>(lines[1]);
     }
 
     constexpr std::vector<Ticket> GetNearbyTickets(const auto& lines) {
         std::vector<Ticket> result;
-        Ticket currentTicket;
         for (const auto& line : lines) {
             if (line[0] < '0' || line[0] > '9') continue;
-            auto split = Constexpr::Split(line, ",");
-            for (auto numStr : split) {
-                size_t num;
-                Constexpr::ParseNumber(numStr, num);
-                currentTicket.push_back(num);
-            }
-            result.push_back(currentTicket);
-            currentTicket.clear();
+			result.push_back(ParseLineAsNumbers<size_t>(line));
         }
 
         return result;

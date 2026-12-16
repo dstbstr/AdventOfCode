@@ -53,8 +53,8 @@ SOLUTION(2018, 9) {
     //476 players; last marble is worth 71657 points
     constexpr void ParseInput(std::string_view line, size_t& players, size_t& maxValue) {
         auto s = Constexpr::Split(line, " ");
-        Constexpr::ParseNumber(s[0], players);
-        Constexpr::ParseNumber(s[6], maxValue);
+        players = Constexpr::ParseNumber<size_t>(s[0]);
+        maxValue = Constexpr::ParseNumber<size_t>(s[6]);
     }
 
     PART(1) {

@@ -11,12 +11,11 @@ SOLUTION(2015, 14) {
 
     constexpr Reindeer ParseRacer(std::string_view line) {
         auto s = Constexpr::Split(line, " ");
-        Reindeer result;
-        Constexpr::ParseNumber(s[3], result.Speed);
-        Constexpr::ParseNumber(s[6], result.RunTime);
-        Constexpr::ParseNumber(s[13], result.RestTime);
-
-        return result;
+        return Reindeer {
+			.Speed = Constexpr::ParseNumber<u32>(s[3]),
+			.RunTime = Constexpr::ParseNumber<u32>(s[6]),
+			.RestTime = Constexpr::ParseNumber<u32>(s[13])
+        };
     }
 
     constexpr u32 FindDistance(Reindeer who, u32 seconds) {

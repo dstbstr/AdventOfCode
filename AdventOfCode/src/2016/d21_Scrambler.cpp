@@ -9,8 +9,8 @@ SOLUTION(2016, 21) {
 
         if (s[0] == "swap") {
             if (s[1] == "position") {
-                Constexpr::ParseNumber(s[2], n1);
-                Constexpr::ParseNumber(s[5], n2);
+                n1 = Constexpr::ParseNumber<u32>(s[2]);
+                n2 = Constexpr::ParseNumber<u32>(s[5]);
                 std::swap(running[n1], running[n2]);
             }
             else {
@@ -20,8 +20,8 @@ SOLUTION(2016, 21) {
             }
         }
         else if (s[0] == "reverse") {
-            Constexpr::ParseNumber(s[2], n1);
-            Constexpr::ParseNumber(s[4], n2);
+            n1 = Constexpr::ParseNumber<u32>(s[2]);
+            n2 = Constexpr::ParseNumber<u32>(s[4]);
             std::reverse(running.begin() + n1, running.begin() + n2 + 1);
         }
         else if (s[0] == "rotate") {
@@ -38,7 +38,7 @@ SOLUTION(2016, 21) {
                 }
             }
             else {
-                Constexpr::ParseNumber(s[2], n1);
+                n1 = Constexpr::ParseNumber<u32>(s[2]);
                 
                 if (scramble == (s[1] == "left")) {
                     std::rotate(running.begin(), running.begin() + n1, running.end());
@@ -49,8 +49,8 @@ SOLUTION(2016, 21) {
             }
         }
         else if (s[0] == "move") {
-            Constexpr::ParseNumber(s[2], n1);
-            Constexpr::ParseNumber(s[5], n2);
+            n1 = Constexpr::ParseNumber<u32>(s[2]);
+            n2 = Constexpr::ParseNumber<u32>(s[5]);
             auto left = scramble ? n1 : n2;
             auto right = scramble ? n2 : n1;
 
@@ -62,7 +62,6 @@ SOLUTION(2016, 21) {
                 running.insert(running.begin() + right, running[left]);
                 running.erase(running.begin() + left + 1);
             }
-
         }
     }
 

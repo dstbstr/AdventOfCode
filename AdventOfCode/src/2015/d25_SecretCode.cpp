@@ -34,9 +34,9 @@ SOLUTION(2015, 25) {
         auto secondDigitStart = line.find_first_of(numbers, firstDigitEnd);
         auto secondDigitEnd = line.find_first_not_of(numbers, secondDigitStart);
 
-        size_t row, col;
-        Constexpr::ParseNumber(line.substr(firstDigitStart, firstDigitEnd - firstDigitStart), row);
-        Constexpr::ParseNumber(line.substr(secondDigitStart, secondDigitEnd - secondDigitStart), col);
+        
+        auto row = Constexpr::ParseNumber<size_t>(line.substr(firstDigitStart, firstDigitEnd - firstDigitStart));
+        auto col = Constexpr::ParseNumber<size_t>(line.substr(secondDigitStart, secondDigitEnd - secondDigitStart));
 
         return CalculateCode(CalculateIndex(row, col));
     }

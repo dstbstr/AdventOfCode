@@ -41,13 +41,12 @@ SOLUTION(2018, 4) {
         auto dateSplit = Constexpr::Split(split[0], "-");
         auto timeSplit = Constexpr::Split(split[1], ":");
 
-        DateTime result;
-        Constexpr::ParseNumber(dateSplit[1], result.Month);
-        Constexpr::ParseNumber(dateSplit[2], result.Day);
-        Constexpr::ParseNumber(timeSplit[0], result.Hour);
-        Constexpr::ParseNumber(timeSplit[1], result.Minute);
-
-        return result;
+        return DateTime {
+			.Month = Constexpr::ParseNumber<u8>(dateSplit[1]),
+			.Day = Constexpr::ParseNumber<u8>(dateSplit[2]),
+			.Hour = Constexpr::ParseNumber<u8>(timeSplit[0]),
+			.Minute = Constexpr::ParseNumber<u8>(timeSplit[1])
+        };
     }
 
     constexpr Event ParseEvent(std::string_view line) {
@@ -60,7 +59,7 @@ SOLUTION(2018, 4) {
             event.EventAction = (split[2] == "wakes" ? Action::Awake : Action::Sleep);
         }
         else {
-            Constexpr::ParseNumber(split[3].substr(1), event.GuardId);
+            event.GuardId = Constexpr::ParseNumber<u32>(split[3].substr(1));
             event.EventAction = Action::Start;
         }
 

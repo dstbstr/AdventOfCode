@@ -2,11 +2,11 @@
 
 SOLUTION(2024, 1) {
 	constexpr std::pair<s32, s32> ParseLine(const std::string & line) {
-		s32 a, b;
 		auto parts = Constexpr::Split(line, "   ");
-		Constexpr::ParseNumber(parts[0], a);
-		Constexpr::ParseNumber(parts[1], b);
-		return { a, b };
+		return {
+			Constexpr::ParseNumber<s32>(parts[0]),
+			Constexpr::ParseNumber<s32>(parts[1])
+		};
 	}
 
 	constexpr s32 SolvePart1(const std::vector<std::string>&lines) {

@@ -31,16 +31,12 @@ SOLUTION(2023, 4) {
         auto numbers = Constexpr::Split(groups[1], " ");
 
         Card result;
-        Constexpr::ParseNumber(cardId, result.Id);
+        result.Id = Constexpr::ParseNumber<u32>(cardId);
         for (const auto str : winners) {
-            u32 val;
-            Constexpr::ParseNumber(str, val);
-            result.Winners.insert(val);
+			result.Winners.insert(Constexpr::ParseNumber<u32>(str));
         }
         for (const auto str : numbers) {
-            u32 val;
-            Constexpr::ParseNumber(str, val);
-            result.Numbers.insert(val);
+			result.Numbers.insert(Constexpr::ParseNumber<u32>(str));
         }
 
         return result;

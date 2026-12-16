@@ -21,14 +21,14 @@ SOLUTION(2016, 25) {
         size_t i2 = s.size() > 2 && s[2][0] >= 'a' ? s[2][0] - 'a' : Unset;
 
         if (cmd == Command::Cpy && i1 == Unset) {
-            Constexpr::ParseNumber(s[1], v1);
+            v1 = Constexpr::ParseNumber<s32>(s[1]);
         }
         else if (cmd == Command::Jnz) {
-            if (i1 == Unset) Constexpr::ParseNumber(s[1], v1);
-            if (i2 == Unset) Constexpr::ParseNumber(s[2], v2);
+            if (i1 == Unset) v1 = Constexpr::ParseNumber<s32>(s[1]);
+            if (i2 == Unset) v2 = Constexpr::ParseNumber<s32>(s[2]);
         }
         else if (cmd == Command::Tgl && i1 == Unset) {
-            Constexpr::ParseNumber(s[1], v1);
+            v1 = Constexpr::ParseNumber<s32>(s[1]);
         }
 
         return [v1, v2, i1, i2, cmd](size_t& ip, std::vector<s64>& regs) {

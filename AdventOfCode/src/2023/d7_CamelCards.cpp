@@ -115,9 +115,7 @@ SOLUTION(2023, 7) {
 				cards.push_back(ToCard(c));
 			}
 
-			u32 bid;
-			Constexpr::ParseNumber(s[1], bid);
-			result.emplace_back(cards, bid);
+			result.emplace_back(cards, Constexpr::ParseNumber<u32>(s[1]));
 		}
 
 		return result;

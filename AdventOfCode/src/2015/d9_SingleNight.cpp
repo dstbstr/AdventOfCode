@@ -11,8 +11,7 @@ SOLUTION(2015, 9) {
         for (const auto& line : lines) {
             auto s = Constexpr::Split(line, " = ");
             auto s2 = Constexpr::Split(s[0], " to ");
-            size_t distance;
-            Constexpr::ParseNumber(s[1], distance);
+            auto distance = Constexpr::ParseNumber<size_t>(s[1]);
             auto from = std::string(s2[0]);
             auto to = std::string(s2[1]);
 

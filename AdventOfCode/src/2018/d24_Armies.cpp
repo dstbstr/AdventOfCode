@@ -90,18 +90,19 @@ SOLUTION(2018, 24) {
         std::string atkId = " with an attack that does ";
         std::string initId = " damage at initiative ";
 
-        Group result;
-        result.Team = team;
         auto s0 = Constexpr::Split(line, unitId);
-        Constexpr::ParseNumber(s0[0], result.UnitCount);
         auto s1 = Constexpr::Split(s0[1], " ");
-        Constexpr::ParseNumber(s1[0], result.UnitHp);
-
         auto s2 = Constexpr::Split(line, atkId);
         auto s3 = Constexpr::Split(s2[1], " ");
-        Constexpr::ParseNumber(s3[0], result.AttackDamage);
-        result.AttackType = ParseDamageType(s3[1]);
-        Constexpr::ParseNumber(s3.back(), result.Initiative);
+
+        auto result = Group {
+			.UnitCount = Constexpr::ParseNumber<u32>(s0[0]),
+			.UnitHp = Constexpr::ParseNumber<u32>(s1[0]),
+			.AttackDamage = Constexpr::ParseNumber<u32>(s3[0]),
+			.Initiative = Constexpr::ParseNumber<u32>(s3.back()),
+			.AttackType = ParseDamageType(s3[1]),
+            .Team = team
+        };
 
         auto s4 = Constexpr::Split(line, "(");
         if (s4.size() == 1) return result;

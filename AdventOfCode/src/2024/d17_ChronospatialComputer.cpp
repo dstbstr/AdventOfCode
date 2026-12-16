@@ -54,10 +54,9 @@ SOLUTION(2024, 17) {
 		auto s2 = Constexpr::Split(lines[1], ": ");
 		auto s3 = Constexpr::Split(lines[2], ": ");
 
-		u64 regA, regB, regC;
-		Constexpr::ParseNumber(s1[1], regA);
-		Constexpr::ParseNumber(s2[1], regB);
-		Constexpr::ParseNumber(s3[1], regC);
+		auto regA = Constexpr::ParseNumber<u64>(s1[1]);
+		auto regB = Constexpr::ParseNumber<u64>(s2[1]);
+		auto regC = Constexpr::ParseNumber<u64>(s3[1]);
 
 		auto instructions = ParseLineAsNumbers<u8>(lines[4].substr(9));
 

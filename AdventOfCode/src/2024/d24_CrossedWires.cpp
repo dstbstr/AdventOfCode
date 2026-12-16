@@ -48,9 +48,7 @@ SOLUTION(2024, 24) {
 		std::vector<std::pair<u32, bool>> outputs;
 		for (const auto& [key, value] : system.Entries()) {
 			if (key[0] == c) {
-				u32 num;
-				Constexpr::ParseNumber(key.substr(1), num);
-				outputs.emplace_back(num, value);
+				outputs.emplace_back(Constexpr::ParseNumber<u32>(key.substr(1)), value);
 			}
 		}
 		std::sort(outputs.begin(), outputs.end(), [](const auto& lhs, const auto& rhs) { return lhs.first < rhs.first; });

@@ -28,7 +28,7 @@ SOLUTION(2023, 15) {
             else {
                 auto s = Constexpr::Split(value, "=");
                 label = s[0];
-                Constexpr::ParseNumber(s[1], num);
+                num = Constexpr::ParseNumber<u32>(s[1]);
             }
 
             auto pos = Hash(label);

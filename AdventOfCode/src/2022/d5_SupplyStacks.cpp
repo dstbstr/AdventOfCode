@@ -18,12 +18,7 @@ SOLUTION(2022, 5) {
     }
 
     constexpr Vec3<size_t> ParseMove(std::string_view line) {
-        Vec3<size_t> result;
-        //move 10 from 21 to 15
-        auto s = Constexpr::Split(line, " ");
-        Constexpr::ParseNumber(s[1], result.X);
-        Constexpr::ParseNumber(s[3], result.Y);
-        Constexpr::ParseNumber(s.back(), result.Z);
+        auto result = Vec3<size_t>(line, " ");
         result -= {0, 1, 1}; //Make these 0 based
         return result;
     }

@@ -6,9 +6,7 @@ SOLUTION(2016, 12) {
             return registers[sv[0] - 'a'];
         }
         else {
-            s32 result;
-            Constexpr::ParseNumber(sv, result);
-            return result;
+			return Constexpr::ParseNumber<s32>(sv);
         }
     }
 

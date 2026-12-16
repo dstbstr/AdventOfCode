@@ -56,13 +56,11 @@ SOLUTION(2016, 13) {
     }
 
     PART(1) {
-        u32 key;
-        Constexpr::ParseNumber(lines[0], key);
+        auto key = Constexpr::ParseNumber<u32>(lines[0]);
         return Bfs(key, { 31, 39 });
     }
     PART(2) {
-        u32 key;
-        Constexpr::ParseNumber(lines[0], key);
+        auto key = Constexpr::ParseNumber<u32>(lines[0]);
 		return CountUniquePositions(key, 50);
     }
 

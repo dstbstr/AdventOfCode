@@ -33,14 +33,10 @@ SOLUTION(2019, 22) {
                 NewStack(deck);
             }
             else if (s[0] == "cut") {
-                s32 cutSize;
-                Constexpr::ParseNumber(s[1], cutSize);
-                Cut(deck, cutSize);
+                Cut(deck, Constexpr::ParseNumber<s32>(s[1]));
             }
             else {
-                u32 increment;
-                Constexpr::ParseNumber(s[3], increment);
-                DealWithIncrement(deck, increment);
+                DealWithIncrement(deck, Constexpr::ParseNumber<u32>(s[3]));
             }
         }
     }
@@ -75,16 +71,13 @@ SOLUTION(2019, 22) {
                 ops.push_back(LinFunc(deckSize - 1, deckSize - 1));
             }
             else if (s[0] == "cut") {
-                //s32 cutSize;
-                BigInt cutSize;
-                Constexpr::ParseNumber(Constexpr::Split(line, " ")[1], cutSize);
+                auto cutSize = Constexpr::ParseNumber<BigInt>(Constexpr::Split(line, " ")[1]);
 
                 BigInt add = cutSize < 0 ? deckSize + cutSize : BigInt(cutSize);
                 ops.push_back(LinFunc(one, add % deckSize));
             }
             else {
-                BigInt increment;
-                Constexpr::ParseNumber(s[3], increment);
+                auto increment = Constexpr::ParseNumber<BigInt>(s[3]);
                 auto x = Constexpr::MultiplicativeInverse(increment, deckSize);
                 ops.push_back(LinFunc(x % deckSize, zero));
             }

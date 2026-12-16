@@ -14,7 +14,7 @@ SOLUTION(2025, 6) {
 		for(size_t row = 0; row < lines.size() - 1; row++) {
 			auto line = Constexpr::Split(lines[row], " ");
 			for(size_t col = 0; col < line.size(); col++) {
-				Constexpr::ParseNumber(line[col], sets[col].first[row]);
+				sets[col].first[row] = Constexpr::ParseNumber<size_t>(line[col]);
 			}
 		}
 		return sets;
@@ -27,7 +27,7 @@ SOLUTION(2025, 6) {
 			auto line = Constexpr::Split(lines[row], " ");
 			std::vector<size_t> gridRow(line.size(), 0);
 			for (size_t i = 0; i < gridRow.size(); i++) {
-				Constexpr::ParseNumber(line[i], gridRow[i]);
+				gridRow[i] = Constexpr::ParseNumber<size_t>(line[i]);
 			}
 			grid.emplace_back(gridRow);
 		}

@@ -78,10 +78,10 @@ SOLUTION(2026, 11) {
 		auto split = Constexpr::Split(s, " ");
 		Equation eq;
 		eq.Op = split[1][0];
-		eq.Op == '+' ? Constexpr::ParseNumber(split[2], eq.Val) : Constexpr::ParseNumber(split[0], eq.Val);
+		eq.Val = eq.Op == '+' ? Constexpr::ParseNumber<s64>(split[2]) : Constexpr::ParseNumber<s64>(split[0]);
 		if (split.size() > 3) {
 			eq.Cmp = split[5][0];
-			Constexpr::ParseNumber(split[6], eq.CmpVal);
+			eq.CmpVal = Constexpr::ParseNumber<s64>(split[6]);
 		}
 		return eq;
 	}
@@ -107,18 +107,13 @@ SOLUTION(2026, 11) {
 			auto cond = split[5];
 			auto cmp = split[6];
 
-			s64 cmpVal;
-			Constexpr::ParseNumber(cmp, cmpVal);
+			auto cmpVal = Constexpr::ParseNumber<s64>(cmp);
 			if(cond == "<" && acc >= cmpVal) return acc;
 			if (cond == ">" && acc <= cmpVal) return acc;
 		}
 
-		s64 lhsVal, rhsVal;
-		if(lhs == "acc") lhsVal = acc;
-		else Constexpr::ParseNumber(lhs, lhsVal);
-
-		if (rhs == "acc") rhsVal = acc;
-		else Constexpr::ParseNumber(rhs, rhsVal);
+		auto lhsVal = lhs == "acc" ? acc : Constexpr::ParseNumber<s64>(lhs);
+		auto rhsVal = rhs == "acc" ? acc : Constexpr::ParseNumber<s64>(rhs);
 
 		return op == "+" ? lhsVal + rhsVal : lhsVal - rhsVal;
 	}

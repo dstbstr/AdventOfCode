@@ -21,13 +21,11 @@ SOLUTION(2016, 19) {
     }
 
     PART(1) {
-        u32 playerCount;
-        Constexpr::ParseNumber(lines[0], playerCount);
+        auto playerCount = Constexpr::ParseNumber<u32>(lines[0]);
         return FindLeftWinner(playerCount);
     }
     PART(2) {
-        u32 playerCount;
-        Constexpr::ParseNumber(lines[0], playerCount);
+        auto playerCount = Constexpr::ParseNumber<u32>(lines[0]);
         return FindAcrossWinner(playerCount);
     }
 

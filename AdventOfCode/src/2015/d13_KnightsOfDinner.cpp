@@ -13,8 +13,7 @@ SOLUTION(2015, 13) {
 
         auto quality = std::string(s[2]);
 
-        s32 amount;
-        Constexpr::ParseNumber(s[3], amount);
+        auto amount = Constexpr::ParseNumber<s32>(s[3]);
         amount = amount * (quality == "gain" ? 1 : -1);
         allPeople.insert(lhs);
         allPeople.insert(rhs);

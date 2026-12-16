@@ -11,7 +11,7 @@ SOLUTION(2016, 1) {
 
         for (auto instruction : split) {
             facing = instruction[0] == 'L' ? TurnLeft(facing) : TurnRight(facing);
-            Constexpr::ParseNumber(instruction.substr(1), amount);
+            amount = Constexpr::ParseNumber<u32>(instruction.substr(1));
             Move(target, facing, amount);
         }
 
@@ -27,7 +27,7 @@ SOLUTION(2016, 1) {
         auto steps = Constexpr::Split(directions, ", ");
         for (const auto& step : steps) {
             facing = step[0] == 'L' ? TurnLeft(facing) : TurnRight(facing);
-            Constexpr::ParseNumber(step.substr(1), distance);
+            distance = Constexpr::ParseNumber<u32>(step.substr(1));
             for (u32 i = 0; i < distance; i++) {
                 Move(pos, facing);
                 if (seen.contains(pos)) return MDistance(pos, Coord{ 0, 0 });

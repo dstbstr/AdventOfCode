@@ -11,9 +11,8 @@ SOLUTION(2024, 7) {
 	constexpr u64 Solve(const std::vector<std::string>& lines, auto... funcs) {
 		u64 result = 0;
 		for(const auto& line : lines) {
-			u64 ans;
 			auto parts = Constexpr::Split(line, ": ");
-			Constexpr::ParseNumber(parts[0], ans);
+			auto ans = Constexpr::ParseNumber<u64>(parts[0]);
 			auto values = ParseLineAsNumbers<u64>(parts[1], " ");
 			result += Recurse(values, 1, values[0], ans, funcs...) ? ans : 0ull;
 		}

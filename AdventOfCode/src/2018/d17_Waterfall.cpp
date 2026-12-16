@@ -18,21 +18,22 @@ SOLUTION(2018, 17) {
         auto rhs = Constexpr::Split(split[1], "=");
         auto range = Constexpr::Split(rhs[1], "..");
 
-        Wall wall;
         if (lhs[0][0] == 'x') {
-            Constexpr::ParseNumber(lhs[1], wall.StartX);
-            wall.EndX = wall.StartX;
-            Constexpr::ParseNumber(range[0], wall.StartY);
-            Constexpr::ParseNumber(range[1], wall.EndY);
+            return Wall {
+                .StartX = Constexpr::ParseNumber<size_t>(lhs[1]),
+				.EndX = Constexpr::ParseNumber<size_t>(lhs[1]),
+				.StartY = Constexpr::ParseNumber<size_t>(range[0]),
+				.EndY = Constexpr::ParseNumber<size_t>(range[1])
+            };
         }
         else {
-            Constexpr::ParseNumber(lhs[1], wall.StartY);
-            wall.EndY = wall.StartY;
-            Constexpr::ParseNumber(range[0], wall.StartX);
-            Constexpr::ParseNumber(range[1], wall.EndX);
+            return Wall {
+				.StartX = Constexpr::ParseNumber<size_t>(range[0]),
+				.EndX = Constexpr::ParseNumber<size_t>(range[1]),
+				.StartY = Constexpr::ParseNumber<size_t>(lhs[1]),
+				.EndY = Constexpr::ParseNumber<size_t>(lhs[1])
+            };
         }
-
-        return wall;
     }
 
     constexpr void InitMap(const auto& lines, Map & outMap) {

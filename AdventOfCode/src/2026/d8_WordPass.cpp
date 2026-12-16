@@ -8,12 +8,11 @@ SOLUTION(2026, 8) {
 	};
 
 	constexpr Params ParseParams(const std::vector<std::string>& lines) {
-		Params result{};
-		result.Seed = lines[0].substr(6);
-		Constexpr::ParseNumber(lines[1].substr(16), result.Start);
-		Constexpr::ParseNumber(lines[2].substr(17), result.Len);
-
-		return result;
+		return Params{
+			.Seed = lines[0].substr(6),
+			.Start = Constexpr::ParseNumber<u64>(lines[1].substr(17)),
+			.Len = Constexpr::ParseNumber<size_t>(lines[2].substr(18))
+		};
 	}
 
 	constexpr u64 FindRound(u64 k) {

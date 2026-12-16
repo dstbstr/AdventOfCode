@@ -16,12 +16,12 @@ SOLUTION(2017, 23) {
         else if (s[0] == "mod") cmd = Cmd::Mod;
         else if (s[0] == "jnz") cmd = Cmd::Jnz;
 
-        size_t regIndex = s[1][0] >= 'a' ? s[1][0] - 'a' : Constexpr::ParseNumber(s[1], regIndex);
+        size_t regIndex = s[1][0] >= 'a' ? s[1][0] - 'a' : Constexpr::ParseNumber<size_t>(s[1]);
         s64 v = Unset;
         size_t i = Unset;
 
         if (s.size() > 2) {
-            s[2][0] >= 'a' ? i = s[2][0] - 'a' : Constexpr::ParseNumber(s[2], v);
+            s[2][0] >= 'a' ? i = s[2][0] - 'a' : v = Constexpr::ParseNumber<s64>(s[2]);
         }
 
         return [cmd, regIndex, v, i](s64& ip, Registers& regs, u64& result) {

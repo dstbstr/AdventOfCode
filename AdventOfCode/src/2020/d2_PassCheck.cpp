@@ -9,21 +9,16 @@ SOLUTION(2020, 2) {
     };
 
     constexpr Entry ParseEntry(std::string_view line) {
-        Entry entry;
         auto split1 = Constexpr::Split(line, ": ");
-        entry.Word = split1[1];
-
         auto split2 = Constexpr::Split(split1[0], " ");
-        entry.Letter = split2[1][0];
-
         auto split3 = Constexpr::Split(split2[0], "-");
-        size_t min, max;
-        Constexpr::ParseNumber(split3[0], min);
-        Constexpr::ParseNumber(split3[1], max);
-        entry.MinCount = min;
-        entry.MaxCount = max;
 
-        return entry;
+        return Entry {
+			.Letter = split2[1][0],
+			.MinCount = Constexpr::ParseNumber<size_t>(split3[0]),
+			.MaxCount = Constexpr::ParseNumber<size_t>(split3[1]),
+			.Word = std::string(split1[1])
+        };
     }
 
     constexpr bool IsEntryValid(const Entry & entry) {

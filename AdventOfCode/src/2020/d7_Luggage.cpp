@@ -18,10 +18,8 @@ SOLUTION(2020, 7) {
                 auto split3 = Constexpr::Split(split1[1], ", ");
                 for (auto bag : split3) {
                     auto split4 = Constexpr::Split(bag, " ");
-                    size_t count;
-                    Constexpr::ParseNumber(split4[0], count);
                     auto innerKey = std::string(split4[1]) + " " + std::string(split4[2]);
-                    entry[innerKey] = count;
+                    entry[innerKey] = Constexpr::ParseNumber<size_t>(split4[0]);
                 }
                 result[key] = entry;
             }

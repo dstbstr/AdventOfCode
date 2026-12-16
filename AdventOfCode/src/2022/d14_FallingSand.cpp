@@ -44,11 +44,7 @@ SOLUTION(2022, 14) {
             auto points = Constexpr::Split(line, " -> ");
             std::vector<UCoord> coords;
             for (auto point : points) {
-                u32 x, y;
-                auto split = Constexpr::Split(point, ",");
-                Constexpr::ParseNumber(split[0], x);
-                Constexpr::ParseNumber(split[1], y);
-                coords.push_back({ x, y });
+                coords.push_back(UCoord(point));
             }
 
             for (size_t index = 0; index < coords.size() - 1; index++) {

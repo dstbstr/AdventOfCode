@@ -32,7 +32,7 @@ SOLUTION(2018, 16) {
 
         Registers result;
         for (auto i = 0; i < 4; i++) {
-            Constexpr::ParseNumber(split[i], result[i]);
+            result[i] = Constexpr::ParseNumber<s32>(split[i]);
         }
 
         return result;
@@ -51,7 +51,7 @@ SOLUTION(2018, 16) {
         std::array<u8, 4> result;
         auto split = Constexpr::Split(line, " ");
         for (auto i = 0; i < 4; i++) {
-            Constexpr::ParseNumber(split[i], result[i]);
+            result[i] = Constexpr::ParseNumber<u8>(split[i]);
         }
         return result;
     }

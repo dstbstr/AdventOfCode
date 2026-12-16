@@ -30,9 +30,8 @@ SOLUTION(2021, 18) {
         auto rightSide = val.substr(closeBracket + 1);
 
         auto split = Constexpr::Split(currentPair, ",");
-        u32 leftNumber, rightNumber;
-        Constexpr::ParseNumber(split[0], leftNumber);
-        Constexpr::ParseNumber(split[1], rightNumber);
+        auto leftNumber = Constexpr::ParseNumber<u32>(split[0]);
+        auto rightNumber = Constexpr::ParseNumber<u32>(split[1]);
 
         auto nLeft = leftSide.find_last_not_of("[],");
         auto nRight = rightSide.find_first_not_of("[],");
@@ -41,8 +40,7 @@ SOLUTION(2021, 18) {
             while (Constexpr::IsDigit(leftSide[digitStart])) digitStart--;
             digitStart++;
             nLeft++;
-            u32 number;
-            Constexpr::ParseNumber(leftSide.substr(digitStart, nLeft - digitStart), number);
+            auto number = Constexpr::ParseNumber<u32>(leftSide.substr(digitStart, nLeft - digitStart));
 
             number += leftNumber;
             leftSide.replace(leftSide.begin() + digitStart, leftSide.begin() + nLeft, Constexpr::ToString(number));
@@ -50,8 +48,7 @@ SOLUTION(2021, 18) {
         if (nRight != rightSide.npos) {
             auto digitEnd = nRight;
             while (Constexpr::IsDigit(rightSide[digitEnd])) digitEnd++;
-            u32 number;
-            Constexpr::ParseNumber(rightSide.substr(nRight, digitEnd - nRight), number);
+            auto number = Constexpr::ParseNumber<u32>(rightSide.substr(nRight, digitEnd - nRight));
 
             number += rightNumber;
             rightSide.replace(rightSide.begin() + nRight, rightSide.begin() + digitEnd, Constexpr::ToString(number));
@@ -81,8 +78,7 @@ SOLUTION(2021, 18) {
 
         auto resultString = val;
         auto digitEnd = val.find_first_of(",]", digitStart);
-        u32 number;
-        Constexpr::ParseNumber(resultString.substr(digitStart, digitEnd - digitStart), number);
+        auto number = Constexpr::ParseNumber<u32>(resultString.substr(digitStart, digitEnd - digitStart));
         auto leftNum = number / 2;
         auto rightNum = number % 2 == 0 ? leftNum : leftNum + 1;
         auto newPair = "[" + Constexpr::ToString(leftNum) + "," + Constexpr::ToString(rightNum) + "]";
@@ -107,18 +103,15 @@ SOLUTION(2021, 18) {
 
             auto substring = running.substr(openIndex + 1, closeIndex - openIndex - 1);
             auto split = Constexpr::Split(substring, ",");
-            size_t lhs, rhs;
-            Constexpr::ParseNumber(split[0], lhs);
-            Constexpr::ParseNumber(split[1], rhs);
+            auto lhs = Constexpr::ParseNumber<size_t>(split[0]);
+            auto rhs = Constexpr::ParseNumber<size_t>(split[1]);
             auto replacementVal = Constexpr::ToString((lhs * 3) + (rhs * 2));
 
             running = running.replace(running.begin() + openIndex, running.begin() + closeIndex + 1, replacementVal.c_str());
             if (running.find(']') == running.npos) break;
         }
 
-        size_t result;
-        Constexpr::ParseNumber(running, result);
-        return result;
+        return Constexpr::ParseNumber<size_t>(running);
     }
 
     constexpr std::string FullyReduce(const std::string & eq) {

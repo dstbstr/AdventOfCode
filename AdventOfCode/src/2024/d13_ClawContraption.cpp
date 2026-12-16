@@ -10,10 +10,10 @@ SOLUTION(2024, 13) {
 		auto s2 = Constexpr::Split(s1[1], ", ");
 		auto x = s2[0].substr(2);
 		auto y = s2[1].substr(2);
-		Coord result;
-		Constexpr::ParseNumber(x, result.X);
-		Constexpr::ParseNumber(y, result.Y);
-		return result;
+		return {
+			Constexpr::ParseNumber<s64>(x),
+			Constexpr::ParseNumber<s64>(y)
+		};
 	}
 
 	static_assert(ParseLine("Button A: X+94, Y+34") == Coord{ 94, 34 });

@@ -15,15 +15,12 @@ SOLUTION(2016, 3) {
 
     PART(1) {
         u32 result = 0;
-        u32 a = 0;
-        u32 b = 0;
-        u32 c = 0;
 
         for (const auto& line : lines) {
             auto split = Constexpr::Split(line, " ");
-            Constexpr::ParseNumber(split[0], a);
-            Constexpr::ParseNumber(split[1], b);
-            Constexpr::ParseNumber(split[2], c);
+            auto a = Constexpr::ParseNumber<u32>(split[0]);
+            auto b = Constexpr::ParseNumber<u32>(split[1]);
+            auto c = Constexpr::ParseNumber<u32>(split[2]);
 
             result += IsValid(a, b, c);
         }
@@ -38,17 +35,15 @@ SOLUTION(2016, 3) {
             auto split2 = Constexpr::Split(lines[i + 1], " ");
             auto split3 = Constexpr::Split(lines[i + 2], " ");
 
-            Constexpr::ParseNumber(split1[0], tris[0][0]);
-            Constexpr::ParseNumber(split2[0], tris[0][1]);
-            Constexpr::ParseNumber(split3[0], tris[0][2]);
-
-            Constexpr::ParseNumber(split1[1], tris[1][0]);
-            Constexpr::ParseNumber(split2[1], tris[1][1]);
-            Constexpr::ParseNumber(split3[1], tris[1][2]);
-
-            Constexpr::ParseNumber(split1[2], tris[2][0]);
-            Constexpr::ParseNumber(split2[2], tris[2][1]);
-            Constexpr::ParseNumber(split3[2], tris[2][2]);
+            tris[0][0] = Constexpr::ParseNumber<u32>(split1[0]);
+            tris[0][1] = Constexpr::ParseNumber<u32>(split2[0]);
+            tris[0][2] = Constexpr::ParseNumber<u32>(split3[0]);
+            tris[1][0] = Constexpr::ParseNumber<u32>(split1[1]);
+            tris[1][1] = Constexpr::ParseNumber<u32>(split2[1]);
+            tris[1][2] = Constexpr::ParseNumber<u32>(split3[1]);
+            tris[2][0] = Constexpr::ParseNumber<u32>(split1[2]);
+            tris[2][1] = Constexpr::ParseNumber<u32>(split2[2]);
+            tris[2][2] = Constexpr::ParseNumber<u32>(split3[2]);
 
             if (IsValid(tris[0][0], tris[0][1], tris[0][2])) {
                 result++;

@@ -67,17 +67,18 @@ SOLUTION(2019, 12) {
 
     constexpr Moon ParseMoon(std::string_view line) {
         auto split = Constexpr::Split(line, ", ");
-        Moon moon;
         auto x = Constexpr::Split(split[0], "=")[1];
         auto y = Constexpr::Split(split[1], "=")[1];
         auto z = Constexpr::Split(split[2], "=")[1];
         z = z.substr(0, z.size() - 1);
-
-        Constexpr::ParseNumber(x, moon.Pos.X);
-        Constexpr::ParseNumber(y, moon.Pos.Y);
-        Constexpr::ParseNumber(z, moon.Pos.Z);
-
-        return moon;
+		return Moon{
+			.Pos = {
+				Constexpr::ParseNumber<s32>(x),
+				Constexpr::ParseNumber<s32>(y),
+				Constexpr::ParseNumber<s32>(z)
+			},
+			.Velocity = { 0, 0, 0 }
+		};
     }
 
     PART(1) {

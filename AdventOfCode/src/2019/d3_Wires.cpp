@@ -20,7 +20,7 @@ SOLUTION(2019, 3) {
         Segment segment{ pos, pos };
         for (auto step : s) {
             dir = step[0];
-            Constexpr::ParseNumber(step.substr(1), amount);
+            amount = Constexpr::ParseNumber<s64>(step.substr(1));
 
             segment.Start = segment.End;
             switch (dir) {

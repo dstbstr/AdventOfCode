@@ -36,10 +36,10 @@ SOLUTION(2021, 13) {
 
     constexpr Fold ParseFold(std::string_view line) {
         auto s = Constexpr::Split(line, "=");
-        Fold fold;
-        Constexpr::ParseNumber(s[1], fold.Edge);
-        fold.IsX = s[0].back() == 'x';
-        return fold;
+        return Fold {
+			.Edge = Constexpr::ParseNumber<u32>(s[1]),
+			.IsX = s[0].back() == 'x'
+        };
     }
 
     constexpr std::string PrintPaper(const std::vector<UCoord>& paper) {
@@ -105,8 +105,8 @@ SOLUTION(2021, 13) {
             "8,10",
             "9,0",
             "",
-            "fold along y = 7",
-            "fold along x = 5"
+            "fold along y=7",
+            "fold along x=5"
         };
         return SolvePartOne(lines) == 17;
     }

@@ -57,9 +57,7 @@ SOLUTION(2018, 8) {
         Constexpr::Queue<u32> numbers;
         auto split = Constexpr::Split(lines[0], " ");
         for (auto sv : split) {
-            u32 num;
-            Constexpr::ParseNumber(sv, num);
-            numbers.push(num);
+			numbers.push(Constexpr::ParseNumber<u32>(sv));
         }
 
         return numbers;

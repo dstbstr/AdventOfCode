@@ -30,9 +30,7 @@ SOLUTION(2015, 16) {
             auto s2 = Constexpr::Split(pair, ": ");
             auto prop = std::string(s2[0]);
             auto valStr = std::string(s2[1]);
-            u32 val;
-            Constexpr::ParseNumber(valStr, val);
-            result[prop] = val;
+			result[prop] = Constexpr::ParseNumber<u32>(valStr);
         }
 
         return result;

@@ -66,8 +66,7 @@ SOLUTION(2019, 16) {
         auto line = std::string(lines[0]);
         std::string running = "";
         running.reserve(line.size() * 10'000);
-        size_t offset;
-        Constexpr::ParseNumber(line.substr(0, 7), offset);
+        auto offset = Constexpr::ParseNumber<size_t>(line.substr(0, 7));
 
         for (auto i = 0; i < 10'000; i++) {
             running += line;

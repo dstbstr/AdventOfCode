@@ -4,15 +4,7 @@ SOLUTION(2018, 25) {
     using Star = Vec4<s32>;
 
     constexpr Star ParseStar(std::string_view line) {
-        Star result;
-        auto split = Constexpr::Split(line, ",");
-
-        Constexpr::ParseNumber(split[0], result.X);
-        Constexpr::ParseNumber(split[1], result.Y);
-        Constexpr::ParseNumber(split[2], result.Z);
-        Constexpr::ParseNumber(split[3], result.W);
-
-        return result;
+        return Star(line);
     }
 
     static_assert(ParseStar("-1,2,-3,10") == Star{-1, 2, -3, 10});

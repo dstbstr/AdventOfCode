@@ -9,10 +9,10 @@ SOLUTION(2023, 6) {
 
         std::vector<std::pair<u64, u64>> result;
         for (size_t i = 0u; i < timeStrs.size(); i++) {
-            auto p = std::make_pair(0u, 0u);
-            Constexpr::ParseNumber(timeStrs[i], p.first);
-            Constexpr::ParseNumber(distStrs[i], p.second); 
-            result.push_back(p);
+            result.push_back({
+				Constexpr::ParseNumber<u64>(timeStrs[i]),
+				Constexpr::ParseNumber<u64>(distStrs[i])
+            });
         }
 
         return result;
@@ -24,11 +24,10 @@ SOLUTION(2023, 6) {
         Constexpr::ReplaceAll(timeTrimmed, " ", "");
         Constexpr::ReplaceAll(distTrimmed, " ", "");
 
-        std::pair<u64, u64> result{};
-        Constexpr::ParseNumber(timeTrimmed, result.first);
-        Constexpr::ParseNumber(distTrimmed, result.second);
-
-        return result;
+        return {
+			Constexpr::ParseNumber<u64>(timeTrimmed),
+			Constexpr::ParseNumber<u64>(distTrimmed)
+        };
     }
 
     constexpr u64 CountWins(u64 time, u64 distance) {

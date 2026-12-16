@@ -14,8 +14,7 @@ SOLUTION(2022, 10) {
         xValues.push_back(x);
 
         auto split = Constexpr::Split(line, " ");
-        s32 change;
-        Constexpr::ParseNumber(split[1], change);
+        auto change = Constexpr::ParseNumber<s32>(split[1]);
 
         xValues.push_back(x + change);
     }

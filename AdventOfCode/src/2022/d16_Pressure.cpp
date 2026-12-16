@@ -30,7 +30,7 @@ SOLUTION(2022, 16) {
         
         auto flowRate = Constexpr::Split(s[4], "=")[1];
         flowRate = flowRate.substr(0, flowRate.size() - 1); //remove semi-colon
-        Constexpr::ParseNumber(flowRate, room.FlowRate);
+        room.FlowRate = Constexpr::ParseNumber<u32>(flowRate);
 
         for (size_t i = 9; i < s.size() - 1; i++) {
             room.Connections.push_back(std::string(s[i].substr(0, s[i].size() - 1)));

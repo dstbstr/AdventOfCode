@@ -18,8 +18,8 @@ SOLUTION(2017, 15) {
     constexpr void ParseLines(const auto& lines, size_t& a, size_t& b) {
         auto s1 = Constexpr::Split(lines[0], " ");
         auto s2 = Constexpr::Split(lines[1], " ");
-        Constexpr::ParseNumber(s1.back(), a);
-        Constexpr::ParseNumber(s2.back(), b);
+        a = Constexpr::ParseNumber<size_t>(s1.back());
+        b = Constexpr::ParseNumber<size_t>(s2.back());
     }
     
     //This version is about twice as fast

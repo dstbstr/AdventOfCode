@@ -13,14 +13,13 @@ SOLUTION(2015, 15) {
     constexpr Ing ParseIng(std::string_view line) {
         auto s0 = line.substr(line.find(':') + 2);
         auto s = Constexpr::Split(s0, ", ");
-        Ing result;
-        Constexpr::ParseNumber(Constexpr::Split(s[0], " ")[1], result.Capacity);
-        Constexpr::ParseNumber(Constexpr::Split(s[1], " ")[1], result.Durability);
-        Constexpr::ParseNumber(Constexpr::Split(s[2], " ")[1], result.Flavor);
-        Constexpr::ParseNumber(Constexpr::Split(s[3], " ")[1], result.Texture);
-        Constexpr::ParseNumber(Constexpr::Split(s[4], " ")[1], result.Calories);
-
-        return result;
+        return Ing {
+			.Capacity = Constexpr::ParseNumber<s32>(Constexpr::Split(s[0], " ")[1]),
+			.Durability = Constexpr::ParseNumber<s32>(Constexpr::Split(s[1], " ")[1]),
+			.Flavor = Constexpr::ParseNumber<s32>(Constexpr::Split(s[2], " ")[1]),
+			.Texture = Constexpr::ParseNumber<s32>(Constexpr::Split(s[3], " ")[1]),
+			.Calories = Constexpr::ParseNumber<s32>(Constexpr::Split(s[4], " ")[1])
+        };
     }
 
     constexpr u32 CalculateScore(const std::vector<Ing>& ings, const std::vector<u32>& amounts) {

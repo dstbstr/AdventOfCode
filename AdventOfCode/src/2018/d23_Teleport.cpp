@@ -14,13 +14,14 @@ SOLUTION(2018, 23) {
         auto s1 = Constexpr::Split(s0[1], ">, r=");
         auto s2 = Constexpr::Split(s1[0], ",");
         
-        Bot bot;
-        Constexpr::ParseNumber(s2[0], bot.Pos.X);
-        Constexpr::ParseNumber(s2[1], bot.Pos.Y);
-        Constexpr::ParseNumber(s2[2], bot.Pos.Z);
-        Constexpr::ParseNumber(s1[1], bot.Radius);
-
-        return bot;
+        return Bot {
+			.Pos = {
+				Constexpr::ParseNumber<s32>(s2[0]),
+				Constexpr::ParseNumber<s32>(s2[1]),
+				Constexpr::ParseNumber<s32>(s2[2])
+            },
+			.Radius = Constexpr::ParseNumber<s32>(s1[1])
+        };
     }
 
     PART(1) {

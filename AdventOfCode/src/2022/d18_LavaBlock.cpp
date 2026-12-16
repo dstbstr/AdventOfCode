@@ -5,11 +5,10 @@ SOLUTION(2022, 18) {
     using Grid = std::array<std::array<std::array<bool, 25>, 25>, 25>;
 
     constexpr void ParseLine(std::string_view line, Grid & grid) {
-        size_t x, y, z;
         auto split = Constexpr::Split(line, ",");
-        Constexpr::ParseNumber(split[0], x);
-        Constexpr::ParseNumber(split[1], y);
-        Constexpr::ParseNumber(split[2], z);
+        auto x = Constexpr::ParseNumber<size_t>(split[0]);
+        auto y = Constexpr::ParseNumber<size_t>(split[1]);
+        auto z = Constexpr::ParseNumber<size_t>(split[2]);
 
         grid[x][y][z] = true;
     }

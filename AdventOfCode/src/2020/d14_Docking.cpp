@@ -62,9 +62,8 @@ SOLUTION(2020, 14) {
                 UpdateMasks(split[1], zeroMask, oneMask);
             }
             else {
-                u64 val, address;
-                Constexpr::ParseNumber(split[1], val);
-                Constexpr::ParseNumber(split[0].substr(3, split[0].size() - 4), address);
+                auto val = Constexpr::ParseNumber<u64>(split[1]);
+                auto address = Constexpr::ParseNumber<u64>(split[0].substr(3, split[0].size() - 4));
                 writeFunc(val, address, memory, zeroMask, oneMask);
             }
         }

@@ -11,19 +11,20 @@ SOLUTION(2016, 22) {
     };
 
     constexpr Dir ParseLine(std::string_view line) {
-        Dir result;
         auto xPos = line.find('x');
         auto yPos = line.find('y');
-        Constexpr::ParseNumber(line.substr(xPos + 1, line.find('-', xPos) - xPos - 1), result.Pos.X);
-        Constexpr::ParseNumber(line.substr(yPos + 1, line.find(' ', yPos) - yPos - 1), result.Pos.Y);
-
         auto split = Constexpr::Split(line, " ");
-        Constexpr::ParseNumber(split[1].substr(0, split[1].size() - 1), result.Size);
-        Constexpr::ParseNumber(split[2].substr(0, split[2].size() - 1), result.Used);
-        Constexpr::ParseNumber(split[3].substr(0, split[3].size() - 1), result.Available);
-        Constexpr::ParseNumber(split[4].substr(0, split[4].size() - 1), result.PercentFull);
 
-        return result;
+        return Dir {
+            .Pos = {
+				Constexpr::ParseNumber<u32>(line.substr(xPos + 1, line.find('-', xPos) - xPos - 1)),
+				Constexpr::ParseNumber<u32>(line.substr(yPos + 1, line.find(' ', yPos) - yPos - 1))
+			},
+			.Size = Constexpr::ParseNumber<u32>(split[1].substr(0, split[1].size() - 1)),
+			.Used = Constexpr::ParseNumber<u32>(split[2].substr(0, split[2].size() - 1)),
+			.Available = Constexpr::ParseNumber<u32>(split[3].substr(0, split[3].size() - 1)),
+			.PercentFull = Constexpr::ParseNumber<u32>(split[4].substr(0, split[4].size() - 1))
+        };
     }
 
     constexpr bool CanFitContents(const Dir & from, const Dir & to) {

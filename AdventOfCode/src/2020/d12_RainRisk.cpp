@@ -23,10 +23,7 @@ SOLUTION(2020, 12) {
         default: throw "Unrecognized command";
         }
 
-        s32 value;
-        Constexpr::ParseNumber(line.substr(1), value);
-
-        return { command, value };
+        return { command, Constexpr::ParseNumber<s32>(line.substr(1)) };
     }
 
     constexpr void TurnLeft(Coord& in) {

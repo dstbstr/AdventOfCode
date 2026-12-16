@@ -521,7 +521,7 @@ SOLUTION(2022, 22) {
                 facing = static_cast<Facing>((facingValues + facing - 1) % facingValues);
             }
             else {
-                Constexpr::ParseNumber(cmd, distance);
+                distance = Constexpr::ParseNumber<u32>(cmd);
                 Travel(currentPos, distance, facing, map, x, y);
             }
         }
@@ -550,7 +550,7 @@ SOLUTION(2022, 22) {
                 facing = static_cast<Facing>((facingValues + facing - 1) % facingValues);
             }
             else {
-                Constexpr::ParseNumber(cmd, distance);
+                distance = Constexpr::ParseNumber<u32>(cmd);
                 Travel(cube, distance, pos, facing, currentFace);
             }
         }

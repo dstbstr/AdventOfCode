@@ -33,7 +33,7 @@ SOLUTION(2020, 20) {
 
     constexpr Tile ParseTile(const auto& lines) {
         Tile result;
-        Constexpr::ParseNumber(lines[0].substr(5, 4), result.Id);
+        result.Id = Constexpr::ParseNumber<size_t>(lines[0].substr(5, 4));
         for (size_t row = 1u; row < lines.size(); row++) {
             std::vector<bool> currentRow;
             for (size_t col = 0u; col < lines[row].size(); col++) {

@@ -9,10 +9,10 @@ SOLUTION(2015, 7) {
         u16 result;
         if (mapping.contains(str)) {
             Resolve(str, mapping);
-            Constexpr::ParseNumber(mapping.at(str), result);
+            result = Constexpr::ParseNumber<u16>(mapping.at(str));
         }
         else {
-            Constexpr::ParseNumber(str, result);
+            result = Constexpr::ParseNumber<u16>(str);
         }
         return result;
     }

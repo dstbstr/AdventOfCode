@@ -11,9 +11,7 @@ Perform a diagnostic checksum after 12667664 steps.
     }
     constexpr size_t GetSteps(const std::string& stepsLine) {
         auto s = Constexpr::Split(stepsLine, " ");
-        size_t result;
-        Constexpr::ParseNumber(s[5], result);
-        return result;
+        return Constexpr::ParseNumber<size_t>(s[5]);
     }
 
     template<typename TrueFunc, typename FalseFunc>

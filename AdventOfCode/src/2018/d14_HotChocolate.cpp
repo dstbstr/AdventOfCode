@@ -18,8 +18,7 @@ SOLUTION(2018, 14) {
     }
 
     PART(1) {
-        size_t count;
-        Constexpr::ParseNumber(lines[0], count);
+        auto count = Constexpr::ParseNumber<size_t>(lines[0]);
         std::string current = "37";
         current.reserve(count);
         size_t r1 = 0;

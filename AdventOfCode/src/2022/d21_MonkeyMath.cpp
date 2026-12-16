@@ -28,7 +28,7 @@ SOLUTION(2022, 21) {
         Monkey monkey{};
         monkey.Name = line.substr(0, 4);
         if (line.size() < 10) {
-            Constexpr::ParseNumber(line.substr(6), monkey.Value);
+            monkey.Value = Constexpr::ParseNumber<u64>(line.substr(6));
             monkey.ValueSet = true;
         }
         else {

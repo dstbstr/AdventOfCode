@@ -18,8 +18,7 @@ SOLUTION(2015, 20) {
     }
 
     constexpr u32 Solve(std::string_view line, auto func, u32 hint = 0) {
-        u32 target;
-        Constexpr::ParseNumber(line, target);
+        auto target = Constexpr::ParseNumber<u32>(line);
         u32 current = hint;
         while (func(current) < target) {
             current++;

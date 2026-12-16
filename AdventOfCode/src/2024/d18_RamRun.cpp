@@ -9,11 +9,7 @@ SOLUTION(2024, 18) {
 	constexpr Grid ParseGrid(const std::vector<std::string>& lines, size_t bytes) {
 		Grid result;
 		for (size_t i = 0u; i < bytes; i++) {
-			PosType pos;
-			auto s = Constexpr::Split(lines[i], ",");
-			Constexpr::ParseNumber(s[0], pos.X);
-			Constexpr::ParseNumber(s[1], pos.Y);
-			result.insert(pos);
+			result.insert(PosType(lines[i]));
 		}
 		return result;
 	}
@@ -49,11 +45,7 @@ SOLUTION(2024, 18) {
 				max = mid;
 			}
 			if(max - min == 1) {
-				PosType result;
-				auto split = Constexpr::Split(lines[min], ",");
-				Constexpr::ParseNumber(split[0], result.X);
-				Constexpr::ParseNumber(split[1], result.Y);
-				return result;
+				return PosType(lines[min]);
 			}
 		}
 	}

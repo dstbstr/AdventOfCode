@@ -4,20 +4,19 @@
 
 SOLUTION(2024, 5) {
 	using Map = Constexpr::Map<u32, std::vector<u32>, 1000>;
-	constexpr Map GetRules(const std::vector<std::string>&lines) {
+	constexpr Map GetRules(const std::vector<std::string>& lines) {
 		Map result;
 		for (const auto& line : lines) {
 			auto parts = Constexpr::Split(line, "|");
-			u32 key, value;
-			Constexpr::ParseNumber(parts[0], key);
-			Constexpr::ParseNumber(parts[1], value);
+			auto key = Constexpr::ParseNumber<u32>(parts[0]);
+			auto value = Constexpr::ParseNumber<u32>(parts[1]);
 
 			result[key].emplace_back(value);
 		}
 		return result;
 	}
 
-	constexpr bool IsValid(const Map & rules, const std::vector<u32>&nums) {
+	constexpr bool IsValid(const Map& rules, const std::vector<u32>& nums) {
 		for (auto num : nums) {
 			if (rules.contains(num)) {
 				auto lhs = std::find(nums.begin(), nums.end(), num);

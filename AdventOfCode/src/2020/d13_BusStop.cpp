@@ -2,15 +2,12 @@
 
 SOLUTION(2020, 13) {
     constexpr size_t SolvePartOne(const auto & lines) {
-        size_t earliestTime;
-        Constexpr::ParseNumber(lines[0], earliestTime);
+        auto earliestTime = Constexpr::ParseNumber<size_t>(lines[0]);
         std::vector<size_t> values;
         auto split = Constexpr::Split(lines[1], ",");
         for (const auto& val : split) {
             if (val[0] == 'x') continue;
-            size_t number;
-            Constexpr::ParseNumber(val, number);
-            values.push_back(number);
+            values.push_back(Constexpr::ParseNumber<size_t>(val));
         }
 
         size_t best = 99999;
@@ -39,14 +36,12 @@ SOLUTION(2020, 13) {
 
     constexpr size_t SolvePartTwo(const auto& lines) {
         auto split = Constexpr::Split(lines[1], ",");
-        size_t jump;
-        Constexpr::ParseNumber(split[0], jump);
+        auto jump = Constexpr::ParseNumber<size_t>(split[0]);
 
         size_t result = 0;
         for (size_t i = 1u; i < split.size(); i++) {
             if (split[i][0] == 'x') continue;
-            size_t val;
-            Constexpr::ParseNumber(split[i], val);
+            auto val = Constexpr::ParseNumber<size_t>(split[i]);
             size_t targetRemainder = val - (i % val);
             while (result % val != targetRemainder) {
                 result += jump;

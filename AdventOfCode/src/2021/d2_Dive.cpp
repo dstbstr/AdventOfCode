@@ -3,8 +3,7 @@
 SOLUTION(2021, 2) {
     constexpr void Apply(Coord & pos, std::string_view line) {
         auto split = Constexpr::Split(line, " ");
-        s32 num;
-        Constexpr::ParseNumber(split[1], num);
+        auto num = Constexpr::ParseNumber<s32>(split[1]);
 
         if (split[0] == "forward") {
             pos.X += num;
@@ -19,8 +18,7 @@ SOLUTION(2021, 2) {
 
     constexpr void Apply(Vec3<s64>&pos, std::string_view line) {
         auto split = Constexpr::Split(line, " ");
-        s32 num;
-        Constexpr::ParseNumber(split[1], num);
+        auto num = Constexpr::ParseNumber<s32>(split[1]);
 
         if (split[0] == "forward") {
             pos.X += num;

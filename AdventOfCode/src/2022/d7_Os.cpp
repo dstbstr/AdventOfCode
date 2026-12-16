@@ -64,8 +64,7 @@ SOLUTION(2022, 7) {
                 StackPath.pop();
             }
             else {
-                size_t fileSize;
-                Constexpr::ParseNumber(s[0], fileSize);
+                auto fileSize = Constexpr::ParseNumber<size_t>(s[0]);
                 Paths.at(GetPath()).DirectFileSize += fileSize;
                 Paths.at(GetPath()).TotalFileSize += fileSize;
                 auto originalPath = StackPath;

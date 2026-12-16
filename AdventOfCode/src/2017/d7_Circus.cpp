@@ -13,7 +13,7 @@ SOLUTION(2017, 7) {
         auto split = Constexpr::Split(line, " ");
         Node node;
         node.Name = split[0];
-        Constexpr::ParseNumber(split[1].substr(1, split[1].size() - 2), node.Weight);
+        node.Weight = Constexpr::ParseNumber<u32>(split[1].substr(1, split[1].size() - 2));
 
         for (auto i = 3ull; i < split.size(); i++) {
             if (split[i].back() == ',') {

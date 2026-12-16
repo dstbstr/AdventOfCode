@@ -83,14 +83,11 @@ SOLUTION(2017, 3) {
     }
 
     PART(1) {
-        u32 target;
-        Constexpr::ParseNumber(lines[0], target);
-        return FindTarget(target);
+        return FindTarget(Constexpr::ParseNumber<u32>(lines[0]));
     }
 
     PART(2) {
-        u32 target;
-        Constexpr::ParseNumber(lines[0], target);
+        auto target = Constexpr::ParseNumber<u32>(lines[0]);
 
         auto spiral = CreateSpiral(1000);
         auto sumSpiral = WriteSummingSpiral(spiral);

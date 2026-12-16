@@ -35,8 +35,7 @@ SOLUTION(2023, 2) {
         Pull result;
         for (auto p : s) {
             auto split = Constexpr::Split(p, " ");
-            u32 val;
-            Constexpr::ParseNumber(split[0], val);
+            auto val = Constexpr::ParseNumber<u32>(split[0]);
             if (split[1] == "red") {
                 result.Red = val;
             }
@@ -57,7 +56,7 @@ SOLUTION(2023, 2) {
         auto gameId = Constexpr::Split(s1[0], " ")[1];
         auto pullSplit = Constexpr::Split(s1[1], "; ");
         Game result;
-        Constexpr::ParseNumber(gameId, result.Id);
+        result.Id = Constexpr::ParseNumber<u32>(gameId);
 
         for (auto p : pullSplit) {
             result.Pulls.push_back(ParsePull(p));

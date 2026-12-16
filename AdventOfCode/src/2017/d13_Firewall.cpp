@@ -4,11 +4,11 @@ SOLUTION(2017, 13) {
     using Scanner = std::pair<u32, u32>;
 
     constexpr Scanner ParseScanner(std::string_view line) {
-        u32 layer, depth;
         auto s = Constexpr::Split(line, ": ");
-        Constexpr::ParseNumber(s[0], layer);
-        Constexpr::ParseNumber(s[1], depth);
-        return { layer, depth };
+        return {
+            Constexpr::ParseNumber<u32>(s[0]),
+            Constexpr::ParseNumber<u32>(s[1])
+        };
     }
 
     constexpr bool Caught(const Scanner& scanner, u32 delay = 0) {

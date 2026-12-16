@@ -53,17 +53,16 @@ SOLUTION(2021, 22) {
         auto yRange = Constexpr::Split(s2[1], "..");
         auto zRange = Constexpr::Split(s2[2], "..");
 
-        Vec3<s32> min;
-        Vec3<s32> max;
-
-        Constexpr::ParseNumber(xRange[0].substr(2), min.X);
-        Constexpr::ParseNumber(xRange[1], max.X);
-
-        Constexpr::ParseNumber(yRange[0].substr(2), min.Y);
-        Constexpr::ParseNumber(yRange[1], max.Y);
-
-        Constexpr::ParseNumber(zRange[0].substr(2), min.Z);
-        Constexpr::ParseNumber(zRange[1], max.Z);
+        auto min = Vec3<s32>{
+			Constexpr::ParseNumber<s32>(xRange[0].substr(2)),
+			Constexpr::ParseNumber<s32>(yRange[0].substr(2)),
+			Constexpr::ParseNumber<s32>(zRange[0].substr(2))
+        };
+		auto max = Vec3<s32>{
+			Constexpr::ParseNumber<s32>(xRange[1]),
+			Constexpr::ParseNumber<s32>(yRange[1]),
+			Constexpr::ParseNumber<s32>(zRange[1])
+        };
 
         return Cube(min, max, s1[0] == "on");
     }

@@ -26,11 +26,11 @@ SOLUTION(2021, 17) {
             auto s2 = Constexpr::Split(s1[1], ", ");
             auto s3 = Constexpr::Split(s2[0], "..");
             auto s4 = Constexpr::Split(s2[1], "..");
-            s32 x1, x2, y1, y2;
-            Constexpr::ParseNumber(s3[0].substr(2), x1);
-            Constexpr::ParseNumber(s3[1], x2);
-            Constexpr::ParseNumber(s4[0].substr(2), y1);
-            Constexpr::ParseNumber(s4[1], y2);
+
+            auto x1 = Constexpr::ParseNumber<s32>(s3[0].substr(2));
+            auto x2 = Constexpr::ParseNumber<s32>(s3[1]);
+            auto y1 = Constexpr::ParseNumber<s32>(s4[0].substr(2));
+            auto y2 = Constexpr::ParseNumber<s32>(s4[1]);
 
             TopLeft.X = x1;
             BottomRight.X = x2;

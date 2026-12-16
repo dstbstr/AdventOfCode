@@ -2,13 +2,7 @@
 
 SOLUTION(2020, 22) {
     constexpr std::vector<u32> ParseDeck(const auto& lines) {
-        std::vector<u32> result;
-        for (size_t i = 1; i < lines.size(); i++) {
-            u32 num;
-            Constexpr::ParseNumber(lines[i], num);
-            result.push_back(num);
-        }
-        return result;
+		return ParseLinesAsNumbers<u32>(lines | std::views::drop(1));
     }
 
     constexpr void PlayRound(std::vector<u32>&d1, std::vector<u32>&d2) {

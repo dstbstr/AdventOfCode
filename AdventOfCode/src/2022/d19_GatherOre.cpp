@@ -9,13 +9,12 @@ SOLUTION(2022, 19) {
         Bp bp;
         auto s = Constexpr::Split(line, " ");
 
-        u32 a, b, c, d, e, f;
-        Constexpr::ParseNumber(s[6], a);
-        Constexpr::ParseNumber(s[12], b);
-        Constexpr::ParseNumber(s[18], c);
-        Constexpr::ParseNumber(s[21], d);
-        Constexpr::ParseNumber(s[27], e);
-        Constexpr::ParseNumber(s[30], f);
+        auto a = Constexpr::ParseNumber<u32>(s[6]);
+        auto b = Constexpr::ParseNumber<u32>(s[12]);
+        auto c = Constexpr::ParseNumber<u32>(s[18]);
+        auto d = Constexpr::ParseNumber<u32>(s[21]);
+        auto e = Constexpr::ParseNumber<u32>(s[27]);
+        auto f = Constexpr::ParseNumber<u32>(s[30]);
 
         bp.push_back(std::make_pair(Entry{ 0, 0, 0, a }, Entry{ 0, 0, 0, 1 }));
         bp.push_back(std::make_pair(Entry{ 0, 0, 0, b }, Entry{ 0, 0, 1, 0 }));

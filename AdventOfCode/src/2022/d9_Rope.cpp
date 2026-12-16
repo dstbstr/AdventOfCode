@@ -40,8 +40,7 @@ SOLUTION(2022, 9) {
 
         for (const auto& line : lines) {
             auto dir = ParseFacing(line[0]);
-            u32 count;
-            Constexpr::ParseNumber(line.substr(2), count);
+            auto count = Constexpr::ParseNumber<u32>(line.substr(2));
             for (u32 i = 0; i < count; i++) {
                 Move(knots[0], dir);
                 for (size_t knot = 0; knot < knots.size() - 1; knot++) {

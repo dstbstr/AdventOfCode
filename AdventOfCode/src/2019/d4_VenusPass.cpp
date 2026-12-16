@@ -32,10 +32,7 @@ SOLUTION(2019, 4) {
 
     constexpr std::pair<u32, u32> ParseInput(std::string_view line) {
         auto s = Constexpr::Split(line, "-");
-        std::pair<u32, u32> result;
-        Constexpr::ParseNumber(s[0], result.first);
-        Constexpr::ParseNumber(s[1], result.second);
-        return result;
+		return { Constexpr::ParseNumber<u32>(s[0]), Constexpr::ParseNumber<u32>(s[1]) };
     }
 
     constexpr u32 Solve(u32 start, u32 end, auto Matcher) {

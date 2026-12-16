@@ -4,13 +4,13 @@ SOLUTION(2015, 22) {
     struct Player { s32 Hp{ 0 }; s32 Mana{ 0 }; s32 Armor{ 0 }; };
     struct Boss { s32 Hp{ 0 }; s32 Atk{ 0 }; };
     constexpr Boss ParseBoss(const auto& lines) {
-        Boss result;
         auto hp = Constexpr::Split(lines[0], ": ")[1];
         auto dmg = Constexpr::Split(lines[1], ": ")[1];
 
-        Constexpr::ParseNumber(hp, result.Hp);
-        Constexpr::ParseNumber(dmg, result.Atk);
-        return result;
+        return Boss {
+			.Hp = Constexpr::ParseNumber<s32>(hp),
+			.Atk = Constexpr::ParseNumber<s32>(dmg)
+        };
     }
 
     enum struct Spell {

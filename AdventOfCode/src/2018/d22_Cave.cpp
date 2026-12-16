@@ -128,12 +128,12 @@ SOLUTION(2018, 22) {
     //target: 14,760
     constexpr void GetTargetAndDepth(const auto& lines, RowCol& outTarget, u32& outDepth) {
         auto s1 = Constexpr::Split(lines[0], " ");
-        Constexpr::ParseNumber(s1[1], outDepth);
+        outDepth = Constexpr::ParseNumber<u32>(s1[1]);
 
         auto s2 = Constexpr::Split(lines[1], ": ");
         auto xy = Constexpr::Split(s2[1], ",");
-        Constexpr::ParseNumber(xy[0], outTarget.Col);
-        Constexpr::ParseNumber(xy[1], outTarget.Row);
+        outTarget.Col = Constexpr::ParseNumber<size_t>(xy[0]);
+        outTarget.Row = Constexpr::ParseNumber<size_t>(xy[1]);
     }
 
     PART(1) {

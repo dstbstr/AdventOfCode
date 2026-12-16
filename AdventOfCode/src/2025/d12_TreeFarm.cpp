@@ -30,10 +30,10 @@ SOLUTION(2025, 12) {
 			auto s2 = Constexpr::Split(s1[1], " ");
 
 			Grid grid{};
-			Constexpr::ParseNumber(wh[0], grid.Width);
-			Constexpr::ParseNumber(wh[1], grid.Height);
+			grid.Width = Constexpr::ParseNumber<size_t>(wh[0]);
+			grid.Height = Constexpr::ParseNumber<size_t>(wh[1]);
 			for (size_t i = 0; i < 6; i++) {
-				Constexpr::ParseNumber(s2[i], grid.GiftCounts[i]);
+				grid.GiftCounts[i] = Constexpr::ParseNumber<size_t>(s2[i]);
 			}
 			grids.push_back(grid);
 		}

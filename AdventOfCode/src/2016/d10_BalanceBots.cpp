@@ -25,22 +25,22 @@ SOLUTION(2016, 10) {
         bool isInput = s[0] == "value";
         s32 botId = -1, lowBotId = -1, highBotId = -1, lowBinId = -1, highBinId = -1, value = -1;
         if (s[0] == "value") {
-            Constexpr::ParseNumber(s[1], value);
-            Constexpr::ParseNumber(s[5], botId);
+            value = Constexpr::ParseNumber<s32>(s[1]);
+            botId = Constexpr::ParseNumber<s32>(s[5]);
         }
         else {
-            Constexpr::ParseNumber(s[1], botId);
+            botId = Constexpr::ParseNumber<s32>(s[1]);
             if (s[5] == "bot") {
-                Constexpr::ParseNumber(s[6], lowBotId);
+                lowBotId = Constexpr::ParseNumber<s32>(s[6]);
             }
             else {
-                Constexpr::ParseNumber(s[6], lowBinId);
+                lowBinId = Constexpr::ParseNumber<s32>(s[6]);
             }
             if (s[10] == "bot") {
-                Constexpr::ParseNumber(s[11], highBotId);
+                highBotId = Constexpr::ParseNumber<s32>(s[11]);
             }
             else {
-                Constexpr::ParseNumber(s[11], highBinId);
+                highBinId = Constexpr::ParseNumber<s32>(s[11]);
             }
         }
 

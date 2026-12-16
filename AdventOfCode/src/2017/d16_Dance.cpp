@@ -5,17 +5,14 @@ SOLUTION(2017, 16) {
     static constexpr auto InitialDancers = "abcdefghijklmnop";
 
     constexpr void Spin(std::string & dancers, std::string_view amountStr) {
-        u32 amount;
-        Constexpr::ParseNumber(amountStr, amount);
+        auto amount = Constexpr::ParseNumber<u32>(amountStr);
         std::rotate(dancers.rbegin(), dancers.rbegin() + amount, dancers.rend());
     }
 
     constexpr void Exchange(std::string & dancers, std::string_view details) {
         auto split = Constexpr::Split(details, "/");
-        size_t lhs;
-        size_t rhs;
-        Constexpr::ParseNumber(split[0], lhs);
-        Constexpr::ParseNumber(split[1], rhs);
+        auto lhs = Constexpr::ParseNumber<size_t>(split[0]);
+        auto rhs = Constexpr::ParseNumber<size_t>(split[1]);
 
         std::swap(dancers[lhs], dancers[rhs]);
     }
@@ -45,12 +42,12 @@ SOLUTION(2017, 16) {
         size_t v1{0}, v2{0};
         char d1{' '}, d2{' '};
         if (type == 's') {
-            Constexpr::ParseNumber(details, v1);
+            v1 = Constexpr::ParseNumber<size_t>(details);
         }
         else if (type == 'x') {
             auto s = Constexpr::Split(details, "/");
-            Constexpr::ParseNumber(s[0], v1);
-            Constexpr::ParseNumber(s[1], v2);
+            v1 = Constexpr::ParseNumber<size_t>(s[0]);
+            v2 = Constexpr::ParseNumber<size_t>(s[1]);
         }
         else if (type == 'p') {
             auto s = Constexpr::Split(details, "/");

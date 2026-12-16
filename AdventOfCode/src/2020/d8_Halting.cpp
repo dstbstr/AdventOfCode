@@ -14,10 +14,9 @@ SOLUTION(2020, 8) {
 
     constexpr Inst ParseInst(std::string_view line) {
         auto split = Constexpr::Split(line, " ");
-        s64 arg;
-        Constexpr::ParseNumber(split[1], arg);
-        Inst result;
-        result.Argument = arg;
+        Inst result {
+		    .Argument = Constexpr::ParseNumber<s64>(split[1])
+        };
 
         if (split[0] == "nop") {
             result.Op = OpCode::Nop;

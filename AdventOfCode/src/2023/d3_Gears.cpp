@@ -21,11 +21,11 @@ SOLUTION(2023, 3) {
 
 		auto InsertNumber = [&](size_t row, size_t col) {
 			if (!currentNumber.empty()) {
-				Number num;
-				Constexpr::ParseNumber(currentNumber, num.Val);
-				num.End = { row, col - 1};
-				num.Start = num.End - RowCol{0, currentNumber.size() - 1};
-				outNumbers.push_back(num);
+				outNumbers.push_back({
+					.Val = Constexpr::ParseNumber<u32>(currentNumber),
+					.Start = { row, col - currentNumber.size() },
+					.End = { row, col - 1 }
+				});
 			}
 			currentNumber.clear();
 		};

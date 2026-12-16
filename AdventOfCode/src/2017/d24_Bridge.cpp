@@ -2,12 +2,7 @@
 
 SOLUTION(2017, 24) {
     constexpr UCoord ParsePiece(std::string_view line) {
-        auto s = Constexpr::Split(line, "/");
-        UCoord result;
-        Constexpr::ParseNumber(s[0], result.X);
-        Constexpr::ParseNumber(s[1], result.Y);
-        
-        return result;
+        return UCoord(line, "/");
     }
 
     constexpr size_t CalculateStrength(const std::vector<UCoord>&pieces) {

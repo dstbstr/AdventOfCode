@@ -53,11 +53,11 @@ SOLUTION(2015, 12) {
 
             s32 val;
             if (nextClose < nextComma) {
-                Constexpr::ParseNumber(json.substr(index, nextClose - index), val);
+                val = Constexpr::ParseNumber<s32>(json.substr(index, nextClose - index));
                 index = nextClose;
             }
             else {
-                Constexpr::ParseNumber(json.substr(index, nextComma - index), val);
+                val = Constexpr::ParseNumber<s32>(json.substr(index, nextComma - index));
                 index = nextComma + 1;
             }
             return Json(val);

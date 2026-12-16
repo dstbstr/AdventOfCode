@@ -21,9 +21,8 @@ SOLUTION(2022, 11) {
     constexpr auto ParseOperation(std::string_view line) {
         auto s = Constexpr::Split(line, " = ");
         auto s1 = Constexpr::Split(s[1], " ");
-        size_t lhs, rhs;
-        Constexpr::ParseNumber(s1[0], lhs);
-        Constexpr::ParseNumber(s1[2], rhs);
+        auto lhs = Constexpr::ParseNumber<size_t>(s1[0]);
+        auto rhs = Constexpr::ParseNumber<size_t>(s1[2]);
         Operation op = (s1[1] == "*" ? Operation::Mul : Operation::Plus);
 
         return [lhs, rhs, op](size_t old) {
@@ -45,18 +44,16 @@ SOLUTION(2022, 11) {
         for (const auto& group : groups) {
             auto s0 = Constexpr::Split(group[1], ": ");
             auto s1 = Constexpr::Split(s0[1], ", ");
-            Monkey monkey;
-            monkey.Items = ParseLinesAsNumbers<size_t>(s1);
-
             auto divisor = Constexpr::Split(group[3], " ").back();
-            Constexpr::ParseNumber(divisor, monkey.Divisor);
-
             auto trueTarget = Constexpr::Split(group[4], " ").back();
             auto falseTarget = Constexpr::Split(group[5], " ").back();
-            Constexpr::ParseNumber(trueTarget, monkey.TrueTarget);
-            Constexpr::ParseNumber(falseTarget, monkey.FalseTarget);
 
-            monkeys.push_back(monkey);
+            monkeys.push_back({
+				.Items = ParseLinesAsNumbers<size_t>(s1),
+				.Divisor = Constexpr::ParseNumber<size_t>(divisor),
+				.TrueTarget = Constexpr::ParseNumber<size_t>(trueTarget),
+				.FalseTarget = Constexpr::ParseNumber<size_t>(falseTarget),
+            });
         }
 
         return monkeys;

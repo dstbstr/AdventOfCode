@@ -67,23 +67,20 @@ SOLUTION(2016, 8) {
             auto s = Constexpr::Split(line, " ");
             if (s[0] == "rect") {
                 auto s1 = Constexpr::Split(s[1], "x");
-                u32 arg1, arg2;
-                Constexpr::ParseNumber(s1[0], arg1);
-                Constexpr::ParseNumber(s1[1], arg2);
+                auto arg1 = Constexpr::ParseNumber<u32>(s1[0]);
+                auto arg2 = Constexpr::ParseNumber<u32>(s1[1]);
                 Rect<Rows, Cols>(bits, arg1, arg2);
             }
             else if (s[1] == "row") {
                 auto s1 = Constexpr::Split(s[2], "=");
-                u32 arg1, arg2;
-                Constexpr::ParseNumber(s1[1], arg1);
-                Constexpr::ParseNumber(s[4], arg2);
+                auto arg1 = Constexpr::ParseNumber<u32>(s1[1]);
+                auto arg2 = Constexpr::ParseNumber<u32>(s[4]);
                 RotRow<Rows, Cols>(bits, arg1, arg2);
             }
             else {
                 auto s1 = Constexpr::Split(s[2], "=");
-                u32 arg1, arg2;
-                Constexpr::ParseNumber(s1[1], arg1);
-                Constexpr::ParseNumber(s[4], arg2);
+                auto arg1 = Constexpr::ParseNumber<u32>(s1[1]);
+                auto arg2 = Constexpr::ParseNumber<u32>(s[4]);
                 RotCol<Rows, Cols>(bits, arg1, arg2);
             }
         };

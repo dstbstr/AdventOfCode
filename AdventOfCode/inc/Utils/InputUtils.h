@@ -39,9 +39,7 @@ constexpr std::vector<T> ParseLineAsNumbers(std::string_view line, std::string_v
 	std::vector<T> result;
 	auto split = Constexpr::Split(line, delimiter);
 	for (auto s : split) {
-		T num;
-		Constexpr::ParseNumber(s, num);
-		result.push_back(num);
+		result.push_back(Constexpr::ParseNumber<T>(s));
 	}
 	return result;
 }
@@ -51,9 +49,7 @@ constexpr std::vector<T> ParseLinesAsNumbers(const auto& lines) {
 	std::vector<T> result;
 	result.reserve(lines.size());
 	for (const auto& s : lines) {
-		T num;
-		Constexpr::ParseNumber(s, num);
-		result.emplace_back(num);
+		result.push_back(Constexpr::ParseNumber<T>(s));
 	}
 	return result;
 }

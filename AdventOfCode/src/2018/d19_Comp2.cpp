@@ -13,10 +13,9 @@ SOLUTION(2018, 19) {
     constexpr auto GenInst(const std::string& line) {
         auto s = Constexpr::Split(line, " ");
         auto opStr = s[0];
-        s32 a, b, c;
-        Constexpr::ParseNumber(s[1], a);
-        Constexpr::ParseNumber(s[2], b);
-        Constexpr::ParseNumber(s[3], c);
+        auto a = Constexpr::ParseNumber<s32>(s[1]);
+        auto b = Constexpr::ParseNumber<s32>(s[2]);
+        auto c = Constexpr::ParseNumber<s32>(s[3]);
 
         Op op;
         if (opStr == "addr") op = Op::Addr;
@@ -62,9 +61,7 @@ SOLUTION(2018, 19) {
 
     constexpr size_t GetIpReg(std::string_view line) {
         auto s = Constexpr::Split(line, " ");
-        size_t result;
-        Constexpr::ParseNumber(s[1], result);
-        return result;
+		return Constexpr::ParseNumber<size_t>(s[1]);
     }
 
     PART(1) {

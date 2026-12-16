@@ -28,11 +28,11 @@ SOLUTION(2016, 15) {
 
     constexpr Disc ParseDisc(std::string_view line) {
         auto s = Constexpr::Split(line, " ");
-        Disc result;
-        Constexpr::ParseNumber(s[3], result.Positions);
         std::string initial = std::string(s.back());
-        Constexpr::ParseNumber(initial.substr(0, initial.size() - 1), result.Initial);
-        return result;
+        return Disc {
+			.Positions = Constexpr::ParseNumber<u32>(s[3]),
+			.Initial = Constexpr::ParseNumber<u32>(initial.substr(0, initial.size() - 1))
+        };
     }
 
     PART(1) {

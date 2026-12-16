@@ -20,10 +20,10 @@ SOLUTION(2025, 5) {
 
 	constexpr Range ParseRange(std::string_view str) {
 		auto parts = Constexpr::Split(str, "-");
-		Range result;
-		Constexpr::ParseNumber(parts[0], result.Begin);
-		Constexpr::ParseNumber(parts[1], result.End);
-		return result;
+		return Range{
+			Constexpr::ParseNumber<size_t>(parts[0]),
+			Constexpr::ParseNumber<size_t>(parts[1])
+		};
 	}
 
 	static_assert(ParseRange("5-10").Begin == 5);

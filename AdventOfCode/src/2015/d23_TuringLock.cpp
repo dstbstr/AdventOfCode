@@ -14,20 +14,20 @@ SOLUTION(2015, 23) {
             else if (parts[0] == "tpl") isRegA ? a *= 3 : b *= 3;
             else if (parts[0] == "inc") isRegA ? a++ : b++;
             else if (parts[0] == "jmp") {
-                Constexpr::ParseNumber(parts[1], offset);
+                offset = Constexpr::ParseNumber<s32>(parts[1]);
                 ip += offset;
                 return;
             }
             else if (parts[0] == "jie") {
                 if (isRegA ? a % 2 == 0 : b % 2 == 0) {
-                    Constexpr::ParseNumber(parts[2], offset);
+                    offset = Constexpr::ParseNumber<s32>(parts[2]);
                     ip += offset;
                     return;
                 }
             }
             else if (parts[0] == "jio") {
                 if (isRegA ? a == 1 : b == 1) {
-                    Constexpr::ParseNumber(parts[2], offset);
+                    offset = Constexpr::ParseNumber<s32>(parts[2]);
                     ip += offset;
                     return;
                 }

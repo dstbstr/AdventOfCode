@@ -66,8 +66,8 @@ SHOVEL is between F and C
 		if (split[2] == "at") {
 			auto posSplit = Constexpr::Split(split[3], ",");
 
-			Constexpr::ParseNumber(posSplit[0], o1);
-			Constexpr::ParseNumber(posSplit[1], o2);
+			o1 = Constexpr::ParseNumber<f64>(posSplit[0]);
+			o2 = Constexpr::ParseNumber<f64>(posSplit[1]);
 		}
 		else if (split[2] == "between") {
 			row[a] += 1.0;
@@ -79,8 +79,8 @@ SHOVEL is between F and C
 		}
 		else {
 			auto s2 = Constexpr::Split(split[2], ",");
-			Constexpr::ParseNumber(s2[0], o1);
-			Constexpr::ParseNumber(s2[1], o2);
+			o1 = Constexpr::ParseNumber<f64>(s2[0]);
+			o2 = Constexpr::ParseNumber<f64>(s2[1]);
 			row[vMap.at(std::string(split[4]))] -= 1.0;
 		}
 

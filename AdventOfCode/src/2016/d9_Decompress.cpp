@@ -3,8 +3,6 @@
 SOLUTION(2016, 9) {
     constexpr u64 Decompress(std::string_view line, bool recurse) {
         u64 result = 0;
-        u32 runLength;
-        u32 repeatCount;
         size_t index = 0;
         while (index < line.size()) {
             if (line[index] != '(') {
@@ -15,8 +13,8 @@ SOLUTION(2016, 9) {
                 auto close = line.find(')', index);
                 auto expr = line.substr(index + 1, close - index - 1);
                 auto s = Constexpr::Split(expr, "x");
-                Constexpr::ParseNumber(s[0], runLength);
-                Constexpr::ParseNumber(s[1], repeatCount);
+                auto runLength = Constexpr::ParseNumber<u32>(s[0]);
+                auto repeatCount = Constexpr::ParseNumber<u32>(s[1]);
                 if (recurse) {
                     result += repeatCount * Decompress(line.substr(close + 1, runLength), recurse);
                 }

@@ -11,17 +11,18 @@ SOLUTION(2018, 3) {
     //#123 @ 3,2: 5x4
     constexpr Rect ParseRect(std::string_view line) {
         auto split = Constexpr::Split(line, " ");
-        Rect result;
-        Constexpr::ParseNumber(split[0].substr(1), result.Id);
         auto posSplit = Constexpr::Split(split[2], ",");
-        Constexpr::ParseNumber(posSplit[0], result.TopLeft.X);
-        Constexpr::ParseNumber(posSplit[1].substr(0, posSplit[1].size() - 1), result.TopLeft.Y);
+        auto result = Rect {
+			.Id = Constexpr::ParseNumber<u32>(split[0].substr(1)),
+            .TopLeft = {
+				Constexpr::ParseNumber<u32>(posSplit[0]), 
+				Constexpr::ParseNumber<u32>(posSplit[1].substr(0, posSplit[1].size() - 1))
+            }
+        };
 
         auto hwSplit = Constexpr::Split(split[3], "x");
-        u32 height;
-        u32 width;
-        Constexpr::ParseNumber(hwSplit[0], width);
-        Constexpr::ParseNumber(hwSplit[1], height);
+        auto width = Constexpr::ParseNumber<u32>(hwSplit[0]);
+        auto height = Constexpr::ParseNumber<u32>(hwSplit[1]);
 
         result.BottomRight = { result.TopLeft.X + width - 1, result.TopLeft.Y + height - 1 };
         return result;

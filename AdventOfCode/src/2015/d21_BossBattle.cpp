@@ -3,7 +3,7 @@
 SOLUTION(2015, 21) {
     struct Equipment { s32 Cost; s32 Attack; s32 Defense; };
     struct Player { 
-        s32 Hp, Attack, Defense, TotalCost;
+        s32 Hp{}, Attack{}, Defense{}, TotalCost{};
         constexpr Player() : Hp(0), Attack(0), Defense(0), TotalCost(0) {}
         constexpr Player(s32 hp, s32 attack, s32 defense) : Hp(hp), Attack(attack), Defense(defense), TotalCost(0) {}
         constexpr Player(Equipment weapon, Equipment armor, Equipment ring1, Equipment ring2) : Hp(100) {
@@ -37,11 +37,11 @@ SOLUTION(2015, 21) {
     }
 
     constexpr Player ParseBoss(const std::vector<std::string>& lines) {
-        Player result;
-        Constexpr::ParseNumber(Constexpr::Split(lines[0], " ").back(), result.Hp);
-        Constexpr::ParseNumber(Constexpr::Split(lines[1], " ").back(), result.Attack);
-        Constexpr::ParseNumber(Constexpr::Split(lines[2], " ").back(), result.Defense);
-        return result;
+		return Player{
+			 Constexpr::ParseNumber<s32>(Constexpr::Split(lines[0], " ").back()),
+			 Constexpr::ParseNumber<s32>(Constexpr::Split(lines[1], " ").back()),
+			 Constexpr::ParseNumber<s32>(Constexpr::Split(lines[2], " ").back())
+		};
     }
 
     PART(1) {

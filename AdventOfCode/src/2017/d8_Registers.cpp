@@ -9,8 +9,7 @@ SOLUTION(2017, 8) {
         auto op = std::string(s[5]);
         auto compareStr = s[6];
         
-        s32 compareValue;
-        Constexpr::ParseNumber(compareStr, compareValue);
+        auto compareValue = Constexpr::ParseNumber<s32>(compareStr);
 
         auto compFunc = [condRegister, op, compareValue](Regs& regs) {
             auto lhs = regs[condRegister];
@@ -29,8 +28,7 @@ SOLUTION(2017, 8) {
         auto command = s[1];
         auto deltaStr = s[2];
 
-        s32 delta;
-        Constexpr::ParseNumber(deltaStr, delta);
+        auto delta = Constexpr::ParseNumber<s32>(deltaStr);
         if (command == "dec") {
             delta = -delta;
         }

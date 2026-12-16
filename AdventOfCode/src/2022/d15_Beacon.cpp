@@ -22,11 +22,17 @@ SOLUTION(2022, 15) {
     //Sensor at x=220580, y=684270: closest beacon is at x=436611, y=263737
     constexpr Sensor ParseSensor(std::string_view line) {
         auto s = Constexpr::Split(line, "=");
-        Sensor result;
-        Constexpr::ParseNumber(s[1].substr(0, s[1].find(',')), result.Pos.X);
-        Constexpr::ParseNumber(s[2].substr(0, s[2].find(':')), result.Pos.Y);
-        Constexpr::ParseNumber(s[3].substr(0, s[3].find(',')), result.Beacon.X);
-        Constexpr::ParseNumber(s[4], result.Beacon.Y);
+        auto result = Sensor {
+            .Pos = {
+				Constexpr::ParseNumber<s64>(s[1].substr(0, s[1].find(','))),
+				Constexpr::ParseNumber<s64>(s[2].substr(0, s[2].find(':')))
+            },
+            .Beacon = {
+				Constexpr::ParseNumber<s64>(s[3].substr(0, s[3].find(','))),
+				Constexpr::ParseNumber<s64>(s[4])
+            }
+        };
+
         result.Distance = MDistance(result.Pos, result.Beacon);
         return result;
     }

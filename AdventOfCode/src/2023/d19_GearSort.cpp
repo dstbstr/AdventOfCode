@@ -34,7 +34,7 @@ SOLUTION(2023, 19) {
                 b[1] = b[1].substr(0, b[1].size() - 1);
             }
 
-            Constexpr::ParseNumber(b[1], result.Xmas[XmasIndex++]);
+            result.Xmas[XmasIndex++] = Constexpr::ParseNumber<u32>(b[1]);
         }
         return result;
     }
@@ -60,7 +60,7 @@ SOLUTION(2023, 19) {
 
             inst.Gt = c[0][1] == '>';
             auto valStr = c[0].substr(2);
-            Constexpr::ParseNumber(valStr, inst.Value);
+            inst.Value = Constexpr::ParseNumber<u32>(valStr);
             inst.Dest = c[1];
         }
 

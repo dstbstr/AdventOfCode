@@ -20,14 +20,14 @@ SOLUTION(2016, 23) {
         size_t i2 = s.size() > 2 && s[2][0] >= 'a' ? s[2][0] - 'a' : Unset;
 
         if (cmd == Command::Cpy && i1 == Unset) {
-            Constexpr::ParseNumber(s[1], v1);
+            v1 = Constexpr::ParseNumber<s32>(s[1]);
         }
         else if (cmd == Command::Jnz) {
-            if (i1 == Unset) Constexpr::ParseNumber(s[1], v1);
-            if (i2 == Unset) Constexpr::ParseNumber(s[2], v2);
+            if (i1 == Unset) v1 = Constexpr::ParseNumber<s32>(s[1]);
+            if (i2 == Unset) v2 = Constexpr::ParseNumber<s32>(s[2]);
         }
         else if (cmd == Command::Tgl && i1 == Unset) {
-            Constexpr::ParseNumber(s[1], v1);
+            v1 = Constexpr::ParseNumber<s32>(s[1]);
         }
 
         return [v1, v2, i1, i2, cmd, maxIp](size_t& ip, std::vector<s32>& regs, std::vector<size_t>& toggles) {
@@ -98,10 +98,10 @@ SOLUTION(2016, 23) {
             auto s = Constexpr::Split(line, " ");
             if (s[0] == "cpy" == s[1].size() > 1) {
                 if (s[1][0] == '-') continue;
-                Constexpr::ParseNumber(s[1], lhs);
+                lhs = Constexpr::ParseNumber<size_t>(s[1]);
             }
             else if (s[0] == "jnz" && s[1].size() > 1) {
-                Constexpr::ParseNumber(s[1], rhs);
+                rhs = Constexpr::ParseNumber<size_t>(s[1]);
                 break;
             }
         }

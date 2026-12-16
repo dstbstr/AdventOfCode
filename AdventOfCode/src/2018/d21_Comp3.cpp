@@ -7,11 +7,9 @@ SOLUTION(2018, 21) {
     constexpr auto GenInst(std::string_view line) {
         auto s = Constexpr::Split(line, " ");
         auto opStr = s[0];
-        //s32 a, b, c;
-        u32 a, b, c;
-        Constexpr::ParseNumber(s[1], a);
-        Constexpr::ParseNumber(s[2], b);
-        Constexpr::ParseNumber(s[3], c);
+        auto a = Constexpr::ParseNumber<u32>(s[1]);
+        auto b = Constexpr::ParseNumber<u32>(s[2]);
+        auto c = Constexpr::ParseNumber<u32>(s[3]);
 
         Op op;
         if (opStr == "addr") op = Op::Addr;
@@ -56,9 +54,7 @@ SOLUTION(2018, 21) {
 
     constexpr size_t GetIpReg(std::string_view line) {
         auto s = Constexpr::Split(line, " ");
-        size_t result;
-        Constexpr::ParseNumber(s[1], result);
-        return result;
+		return Constexpr::ParseNumber<size_t>(s[1]);
     }
 
 
@@ -77,13 +73,13 @@ SOLUTION(2018, 21) {
 
     constexpr void GatherValues(const auto& lines, u64& outPreviousMask, u64& outInitialValue, u64& outMultiplier) {
         auto s1 = Constexpr::Split(lines[7], " ");
-        Constexpr::ParseNumber(s1[2], outPreviousMask);
+        outPreviousMask = Constexpr::ParseNumber<u64>(s1[2]);
 
         auto s2 = Constexpr::Split(lines[8], " ");
-        Constexpr::ParseNumber(s2[1], outInitialValue);
+        outInitialValue = Constexpr::ParseNumber<u64>(s2[1]);
 
         auto s3 = Constexpr::Split(lines[12], " ");
-        Constexpr::ParseNumber(s3[2], outMultiplier);
+        outMultiplier = Constexpr::ParseNumber<u64>(s3[2]);
     }
 
     PART(1) {

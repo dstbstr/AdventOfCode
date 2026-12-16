@@ -23,13 +23,16 @@ SOLUTION(2018, 10) {
         auto vx = velStr.substr(vStart, vComma - vStart);
         auto vy = velStr.substr(velStr.find_first_of(numberSearch, vComma));
 
-        Star result;
-        Constexpr::ParseNumber(px, result.Pos.X);
-        Constexpr::ParseNumber(py, result.Pos.Y);
-        Constexpr::ParseNumber(vx, result.Vel.X);
-        Constexpr::ParseNumber(vy, result.Vel.Y);
-
-        return result;
+        return Star {
+            .Pos = {
+			    Constexpr::ParseNumber<s32>(px),
+				Constexpr::ParseNumber<s32>(py)
+			},
+            .Vel = {
+				Constexpr::ParseNumber<s32>(vx), 
+				Constexpr::ParseNumber<s32>(vy)
+            }
+        };
     }
 
     constexpr void TickStars(std::vector<Star>&stars, size_t ticks = 1) {

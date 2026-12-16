@@ -81,20 +81,19 @@ SOLUTION(2020, 4) {
     }
 
     constexpr bool VerifyPassport(const Passport & passport) {
-        size_t birthYear, issueYear, expirationYear, id;
-        if (!Constexpr::ParseNumber(passport.BirthYear, birthYear)) return false;
-        if (!Constexpr::ParseNumber(passport.IssueYear, issueYear)) return false;
-        if (!Constexpr::ParseNumber(passport.ExpirationYear, expirationYear)) return false;
-        if (!Constexpr::ParseNumber(passport.PassportId, id)) return false;
+		auto birthYear = Constexpr::TryParseNumber<size_t>(passport.BirthYear).value_or(0);
+		auto issueYear = Constexpr::TryParseNumber<size_t>(passport.IssueYear).value_or(0);
+		auto expirationYear = Constexpr::TryParseNumber<size_t>(passport.ExpirationYear).value_or(0);   
+		auto id = Constexpr::TryParseNumber<size_t>(passport.PassportId).value_or(0);
         if (birthYear < 1920 || birthYear > 2002) return false;
         if (issueYear < 2010 || issueYear > 2020) return false;
         if (expirationYear < 2020 || expirationYear > 2030) return false;
         if (passport.PassportId.size() != 9) return false;
+        if(id == 0) return false;
 
         auto units = passport.Height.substr(passport.Height.size() - 2);
         if (units != "in" && units != "cm") return false;
-        size_t height;
-        if (!Constexpr::ParseNumber(passport.Height.substr(0, passport.Height.size() - 2), height)) return false;
+		auto height = Constexpr::TryParseNumber<size_t>(passport.Height.substr(0, passport.Height.size() - 2)).value_or(0);
         if (units == "in") {
             if (height < 59 || height > 76) return false;
         }

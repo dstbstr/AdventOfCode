@@ -90,11 +90,10 @@ SOLUTION(2021, 21) {
     }
 
     PART(1) {
-        size_t p1Pos, p2Pos;
-
-        Constexpr::ParseNumber(Constexpr::Split(lines[0], " ").back(), p1Pos);
-        Constexpr::ParseNumber(Constexpr::Split(lines[1], " ").back(), p2Pos);
-        return SolveP1(p1Pos, p2Pos);
+        return SolveP1(
+			Constexpr::ParseNumber<size_t>(Constexpr::Split(lines[0], " ").back()),
+			Constexpr::ParseNumber<size_t>(Constexpr::Split(lines[1], " ").back())
+        );
     }
 
     constexpr u64 SolveP2(size_t p1Pos, size_t p2Pos) {
@@ -111,11 +110,10 @@ SOLUTION(2021, 21) {
         return std::max(result.first, result.second);
     }
     PART(2) {
-        size_t p1Pos, p2Pos;
-
-        Constexpr::ParseNumber(Constexpr::Split(lines[0], " ").back(), p1Pos);
-        Constexpr::ParseNumber(Constexpr::Split(lines[1], " ").back(), p2Pos);
-        return SolveP2(p1Pos, p2Pos);
+        return SolveP2(
+			Constexpr::ParseNumber<size_t>(Constexpr::Split(lines[0], " ").back()),
+			Constexpr::ParseNumber<size_t>(Constexpr::Split(lines[1], " ").back())
+        );
     }
 
     static_assert(SolveP1(4, 8) == 739785);

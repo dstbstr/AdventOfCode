@@ -17,17 +17,13 @@ SOLUTION(2019, 14) {
             auto s2 = Constexpr::Split(s1[0], ", ");
             for (const auto elem : s2) {
                 auto s3 = Constexpr::Split(elem, " ");
-                u64 count;
-                Constexpr::ParseNumber(s3[0], count);
-                Ingrediant ingrediant = { std::string(s3[1]), count };
+                Ingrediant ingrediant = { std::string(s3[1]), Constexpr::ParseNumber<u64>(s3[0]) };
                 ingrediants.push_back(ingrediant);
             }
 
-            u64 quantity;
             auto s4 = Constexpr::Split(s1[1], " ");
-            Constexpr::ParseNumber(s4[0], quantity);
             outIngrediants[std::string(s4[1])] = ingrediants;
-            outProduces[std::string(s4[1])] = quantity;
+            outProduces[std::string(s4[1])] = Constexpr::ParseNumber<u64>(s4[0]);
         }
     }
 

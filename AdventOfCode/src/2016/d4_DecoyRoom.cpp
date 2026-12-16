@@ -11,7 +11,7 @@ SOLUTION(2016, 4) {
         auto s1 = Constexpr::Split(line, "[");
         auto s2 = Constexpr::Split(s1[0], "-");
         Room result;
-        Constexpr::ParseNumber(s2.back(), result.Id);
+        result.Id = Constexpr::ParseNumber<u32>(s2.back());
         result.Checksum = s1[1].substr(0, s1[1].size() - 1);
 		result.Parts = s2 
 			| std::views::take(s2.size() - 1)

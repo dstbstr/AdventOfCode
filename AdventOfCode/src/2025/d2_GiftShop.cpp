@@ -3,11 +3,11 @@
 SOLUTION(2025, 2) {
 	struct Range{size_t Start, End;};
 	constexpr Range ParseRange(std::string_view str) {
-		Range range;
 		auto parts = Constexpr::Split(str, "-");
-		Constexpr::ParseNumber(parts[0], range.Start);
-		Constexpr::ParseNumber(parts[1], range.End);
-		return range;
+		return Range{
+			Constexpr::ParseNumber<size_t>(parts[0]),
+			Constexpr::ParseNumber<size_t>(parts[1])
+		};
 	}
 	constexpr bool IsRepeat(size_t val) {
 		auto digits = Constexpr::CountDigits(val);

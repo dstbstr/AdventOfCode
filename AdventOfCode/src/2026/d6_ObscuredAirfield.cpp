@@ -10,11 +10,10 @@ SOLUTION(2026, 6) {
 
 		for (const auto& line : lines) {
 			auto split = Constexpr::Split(line, "-");
-			u32 key, value;
-			Constexpr::ParseNumber(split[0], key);
+			auto key = Constexpr::ParseNumber<u32>(split[0]);
 			auto s2 = Constexpr::Split(split[1], ",");
 			for (const auto& s : s2) {
-				Constexpr::ParseNumber(s, value);
+				auto value = Constexpr::ParseNumber<u32>(s);
 				map[key].push_back(value);
 				map[value].push_back(key);
 			}
