@@ -99,6 +99,7 @@ SOLUTION(2015, 22) {
         for (size_t i = 0; i < state.CastSpells.size(); i++) {
             auto delta = state.CastSpells.size() - i;
             auto spell = state.CastSpells[i];
+            if(spell == Spell::BossTurn) continue;
             auto duration = GetDuration(spell);
             if (duration < delta) continue;
             TickSpell(spell, state);

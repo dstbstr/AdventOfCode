@@ -16,6 +16,7 @@ SOLUTION(2015, 12) {
     };
 
     constexpr Json ParseJson(std::string_view json, size_t& index) {
+        while(json[index] == ' ') index++;
         if (json[index] == '[') { //Parse Array
             index++; //Consume open bracket
             Json result;

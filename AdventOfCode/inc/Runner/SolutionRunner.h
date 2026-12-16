@@ -53,4 +53,5 @@ namespace RunSettings {
 	extern SolutionRunner::Settings FindSlow;
 	extern SolutionRunner::Settings RunAll;
 	extern SolutionRunner::Settings RunOne;
+	extern SolutionRunner::Settings ShowAnswers;
 }

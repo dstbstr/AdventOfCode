@@ -30,7 +30,8 @@ SOLUTION(2022, 15) {
             .Beacon = {
 				Constexpr::ParseNumber<s64>(s[3].substr(0, s[3].find(','))),
 				Constexpr::ParseNumber<s64>(s[4])
-            }
+            },
+            .Distance = {}
         };
 
         result.Distance = MDistance(result.Pos, result.Beacon);

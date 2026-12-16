@@ -24,8 +24,8 @@ SOLUTION(2018, 24) {
         Team Team = Team::Immune;
         bool IsTargeted = false;
         u32 CurrentTarget = 0;
-        std::vector<DamageType> Immunities;
-        std::vector<DamageType> Weaknesses;
+        std::vector<DamageType> Immunities{};
+        std::vector<DamageType> Weaknesses{};
 
         constexpr bool IsAlive() const {
             return UnitCount > 0;

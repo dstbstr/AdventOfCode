@@ -222,4 +222,12 @@ namespace RunSettings {
 		.TimingSort = SolutionRunner::SortBy::Problem,
 		.TimingFilter = TimingFilters::All
 	};
+
+	SolutionRunner::Settings ShowAnswers{
+		.Sync = true,
+		.PrintTiming = false,
+		.PrintResults = true,
+		.TimingSort = SolutionRunner::SortBy::Problem,
+		.TimingFilter = TimingFilters::All
+	};
 }
