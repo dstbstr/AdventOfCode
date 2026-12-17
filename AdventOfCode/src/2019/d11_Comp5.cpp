@@ -51,7 +51,7 @@ SOLUTION(2019, 11) {
 
         Coord min, max;
         GetLimitsFromMap(painted, min, max);
-        std::string result = "\n";
+        std::string result = "";
 
         for (auto row = min.Y; row <= max.Y; row++) {
             for (auto col = min.X; col <= max.X; col++) {
@@ -66,6 +66,7 @@ SOLUTION(2019, 11) {
             result.push_back('\n');
         }
 
+		result.pop_back(); //remove last newline
         return result;
     }
 }

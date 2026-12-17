@@ -236,7 +236,16 @@ SOLUTION(2019, 25) {
 
         MoveTo(droid, nameMap.at("Sensor Room"), coordMap);
         auto output = droid.ReadOutput();
-        auto result = "\n" + Constexpr::JoinVec("\n", output);
-        return result;
+
+        for(const auto& line : output) {
+			auto start = line.find_first_of("0123456789");
+            if(start != std::string::npos) {
+                auto end = line.find_last_of("0123456789");
+				return line.substr(start, end - start + 1);
+            }
+        }
+        return "Unknown";
+        //auto result = "\n" + Constexpr::JoinVec("\n", output);
+        //return result;
     }
 }

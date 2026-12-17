@@ -60,7 +60,7 @@ SOLUTION(2019, 8) {
                 }
             }
         }
-        std::string result = "\n";
+        std::string result = "";
         for (const auto& row : image) {
             for (const auto& c : row) {
                 result.push_back(c == 0 ? ' ' : '#');
@@ -68,6 +68,7 @@ SOLUTION(2019, 8) {
             result.push_back('\n');
         }
 
+		result.pop_back(); //remove last newline
         return result;
     }
 }

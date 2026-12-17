@@ -1,4 +1,4 @@
-#include "Runner/ExeInputReader.h"
+#include "Runner/IFiles.h"
 #include "Runner/SolutionRunner.h"
 
 #include <CliParser/CommandRegistry.h>
@@ -6,13 +6,13 @@
 namespace {
 	SolutionRunner GetRunner(std::optional<size_t> year, std::optional<size_t> day) {
 		if(!year.has_value() || year == 0) {
-			return SolutionRunner(std::make_unique<ExeInputReader>());
+			return SolutionRunner(std::make_unique<ExeFiles>());
 		}
 		else if (!day.has_value() || day == 0) {
-			return SolutionRunner(year.value(), std::make_unique<ExeInputReader>());
+			return SolutionRunner(year.value(), std::make_unique<ExeFiles>());
 		}
 		else {
-			return SolutionRunner(year.value(), day.value(), std::make_unique<ExeInputReader>());
+			return SolutionRunner(year.value(), day.value(), std::make_unique<ExeFiles>());
 		}
 	}
 }
@@ -20,7 +20,10 @@ namespace {
 enum struct RunType {
 	FindSlow,
 	Detailed,
-	Summary
+	Summary,
+	ShowAnswers,
+	WriteAnswers,
+	VerifyAnswers
 };
 
 namespace CliParser::ArgParse {
@@ -29,6 +32,9 @@ namespace CliParser::ArgParse {
 		if (lowered == "findslow") outResult = RunType::FindSlow;
 		else if (lowered == "detailed") outResult = RunType::Detailed;
 		else if (lowered == "summary") outResult = RunType::Summary;
+		else if (lowered == "showanswers") outResult = RunType::ShowAnswers;
+		else if (lowered == "writeanswers") outResult = RunType::WriteAnswers;
+		else if (lowered == "verifyanswers") outResult = RunType::VerifyAnswers;
 		else {
 			outErrors << str << " is not a valid RunType";
 			return false;
@@ -37,9 +43,13 @@ namespace CliParser::ArgParse {
 	}
 	std::string ToString(const RunType& val) {
 		switch (val) {
-		case RunType::FindSlow: return "FindSlow";
-		case RunType::Detailed: return "Detailed";
-		case RunType::Summary: return "Summary";
+			using enum RunType;
+			case FindSlow: return "FindSlow";
+			case Detailed: return "Detailed";
+			case Summary: return "Summary";
+			case ShowAnswers: return "ShowAnswers";
+			case WriteAnswers: return "WriteAnswers";
+			case VerifyAnswers: return "VerifyAnswers";
 		}
 		return "Unknown";
 	}
@@ -55,8 +65,13 @@ DEFAULT_COMMAND(RunProblemArgs, args) {
 	auto runner = GetRunner(args.Year, args.Day);
 
 	switch(args.Type) {
-	case RunType::FindSlow: runner.Run(RunSettings::FindSlow); break;
-	case RunType::Detailed: runner.Run(RunSettings::RunOne); break;
-	case RunType::Summary: runner.Run(RunSettings::RunAll); break;
+		using enum RunType;
+		case FindSlow: runner.Run(RunSettings::FindSlow); break;
+		case Detailed: runner.Run(RunSettings::RunOne); break;
+		case Summary: runner.Run(RunSettings::RunAll); break;
+		case ShowAnswers: runner.Run(RunSettings::ShowAnswers); break;
+		case WriteAnswers: runner.Run(RunSettings::WriteAnswers); break;
+		case VerifyAnswers: runner.Run(RunSettings::VerifyAnswers); break;
+
 	}
 }

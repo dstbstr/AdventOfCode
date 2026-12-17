@@ -44,7 +44,7 @@ SOLUTION(2022, 10) {
 
     constexpr std::string BuildCrtString(const auto& lines) {
         auto xValues = GetXValues(lines);
-        std::string result = "\n";
+        std::string result = "";
 
         for (auto row = 0; row < 6; row++) {
             for (auto col = 0; col < 40; col++) {
@@ -56,6 +56,7 @@ SOLUTION(2022, 10) {
             result += "\n";
         }
 
+        result.pop_back();
         return result;
     }
 

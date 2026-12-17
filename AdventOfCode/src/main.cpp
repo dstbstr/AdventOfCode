@@ -1,4 +1,4 @@
-#include "Runner/ExeInputReader.h"
+#include "Runner/IFiles.h"
 #include "Runner/SolutionRunner.h"
 #include "Runner/BenchmarkRunner.h"
 #include "Logging/AocLogs.h"
@@ -13,7 +13,7 @@ void FindBestTimes(size_t year) {
 
     std::chrono::microseconds totalTime{};
     for (size_t day = 1; day <= 25; day++) {
-        BenchmarkRunner runner{ std::make_unique<ExeInputReader>(), year, day, 5s };
+        BenchmarkRunner runner{ std::make_unique<ExeFiles>(), year, day, 5s };
         auto bestTime = runner.FindBest(1);
         totalTime += bestTime;
         Log::Info(std::format("{}-{}-1: {}", year, day, bestTime));
@@ -32,8 +32,10 @@ int main(int argc, char** argv) {
         auto outErrors = LogStream(Log::Error);
 		return CliParser::Run(argc, argv, outErrors);
     } else {
-        auto runner = SolutionRunner(2015, std::make_unique<ExeInputReader>());
-        runner.Run(RunSettings::ShowAnswers);
+        auto runner = SolutionRunner(2019, std::make_unique<ExeFiles>());
+        //runner.Run(RunSettings::ShowAnswers);
+        //runner.Run(RunSettings::WriteAnswers);
+		runner.Run(RunSettings::VerifyAnswers);
 
         //auto runner = SolutionRunner(2015, 20, std::make_unique<ExeInputReader>());
         //runner.Run(RunSettings::RunOne);

@@ -34,7 +34,7 @@ SOLUTION(2016, 22) {
     }
 
     PART(1) {
-        auto skipOne = std::vector<std::string>{ lines.begin() + 1, lines.end() };
+        auto skipOne = std::vector<std::string>{ lines.begin() + 2, lines.end() };
         auto dirs = ParseLines(skipOne, ParseLine);
 
         u32 fitCount = 0;

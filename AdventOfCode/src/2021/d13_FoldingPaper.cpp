@@ -45,7 +45,7 @@ SOLUTION(2021, 13) {
     constexpr std::string PrintPaper(const std::vector<UCoord>& paper) {
         UCoord min, max;
         GetLimits(paper, min, max);
-        std::string result = "\n";
+        std::string result = "";
         for (auto y = min.Y; y <= max.Y; y++) {
             for (auto x = min.X; x <= max.X; x++) {
                 UCoord pos = { x, y };
@@ -58,6 +58,8 @@ SOLUTION(2021, 13) {
             }
             result.push_back('\n');
         }
+
+        result.pop_back();
         return result;
     }
 

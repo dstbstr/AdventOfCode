@@ -96,7 +96,7 @@ SOLUTION(2016, 23) {
         size_t lhs = 0, rhs = 0;
         for (const auto& line : lines) {
             auto s = Constexpr::Split(line, " ");
-            if (s[0] == "cpy" == s[1].size() > 1) {
+            if (s[0] == "cpy" && s[1].size() > 1) {
                 if (s[1][0] == '-') continue;
                 lhs = Constexpr::ParseNumber<size_t>(s[1]);
             }

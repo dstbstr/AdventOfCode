@@ -88,7 +88,7 @@ SOLUTION(2016, 8) {
 
     template<size_t Rows, size_t Cols>
     constexpr std::string PrintWords(const Bits<Rows, Cols>&bits) {
-        std::string result = "\n";
+        std::string result = "";
         for (size_t row = 0; row < Rows; row++) {
             for (size_t col = 0; col < Cols; col++) {
                 if (col % 5 == 0) {
@@ -99,6 +99,7 @@ SOLUTION(2016, 8) {
             result += "\n";
         }
 
+		result.pop_back(); //remove last newline
         return result;
     }
 

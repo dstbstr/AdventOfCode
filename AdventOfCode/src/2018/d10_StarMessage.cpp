@@ -63,13 +63,12 @@ SOLUTION(2018, 10) {
         if (Constexpr::Abs(max.Y - min.Y) > 10) return false;
         if (Constexpr::Abs(max.X - min.X) > 100) return false;
 
-        outResult.push_back('\n');
         for (auto y = min.Y; y <= max.Y; y++) {
             for (auto x = min.X; x <= max.X; x++) {
                 Coord pos = { x, y };
                 outResult.push_back(HasStar(stars, pos) ? '#' : '.');
             }
-            outResult.push_back('\n');
+            if(y < max.Y) outResult.push_back('\n');
         }
 
         return true;

@@ -45,7 +45,7 @@ SOLUTION(2018, 6) {
     PART(1) {
         std::vector<Coord> coords;
         for (const auto& line : lines) {
-            coords.push_back(Coord(line));
+            coords.push_back(Coord(line, ", "));
         }
 
         auto areas = FindAreas(coords, 400);
@@ -67,7 +67,7 @@ SOLUTION(2018, 6) {
 
         std::vector<Coord> coords;
         for (const auto& line : lines) {
-            coords.push_back(Coord(line));
+            coords.push_back(Coord(line, ", "));
         }
 
         u32 count = 0;

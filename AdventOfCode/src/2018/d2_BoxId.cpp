@@ -32,7 +32,7 @@ SOLUTION(2018, 2) {
         
         for (size_t i = 0u; i < copy.size() - 1; i++) {
             if (OffByOne(copy[i], copy[i + 1])) {
-                return "\n" + std::string(copy[i]) + '\n' + std::string(copy[i + 1]);
+                return std::string(copy[i]) + '\n' + std::string(copy[i + 1]);
             }
         }
 

@@ -82,7 +82,40 @@ namespace {
 				Log::Info(std::format("\nDay {}", day));
 				for (const auto& [part, result] : parts) {
 					if (result.empty()) continue;
+					if(result.find('\n') != std::string::npos) Log::Info("");
 					Log::Info(std::format("Part {}: {}", part, result));
+				}
+			}
+		}
+	}
+
+	
+	void WriteResults(const IFiles& files) {
+		for(const auto& [year, days] : Results) {
+			for(const auto& [day, parts] : days) {
+				std::vector<std::string> answers{};
+				for(const auto& [part, result] : parts) {
+					answers.push_back(result);
+				}
+				files.WriteAnswers(year, day, answers);
+			}
+		}
+	}
+
+	void CompareResults(const IFiles& files) {
+		for (const auto& [year, days] : Results) {
+			for (const auto& [day, parts] : days) {
+				auto expectedAnswers = files.ReadAnswers(year, day);
+				if(!expectedAnswers.has_value()) continue;
+
+				std::vector<std::string> actualAnswers{};
+				for (const auto& [part, result] : parts) {
+					actualAnswers.push_back(result);
+				}
+				for(size_t i = 0; i < actualAnswers.size(); i++) {
+					if(expectedAnswers->at(i) != actualAnswers.at(i)) {
+						Log::Warn(std::format("{}-{}-{}: Expected '{}', got '{}'", year, day, i + 1, expectedAnswers->at(i), actualAnswers.at(i)));
+					}
 				}
 			}
 		}
@@ -107,17 +140,19 @@ bool SolutionRunner::CheckTestsPass(size_t year, size_t day) {
 // Also consider allowing a solution to split part 2 into multiple tasks
 // running them in parallel, and summing them together
 void SolutionRunner::AddSolution(size_t year, size_t day, Tests tests) {
-    Results[year][day][1] = "";
-	Results[year][day][2] = "";
+ //   Results[year][day][1] = "";
+	//Results[year][day][2] = "";
+	Results[year][day] = {};
     auto func = [this, year, day, tests]() {
 		if (tests == Tests::Include && !CheckTestsPass(year, day)) [[unlikely]] return;
 
         for (const auto& [part, func] : GetSolutions()[year][day]) {
-            auto input = m_InputReader->ReadInput(year, day);
+            auto input = m_Files->ReadInput(year, day);
             {
                 auto partTime = ScopedTimer(MakeKey(year, day, part, false), GatherTiming(m_TimingData));
                 auto result = func(input);
-                Results.at(year).at(day).at(part) = result;
+                //Results.at(year).at(day).at(part) = result;
+				Results.at(year).at(day)[part] = result;
             }
         }
     };
@@ -125,8 +160,8 @@ void SolutionRunner::AddSolution(size_t year, size_t day, Tests tests) {
 	m_ToRun.emplace_back(func);
 }
 
-SolutionRunner::SolutionRunner(std::unique_ptr<IInputReader>&& inputReader, Tests tests) 
-    : m_InputReader(std::move(inputReader))
+SolutionRunner::SolutionRunner(std::unique_ptr<IFiles>&& files, Tests tests) 
+    : m_Files(std::move(files))
 {
 	m_ToRun.reserve(GetSolutions().size() * 50); // number of years * number of days * number of parts
 	for (const auto& [year, days] : GetSolutions()) {
@@ -136,8 +171,8 @@ SolutionRunner::SolutionRunner(std::unique_ptr<IInputReader>&& inputReader, Test
 	}
 }
 
-SolutionRunner::SolutionRunner(size_t year, std::unique_ptr<IInputReader>&& inputReader) 
-    : m_InputReader(std::move(inputReader))
+SolutionRunner::SolutionRunner(size_t year, std::unique_ptr<IFiles>&& files) 
+    : m_Files(std::move(files))
 {
 	m_ToRun.reserve(50);
 	for (const auto& [day, parts] : GetSolutions()[year]) {
@@ -145,8 +180,8 @@ SolutionRunner::SolutionRunner(size_t year, std::unique_ptr<IInputReader>&& inpu
 	}
 }
 
-SolutionRunner::SolutionRunner(size_t year, size_t day, std::unique_ptr<IInputReader>&& inputReader) 
-    : m_InputReader(std::move(inputReader))
+SolutionRunner::SolutionRunner(size_t year, size_t day, std::unique_ptr<IFiles>&& files) 
+    : m_Files(std::move(files))
 {
     AddSolution(year, day, Tests::Include);
 }
@@ -172,10 +207,17 @@ void SolutionRunner::Run(const SolutionRunner::Settings& settings) {
 	if(settings.Sync) {
 		Log::Info("");
 	}
-	if (settings.PrintResults) {
+	if((settings.OnResult & OnResult::Print) == OnResult::Print) {
 		LogResults();
 		Log::Info("");
 	}
+	if ((settings.OnResult & OnResult::Write) == OnResult::Write) {
+		WriteResults(*m_Files);
+	}
+	if ((settings.OnResult & OnResult::Compare) == OnResult::Compare) {
+		CompareResults(*m_Files);
+	}
+
 	if (settings.PrintTiming) {
 		LogTimingData(m_TimingData, settings.TimingSort, settings.TimingFilter);
 	}
@@ -202,7 +244,7 @@ namespace RunSettings {
 	SolutionRunner::Settings FindSlow{
 		.Sync = false,
 		.PrintTiming = true,
-		.PrintResults = false,
+		.OnResult = SolutionRunner::OnResult::Hide,
 		.TimingSort = SolutionRunner::SortBy::RunTime,
 		.TimingFilter = TimingFilters::SlowProblems
 	};
@@ -210,7 +252,7 @@ namespace RunSettings {
 	SolutionRunner::Settings RunAll{
 		.Sync = false,
 		.PrintTiming = true,
-		.PrintResults = false,
+		.OnResult = SolutionRunner::OnResult::Hide,
 		.TimingSort = SolutionRunner::SortBy::Problem,
 		.TimingFilter = TimingFilters::NoTests
 	};
@@ -218,7 +260,7 @@ namespace RunSettings {
 	SolutionRunner::Settings RunOne{
 		.Sync = true,
 		.PrintTiming = true,
-		.PrintResults = true,
+		.OnResult = SolutionRunner::OnResult::Print,
 		.TimingSort = SolutionRunner::SortBy::Problem,
 		.TimingFilter = TimingFilters::All
 	};
@@ -226,7 +268,23 @@ namespace RunSettings {
 	SolutionRunner::Settings ShowAnswers{
 		.Sync = true,
 		.PrintTiming = false,
-		.PrintResults = true,
+		.OnResult = SolutionRunner::OnResult::Print,
+		.TimingSort = SolutionRunner::SortBy::Problem,
+		.TimingFilter = TimingFilters::All
+	};
+
+	SolutionRunner::Settings WriteAnswers {
+		.Sync = false,
+		.PrintTiming = false,
+		.OnResult = SolutionRunner::OnResult::Write,
+		.TimingSort = SolutionRunner::SortBy::Problem,
+		.TimingFilter = TimingFilters::All
+	};
+
+	SolutionRunner::Settings VerifyAnswers {
+		.Sync = false,
+		.PrintTiming = false,
+		.OnResult = SolutionRunner::OnResult::Compare,
 		.TimingSort = SolutionRunner::SortBy::Problem,
 		.TimingFilter = TimingFilters::All
 	};

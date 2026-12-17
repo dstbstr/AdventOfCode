@@ -63,7 +63,7 @@ namespace {
 
 void BenchmarkRunner::RunSingle(size_t part) 
 {
-	auto input = m_InputReader->ReadInput(m_Year, m_Day);
+	auto input = m_Files->ReadInput(m_Year, m_Day);
 	auto func = GetSolutions()[m_Year][m_Day][part];
 	auto bench = MakeBench(m_Duration);
 	auto result = bench.Run([&]() { return func(input); });
@@ -72,7 +72,7 @@ void BenchmarkRunner::RunSingle(size_t part)
 }
 
 std::chrono::microseconds BenchmarkRunner::FindBest(size_t part) {
-	auto input = m_InputReader->ReadInput(m_Year, m_Day);
+	auto input = m_Files->ReadInput(m_Year, m_Day);
 	auto func = GetSolutions()[m_Year][m_Day][part];
 	auto bench = MakeBench(m_Duration);
 	auto result = bench.Run([&]() { return func(input); });
@@ -81,7 +81,7 @@ std::chrono::microseconds BenchmarkRunner::FindBest(size_t part) {
 }
 
 void BenchmarkRunner::Compare(size_t part1, size_t part2) {
-	auto input = m_InputReader->ReadInput(m_Year, m_Day);
+	auto input = m_Files->ReadInput(m_Year, m_Day);
 
 	Log::Info("Starting first part");
 	auto func1 = GetSolutions()[m_Year][m_Day][part1];

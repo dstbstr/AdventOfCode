@@ -34,6 +34,31 @@ constexpr std::array<std::string_view, LineCount> SplitInputIntoLines(const std:
 	return result;
 }
 
+constexpr std::vector<std::vector<std::string>> SplitNonEmptyGroups(const auto& lines) {
+	std::vector<std::vector<std::string>> result;
+	std::vector<std::string> group;
+
+	for(const auto& line : lines) {
+		if(line.empty()) {
+			if(!group.empty()) {
+				result.push_back(group);
+				group.clear();
+			}
+		}
+		else {
+			if constexpr (std::is_same_v<decltype(line), const std::string&>) {
+				group.emplace_back(line);
+			}
+			else {
+				group.emplace_back(Constexpr::ToString(line));
+			}
+		}
+	}
+
+	if(!group.empty()) result.push_back(group);
+	return result;
+}
+
 template<typename T>
 constexpr std::vector<T> ParseLineAsNumbers(std::string_view line, std::string_view delimiter = ",") {
 	std::vector<T> result;

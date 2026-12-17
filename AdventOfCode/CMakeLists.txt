@@ -44,7 +44,7 @@ target_sources(${PROJECT_NAME}
 	src/Logging/LogStream.cpp
 	src/Runner/BenchmarkRunner.cpp
 	src/Runner/SolutionRunner.cpp
-	src/Runner/ExeInputReader.cpp
+	"src/Runner/IFiles.cpp"
 	src/Runner/Solution.cpp
 	
 	"src/2015/d1_SantaElevator.cpp"

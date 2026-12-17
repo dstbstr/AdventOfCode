@@ -1,4 +1,4 @@
-#include "Runner/ExeInputReader.h"
+#include "Runner/IFiles.h"
 #include "Runner/BenchmarkRunner.h"
 
 #include <Core/Instrumentation/Logging.h>
@@ -12,7 +12,7 @@ struct RunBenchmarkArgs : CliParser::IArgs {
 };
 
 COMMAND(Benchmark, RunBenchmarkArgs, args) {
-	auto runner = BenchmarkRunner(std::make_unique<ExeInputReader>(), args.Year, args.Day, std::chrono::seconds(args.Seconds));
+	auto runner = BenchmarkRunner(std::make_unique<ExeFiles>(), args.Year, args.Day, std::chrono::seconds(args.Seconds));
 	if (args.Parts.size() == 1) {
 		runner.RunSingle(args.Parts[0]);
 	}
